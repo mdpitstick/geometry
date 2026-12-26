@@ -43,7 +43,7 @@ header p{
     gap:25px;
 }
 
-.unit-card{
+details.unit-card{
     background:white;
     border-radius:18px;
     padding:25px;
@@ -51,13 +51,20 @@ header p{
     transition:.3s;
 }
 
-.unit-card:hover{
+details.unit-card:hover{
     transform:translateY(-5px);
 }
 
-.unit-card h2{
-    margin-top:0;
+.unit-card summary{
+    cursor:pointer;
+    list-style-position:inside;
+}
+
+.unit-card summary .unit-title{
+    display:inline;
     color:#0057b8;
+    font-size:1.5em;
+    font-weight:bold;
 }
 
 .lesson-link{
@@ -120,9 +127,24 @@ footer{
 </div>
 
 <div class="unit-grid">
-<div class="unit-card">
+<details class="unit-card">
+<summary><span class="unit-title">📐 Unit 1A: Foundations of Geometry</span></summary>
 
-<h2>∥ Unit 2: Parallel and Perpendicular Lines</h2>
+<a class="coming-soon">
+Content coming soon
+</a>
+
+</details>
+<details class="unit-card">
+<summary><span class="unit-title">🧠 Unit 1B: Logic and Proof</span></summary>
+
+<a class="coming-soon">
+Content coming soon
+</a>
+
+</details>
+<details class="unit-card">
+<summary><span class="unit-title">∥ Unit 2: Parallel and Perpendicular Lines</span></summary>
 
 <a class="coming-soon">
 Angle Relationships
@@ -136,10 +158,29 @@ Proving Lines Parallel
 Transversals
 </a>
 
-</div>
-<div class="unit-card">
+</details>
+<details class="unit-card">
+<summary><span class="unit-title">📏 Unit 3: Transformations</span></summary>
 
-<h2>🔺 Unit 4: Triangles</h2>
+<a class="coming-soon">
+Translations
+</a>
+
+<a class="coming-soon">
+Reflections
+</a>
+
+<a class="coming-soon">
+Rotations
+</a>
+
+<a class="coming-soon">
+Dilations
+</a>
+
+</details>
+<details class="unit-card">
+<summary><span class="unit-title">🔺 Unit 4: Triangle Congruence</span></summary>
 
 <a class="lesson-link" href="classifyingtriangles.html">
 Classifying Triangles
@@ -165,33 +206,47 @@ Triangle Congruence (ASA, AAS, HL)
 <a class="coming-soon">
 Triangle Congruence (CPCTC, Mixed Review)
 </a>
-</div>
 
-<div class="unit-card">
+</details>
 
-<h2>📏 Unit 3: Transformations</h2>
-
-<a class="coming-soon">
-Translations
-</a>
+<details class="unit-card">
+<summary><span class="unit-title">🔺 Unit 5: Relationships in Triangles</span></summary>
 
 <a class="coming-soon">
-Reflections
+Content coming soon
 </a>
+
+</details>
+
+<details class="unit-card">
+<summary><span class="unit-title">🔷 Unit 6: Quadrilaterals and Other Polygons</span></summary>
 
 <a class="coming-soon">
-Rotations
+Content coming soon
 </a>
+
+</details>
+
+<details class="unit-card">
+<summary><span class="unit-title">🔺 Unit 7: Similarity</span></summary>
 
 <a class="coming-soon">
-Dilations
+Content coming soon
 </a>
 
-</div>
+</details>
 
-<div class="unit-card">
+<details class="unit-card">
+<summary><span class="unit-title">📐 Unit 8: Right Triangles and Trigonometry</span></summary>
 
-<h2>⭕ Unit 4: Circles</h2>
+<a class="coming-soon">
+Content coming soon
+</a>
+
+</details>
+
+<details class="unit-card">
+<summary><span class="unit-title">⭕ Unit 10: Circles</span></summary>
 
 <a class="coming-soon">
 Parts of a Circle
@@ -205,11 +260,28 @@ Arcs & Chords
 Circle Theorems
 </a>
 
-</div>
+</details>
 
-<div class="unit-card">
+<details class="unit-card">
+<summary><span class="unit-title">📦 Unit 11: Volume and Surface Area</span></summary>
 
-<h2>🎯 ACT/SAT Geometry Review</h2>
+<a class="coming-soon">
+Content coming soon
+</a>
+
+</details>
+
+<details class="unit-card">
+<summary><span class="unit-title">🎲 Unit 12: Probability</span></summary>
+
+<a class="coming-soon">
+Content coming soon
+</a>
+
+</details>
+
+<details class="unit-card">
+<summary><span class="unit-title">🎯 ACT/SAT Geometry Review</span></summary>
 
 <a class="coming-soon">
 Practice Set 1
@@ -223,11 +295,10 @@ Practice Set 2
 Formula Review
 </a>
 
-</div>
+</details>
 
-<div class="unit-card">
-
-<h2>🏆 Challenge Problems</h2>
+<details class="unit-card">
+<summary><span class="unit-title">🏆 Challenge Problems</span></summary>
 
 <a class="coming-soon">
 Weekly Challenge
@@ -241,7 +312,7 @@ BTC Tasks
 Contest Problems
 </a>
 
-</div>
+</details>
 
 </div>
 
