@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometry 5.6 - Triangle Inequalities</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:20px;font-family:Arial,sans-serif;background:#edf4fc;color:#183153}
+.lesson{max-width:800px;margin:auto;padding:25px;background:white;border-radius:16px;box-shadow:0 4px 20px #00000015}
+.header{color:#2563eb;font-weight:bold;font-size:14px;letter-spacing:.04em}h1{color:#1859ad;font-size:26px;margin:12px 0}h2{color:#245fa9;font-size:22px}h3{font-size:17px;color:#183153}p,li{line-height:1.6}
+.progress{background:#dbe7f7;height:12px;border-radius:10px;overflow:hidden;margin:12px 0 20px}.progress-bar{background:#2563eb;height:100%;width:0;transition:width .3s}
+.card{background:#f1f6ff;border:1px solid #d7e5f8;padding:18px;border-radius:12px;margin:18px 0}.tip{background:#eaf3ff;border-left:5px solid #2563eb;padding:14px;margin:18px 0;line-height:1.6}
+.equation{text-align:center;font:23px "Cambria Math","STIX Two Math",serif;line-height:1.5;margin:10px 0;overflow-x:auto}.seg{text-decoration:overline;text-decoration-thickness:1px;font-family:"Cambria Math",serif}
+svg{display:block;width:100%;max-width:480px;margin:auto;height:auto}.diagram-note{text-align:center;font-size:12px;color:#53657e;margin:0}.figure{background:#fff;border-radius:10px;padding:10px}
+input[type=text]{padding:11px;border:1px solid #8296b1;border-radius:8px;font-size:17px;width:100%;max-width:230px;margin:5px 0 13px}label{display:block;font-weight:bold}.response{margin:10px 0}
+button{background:#2563eb;color:white;border:none;border-radius:8px;padding:12px 18px;margin:6px 5px 6px 0;cursor:pointer;font-size:15px;font-weight:bold}button.secondary{background:#e2eaf5;color:#183153}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:3px solid #e5a122;outline-offset:3px}
+.feedback{background:#f1f5f9;padding:14px;border-radius:8px;margin-top:15px;min-height:48px;line-height:1.5}.correct{background:#e4f7eb;border-left:5px solid #198754}.incorrect{background:#fff1e6;border-left:5px solid #d97706}
+.navigation{margin-top:25px;display:flex;flex-wrap:wrap;gap:8px}.small{font-size:13px;color:#53657e}
+.choices{border:0;padding:0;margin:0}.choices legend{font-weight:bold;margin:0 0 7px}.choices label{font-weight:normal;padding:10px;border:1px solid #d7e5f8;border-radius:8px;margin:6px 0;cursor:pointer}.choices input{margin-right:10px;accent-color:#2563eb}.choices label:has(input:checked){background:#eaf3ff;border-color:#2563eb}
+@media(max-width:500px){body{padding:8px}.lesson{padding:16px}h1{font-size:24px}.card{padding:12px}.equation{font-size:20px}}
+.choices input[type=checkbox]{width:16px;height:16px;vertical-align:middle}.range{font:22px "Cambria Math",serif;text-align:center;padding:4px}.lengths{font:26px "Cambria Math",serif;text-align:center;word-spacing:12px;padding:8px}.order-list{list-style:none;padding:0} .order-list select{padding:11px;border:1px solid #8296b1;border-radius:8px;font-size:17px;min-width:140px;margin:5px 0 10px;color:#183153;background:white}.order-list select:focus-visible{outline:3px solid #e5a122;outline-offset:3px}</style>
+</head>
+<body>
+<main class="lesson">
+<div class="header">GEOMETRY 5.6 | INTERACTIVE LESSON</div>
+<h1>Triangle Inequalities</h1>
+<p><strong>Use side lengths and angle measures to compare triangles.</strong></p>
+<div id="progressText"></div><div class="progress" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressBar" class="progress-bar"></div></div>
+<div id="lessonContent"></div>
+<div class="navigation"><button id="backButton" class="secondary">Back</button><button id="nextButton">Continue</button></div>
+<p class="small" id="saveMessage">Progress saves automatically in this browser.</p>
+</main>
+<script>
+"use strict";
+const KEY="Geometry5_6TriangleInequalities_v1";
+const $=id=>document.getElementById(id);
+const seg=s=>'<span class="seg">'+s+'</span>';
+const eq=s=>'<div class="equation">'+s+'</div>';
+const tip=s=>'<div class="tip">'+s+'</div>';
+const box=s=>'<div class="card">'+s+'</div>';
+const lesson=(title,content)=>({title,content});
+const num=(title,prompt,diagram,fields,answers,hint,why)=>({title,prompt,diagram,fields,answers,hint,why});
+const mc=(title,prompt,diagram,options,answer,hint,why)=>({title,prompt,diagram,options,answers:[answer],hint,why,kind:"mc"});
+const multi=(title,prompt,diagram,options,answers,hint,why)=>({title,prompt,diagram,options,answers,hint,why,kind:"multi"});
+const order=(title,prompt,diagram,options,answers,hint,why)=>({title,prompt,diagram,options,answers,hint,why,kind:"order"});
+const lt="&lt;",gt="&gt;";
+const esc=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],mul=(a,k)=>[a[0]*k,a[1]*k],mid=(a,b)=>mul(add(a,b),.5),unit=a=>mul(a,1/Math.hypot(...a)),normal=a=>[-a[1],a[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1],rad=a=>a*Math.PI/180;
+const line=(p,q,color="#183153",w=2.4,dash="")=>'<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>';
+const txt=(p,s,size=16,color="#183153")=>{const a='<text x="'+p[0]+'" y="'+p[1]+'" font-size="'+size+'" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" ';return a+'fill="white" stroke="white" stroke-width="3" stroke-linejoin="round">'+s+'</text>'+a+'fill="'+color+'">'+s+'</text>'};
+function tick(p,q,n=1){const m=mid(p,q),u=unit(sub(q,p)),v=normal(u);let h="";for(let i=0;i<n;i++){const c=add(m,mul(u,(i-(n-1)/2)*5));h+=line(add(c,mul(v,-6)),add(c,mul(v,6)),"#183153",2)}return h}
+function right(o,p,q){const a=mul(unit(sub(p,o)),12),b=mul(unit(sub(q,o)),12),s=add(o,a),t=add(s,b),e=add(o,b);return '<polyline points="'+[s,t,e].map(x=>x.join(",")).join(" ")+'" fill="none" stroke="#183153" stroke-width="2"/>'}
+function arc(o,p,q,label="",r=20,d=40){const a=Math.atan2(p[1]-o[1],p[0]-o[0]),b=Math.atan2(q[1]-o[1],q[0]-o[0]);let t=(b-a+3*Math.PI)%(2*Math.PI)-Math.PI;const start=add(o,[r*Math.cos(a),r*Math.sin(a)]),end=add(o,[r*Math.cos(a+t),r*Math.sin(a+t)]),at=add(o,[d*Math.cos(a+t/2),d*Math.sin(a+t/2)]);return '<path d="M '+start.join(" ")+' A '+r+' '+r+' 0 0 '+(t>0?1:0)+' '+end.join(" ")+'" stroke="#2563eb" stroke-width="2" fill="none"/>'+(label?txt(at,label,15,"#1859ad"):"")}
+function rotate(p,a){let t=rad(a);return [p[0]*Math.cos(t)-p[1]*Math.sin(t),p[0]*Math.sin(t)+p[1]*Math.cos(t)]}
+function fit(points,w=480,h=340,pad=66){const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]),lo=[Math.min(...xs),Math.min(...ys)],hi=[Math.max(...xs),Math.max(...ys)],dim=sub(hi,lo),s=Math.min((w-2*pad)/Math.max(dim[0],1),(h-2*pad)/Math.max(dim[1],1)),c=mid(lo,hi);return points.map(p=>add([w/2,h/2],mul(sub(p,c),s)))}
+function sideLabel(p,q,v,away,offset=26){const m=mid(p,q);let n=normal(unit(sub(q,p)));if(dot(n,sub(m,away))<0)n=mul(n,-1);return txt(add(m,mul(n,offset)),String(v),16,"#1859ad")}
+function figure(h,desc,scale=false){return '<div class="figure"><svg viewBox="0 0 480 340" role="img" aria-label="'+desc.replace(/"/g,"&quot;")+'">'+h+'</svg><p class="diagram-note">'+(scale?"Segments are drawn proportionally.":"Diagram not necessarily drawn to scale.")+'</p></div>'}
+function corners(P,labels){const g=mul(P.reduce(add,[0,0]),1/P.length);return P.map((p,i)=>txt(add(p,mul(unit(sub(p,g)),19)),labels[i])).join("")}
+// Opposite lengths a,b,c correspond to vertices A,B,C.
+function trianglePoints(a,b,c){const cx=(b*b+c*c-a*a)/(2*c),cy=Math.sqrt(Math.max(0,b*b-cx*cx));return [[0,0],[c,0],[cx,-cy]]}
+function triangle({labels="ABC",sides=[7,9,11],angles=null,showAngles=false,rotation=0,missing=-1,unitName=""}={}){
+ const sl=angles?angles.map(a=>Math.sin(rad(a))):sides;
+ const P=fit(trianglePoints(...sl).map(p=>rotate(p,rotation)),480,340,67),g=mul(P.reduce(add,[0,0]),1/3);
+ let h=line(P[0],P[1])+line(P[1],P[2])+line(P[2],P[0])+corners(P,labels);
+ for(let i=0;i<3;i++){
+ const j=(i+1)%3,k=(i+2)%3;
+ if(showAngles){if(angles[i]===90)h+=right(P[i],P[j],P[k]);else if(i!==missing)h+=arc(P[i],P[j],P[k],angles[i]+"°",18,38)}
+ else h+=sideLabel(P[j],P[k],sides[i]+(unitName?" "+unitName:""),g,26);
+ }
+ return figure(h,"Triangle "+labels+". "+(showAngles?angles.map((v,i)=>i===missing?"Angle "+labels[i]+" is not given":"Angle "+labels[i]+" "+v+" degrees").join("; "):sides.map((v,i)=>labels[(i+1)%3]+labels[(i+2)%3]+" = "+v+(unitName?" "+unitName:"")).join("; ")));
+}
+const sideNames=l=>[l[1]+l[2],l[0]+l[2],l[0]+l[1]];
+const byOrder=(vals,desc=false)=>[0,1,2].sort((i,j)=>(vals[i]-vals[j])*(desc?-1:1));
+function orderQ(title,labels,vals,desc,angles,rotation=0,missing=-1){
+ const opts=angles?sideNames(labels):[...labels].map(x=>"∠"+x),idx=byOrder(vals,desc),ans=idx.map(i=>opts[i]);
+ const given=angles?"angles":"sides",direction=desc?"greatest to least":"least to greatest";
+ return order(title,"Order the "+(angles?"side lengths":"angle measures")+" of △"+labels+" from "+direction+".",triangle(angles?{labels,angles:vals,showAngles:true,rotation,missing}:{labels,sides:vals,rotation}),opts,ans,"Order the given "+given+" first, then choose the opposite "+(angles?"side":"angle")+" for each."+(missing>=0?" Find the missing angle using 180° first.":""), (missing>=0?"The missing angle is "+vals[missing]+"°. ":"")+"The correct order is "+ans.join(", ")+", opposite the "+given+" measuring "+idx.map(i=>vals[i]+(angles?"°":"")).join(", ")+".");
+}
+function bars(a,b,c){let rows=[a,b,c],max=Math.max(...rows);let h="";rows.forEach((v,i)=>{let y=75+i*86;h+=line([87,y],[87+300*v/max,y],i===2?"#2563eb":"#183153",7)+txt([87+300*v/max/2,y-22],v,19)});return figure(h,"Three segments of lengths "+rows.join(", ")+".",true)}
+function lengths(a,b){return '<div class="lengths">'+a+' &nbsp; and &nbsp; '+b+'</div>'}
+function rangeCard(a,b){return lengths(a,b)+'<p class="range">___ &lt; x &lt; ___</p>'}
+function canTriangle(title,ns){const [a,b,c]=[...ns].sort((x,y)=>x-y),sum=a+b,yes=sum>c,rel=sum>c?">":sum===c?"=":"<";
+ return mc(title,"Can segments with these lengths form a triangle? Choose the correct inequality and conclusion.",bars(...ns),["Yes; "+a+" + "+b+" > "+c,"No; "+a+" + "+b+" = "+c,"No; "+a+" + "+b+" &lt; "+c],yes?0:sum===c?1:2,"Add the two smallest lengths and compare the sum with the largest.",a+" + "+b+" = "+sum+". Since "+sum+" "+rel+" "+c+", "+(yes?"a triangle is possible.":"these lengths cannot form a triangle."));}
+function rangeQ(title,a,b){const l=Math.abs(a-b),h=a+b;return num(title,"The lengths shown are two sides of a triangle. Complete the range for the third side x (enter the two bounds).",rangeCard(a,b),["Lower bound (difference)","Upper bound (sum)"],[l,h],"Subtract the smaller length from the larger, then add them. Neither endpoint is allowed.","The difference is "+l+" and the sum is "+h+". Therefore "+l+" < x < "+h+".")}
+function selectQ(title,a,b,options){const l=Math.abs(a-b),h=a+b,ans=options.map((v,i)=>v>l&&v<h?i:-1).filter(i=>i>=0);return multi(title,"Which of the listed lengths could be the third side? Select ALL that apply.",lengths(a,b),options.map(v=>String(v)),ans,"Use the strict inequality "+l+" < x < "+h+". Values exactly on either boundary are not allowed.","The allowed range is "+l+" < x < "+h+". Select "+ans.map(i=>options[i]).join(", ")+".")}
+// Hinge theorem: A/D are included-angle vertices, AB=DE and AC=DF.
+// Same scale for both diagrams, so congruent marked sides also have matching visual lengths.
+function hingePair({labels="ABCDEF",theta1=75,theta2=50,mode="side",s1=10,s2=13,op1=null,op2=null,rotate1=0,rotate2=0}={}){
+ if(mode==="angle"){theta1=Math.acos((s1*s1+s2*s2-op1*op1)/(2*s1*s2))*180/Math.PI;theta2=Math.acos((s1*s1+s2*s2-op2*op2)/(2*s1*s2))*180/Math.PI;}
+ const raw=(angle,r)=>[[0,0],[s1,0],[s2*Math.cos(rad(angle)),-s2*Math.sin(rad(angle))]].map(p=>rotate(p,r));
+ const raw1=raw(theta1,rotate1),raw2=raw(theta2,rotate2);
+ const all=[raw1,raw2],bound=p=>{let xs=p.map(v=>v[0]),ys=p.map(v=>v[1]);return [[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]]};
+ const bounds=all.map(bound),dims=bounds.map(b=>sub(b[1],b[0])),scale=Math.min(151/Math.max(...dims.map(d=>d[0])),195/Math.max(...dims.map(d=>d[1])));
+ let h="";
+ all.forEach((p,i)=>{const center=[i===0?122:358,165],P=p.map(v=>add(center,mul(sub(v,mid(...bounds[i])),scale))),[A,B,C]=P,g=mul(P.reduce(add,[0,0]),1/3);
+ h+=line(A,B)+line(A,C)+line(B,C)+tick(A,B)+tick(A,C,2)+corners(P,labels.slice(i*3,i*3+3));
+ if(mode==="side")h+=arc(A,B,C,(i===0?theta1:theta2)+"°",20,43);
+ else h+=sideLabel(B,C,i===0?op1:op2,g,23);
+ });
+ return figure(h,"Triangles "+labels.slice(0,3)+" and "+labels.slice(3)+". The two sides adjacent to angles "+labels[0]+" and "+labels[3]+" have matching congruence marks. "+(mode==="side"?"Included angles "+theta1+"° and "+theta2+"°.":"Opposite sides "+op1+" and "+op2+"."));
+}
+// Shared side PR; PQ=PS, so compare the triangles PQR and PSR.
+function shared({labels="PQRS",a=52,b=76,mode="angles",length1=14,length2=17,missing=false,other=[67,61],rotation=0,common=12,equal=10}={}){
+ if(mode==="sides"){a=Math.acos((common*common+equal*equal-length1*length1)/(2*common*equal))*180/Math.PI;b=Math.acos((common*common+equal*equal-length2*length2)/(2*common*equal))*180/Math.PI;}
+ const raw=[[0,0],[equal*Math.cos(rad(a)),-equal*Math.sin(rad(a))],[common,0],[equal*Math.cos(rad(b)),equal*Math.sin(rad(b))]];
+ const P=fit(raw.map(p=>rotate(p,rotation)),480,340,65),[p,q,r,s]=P,g1=mul(add(add(p,q),r),1/3),g2=mul(add(add(p,s),r),1/3);
+ let h=line(p,q)+line(q,r)+line(p,s)+line(s,r)+line(p,r,"#2563eb",3)+tick(p,q)+tick(p,s)+corners(P,labels);
+ if(mode==="angles"){
+ h+=arc(p,q,r,a+"°",21,47);
+ if(missing){h+=arc(r,p,s,other[0]+"°",19,40)+arc(s,p,r,other[1]+"°",19,40)}
+ else h+=arc(p,r,s,b+"°",21,47);
+ }else h+=sideLabel(q,r,length1,g1,27)+sideLabel(s,r,length2,g2,27);
+ return figure(h,"Two triangles share "+labels[0]+labels[2]+" and "+labels[0]+labels[1]+" is congruent to "+labels[0]+labels[3]+". "+(mode==="angles"?("Angle "+labels[1]+labels[0]+labels[2]+" is "+a+"°. "+(missing?"The other triangle has angles "+other.join("° and ")+"°.":"Angle "+labels[2]+labels[0]+labels[3]+" is "+b+"°.")):"Third sides "+length1+" and "+length2+"."));
+}
+// In this shared-side diagram Q,R,S are collinear; QR=RS.
+function linearPair(v=72){const [q,r,s,p]=fit([[-11,0],[0,0],[11,0],[10*Math.cos(rad(180-v)),-10*Math.sin(rad(180-v))]],480,340,64);const P=[p,q,r,s];let h=line(q,r)+line(r,s)+line(p,q)+line(p,s)+line(p,r,"#2563eb",3)+tick(q,r)+tick(r,s);h+=txt(add(q,[-17,11]),"Q")+txt(add(r,[0,21]),"R")+txt(add(s,[17,11]),"S")+txt(add(p,[0,-18]),"P")+arc(r,q,p,v+"°",24,48);return figure(h,"Q, R, S are collinear, QR and RS are congruent, and PR is shared. Angle QRP is "+v+" degrees.");}
+const compare=(title,prompt,diagram,firstGreater,hint,why)=>mc(title,prompt,diagram,["&lt; (less than)","&gt; (greater than)"],firstGreater?1:0,hint,why);
+let state={page:0,done:{},attempts:{},hints:{},drafts:{},seed:Math.floor(Math.random()*1000000)};
+try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&Number.isInteger(saved.page)&&Number.isInteger(saved.seed)&&saved.done&&saved.attempts&&saved.hints&&saved.drafts)state=saved}catch(e){}
+function build(seed){
+ let t=seed%5,u=seed%4,lo=9+t,large=17+u,low=large-lo,high=large+lo;
+ const theta=57+t*3,theta2=theta+9;
+ return [
+ lesson("Your Mission",'<h3>Learning Targets</h3><p>By the end of this lesson, you will be able to:</p><ol><li>Determine whether three segments can form a triangle.</li><li>Find the range of possible lengths for the third side.</li><li>Order sides and angles within one triangle.</li><li>Compare sides and angles in two triangles using the Hinge Theorem and its converse.</li></ol>'+tip('Have your notebook or scratch paper ready. Show inequalities and angle calculations as you work.')),
+ lesson("Step 1: Triangle Inequality Theorem",'<p>A triangle can be formed from three positive lengths if the sum of any two is greater than the third.</p>'+box('<h3>Can these lengths form a triangle?</h3>'+bars(9,14,20)+eq('9 + 14 > 20')+eq('23 > 20')+'<p><strong>Yes!</strong> The two shorter sides are long enough to meet.</p>')+box(bars(5,8,13)+eq('5 + 8 = 13')+'<p><strong>No.</strong> Equal lengths in this test form a straight line, not a triangle.</p>')+tip('Shortcut: Add the TWO SMALLEST lengths. Their sum must be strictly greater than the largest length.')),
+ canTriangle("Check 1: Can It Form a Triangle?",[19,12,8]),
+ canTriangle("Check 2: Can It Form a Triangle?",[14,6,8]),
+ canTriangle("Check 3: Can It Form a Triangle?",[23+t,7+t,13]),
+ lesson("Step 2: Range of Possible Lengths",'<p>When two side lengths are known, use their difference and sum to find the possible lengths of the third side.</p>'+eq('|a − b| &lt; x &lt; a + b')+box(lengths(11,18)+'<p>Find the range for the third side x.</p>'+eq('18 − 11 = 7')+eq('18 + 11 = 29')+eq('7 &lt; x &lt; 29')+'<p>Any length strictly between 7 and 29 works.</p>')+tip('Difference &lt; third side &lt; sum. Do NOT include either endpoint.')),
+ rangeQ("Check 4: Find the Range",lo,large),
+ rangeQ("Check 5: Find the Range",33,17),
+ lesson("Step 3: Select Possible Side Lengths",box(lengths(13,21)+eq('8 &lt; x &lt; 34')+'<p>Which lengths work: 7, 8, 12, 33, 34, 35?</p><p><strong>12 and 33</strong> are the only listed values strictly within the range.</p>')+tip('Check every choice against both boundaries. Lengths equal to a boundary do not form a triangle.')),
+ selectQ("Check 6: Select All Possible Lengths",lo,large,[low,high-1,low+1,high,high+2,large]),
+ selectQ("Check 7: Select All Possible Lengths",10,28,[17,19,34,38,39,26]),
+ lesson("Step 4: Order the Angles of a Triangle",'<p>The smallest angle is opposite the shortest side. The largest angle is opposite the longest side.</p>'+box(triangle({labels:"ABC",sides:[8,14,11],rotation:-12})+'<p>Order the angles from least to greatest.</p>'+eq('BC = 8 &lt; AB = 11 &lt; AC = 14')+eq('m∠A &lt; m∠C &lt; m∠B'))+tip('Opposite means the angle at the vertex that is not on the side. Do not order based on the way the triangle looks.')),
+ orderQ("Check 8: Order the Angles","JKL",[17,23,20],false,false,24),
+ orderQ("Check 9: Order the Angles","RST",[13,9,16],true,false,106),
+ lesson("Step 5: Order the Sides of a Triangle",'<p>The shortest side is opposite the smallest angle. The longest side is opposite the largest angle.</p>'+box(triangle({labels:"DEF",angles:[48,82,50],showAngles:true,rotation:18})+'<p>Order the sides from least to greatest.</p>'+eq('48° &lt; 50° &lt; 82°')+eq(seg("EF")+' , '+seg("DE")+' , '+seg("DF")))+tip('First order the given angle measures, then identify the side opposite each angle. If one angle is missing, use the Triangle Sum Theorem.')),
+ orderQ("Check 10: Order the Sides","UVW",[37,79,64],false,true,-35),
+ orderQ("Check 11: Order the Sides","MNP",[43,90,47],true,true,18,2),
+ lesson("Step 6: The Hinge Theorem (SAS Inequality)",'<p>If two sides of one triangle are congruent to two sides of another triangle, the triangle with the larger <strong>included angle</strong> has the longer third side.</p>'+box(hingePair({theta1:82,theta2:54})+eq(seg("AB")+' ≅ '+seg("DE")+' and '+seg("AC")+' ≅ '+seg("DF"))+eq('82° > 54°')+eq('BC > EF'))+tip('Think of the two congruent sides as a hinge opening. A wider included angle makes the opposite side longer. The included angle is between the two marked sides.')),
+ compare("Check 12: Compare the Third Sides","Choose the correct symbol: KL ___ NP.",hingePair({labels:"JKL MNP".replace(" ",""),theta1:theta,theta2:theta2,rotate1:15,rotate2:-8}),false,"The angles at J and M are included between the two marked sides. Which is larger?","m∠J = "+theta+"° < m∠M = "+theta2+"°, so KL < NP."),
+ lesson("Step 7: Hinge Theorem with a Shared Side",'<p>Sometimes two triangles share a side. That side is congruent to itself by the Reflexive Property.</p>'+box(shared({a:69,b:48,rotation:10})+'<p>PQ ≅ PS, and PR ≅ PR (shared side).</p>'+eq('69° > 48°')+eq('QR > RS'))+tip('Identify both pairs of congruent sides before applying the Hinge Theorem. The shared blue segment counts as one pair.')),
+ compare("Check 13: Shared-Side Hinge Theorem","Choose the correct symbol: QR ___ RS.",shared({a:51,b:72,rotation:-12}),false,"PR is common to both triangles, and PQ ≅ PS. Compare the included angles.","51° < 72°, so QR < RS."),
+ lesson("Step 8: Find the Included Angle First",box(shared({a:56,b:64,missing:true,other:[69,47]})+'<p>In △PRS, the included angle at P is missing.</p>'+eq('m∠RPS = 180° − 69° − 47° = 64°')+eq('56° &lt; 64°')+eq('QR &lt; RS'))+box(linearPair(72)+'<p>Q, R and S lie on a straight line. The two angles at R form a linear pair.</p>'+eq('m∠PRS = 180° − 72° = 108°')+eq('72° &lt; 108°')+eq('PQ &lt; PS'))+tip('Use the Triangle Sum Theorem or Linear Pair Postulate first. Then compare the included angles.')),
+ compare("Check 14: Triangle Sum and the Hinge Theorem","Choose the correct symbol: QR ___ RS.",shared({a:63,b:54,missing:true,other:[70,56],rotation:5}),true,"Find m∠RPS using the triangle angle sum first.","m∠RPS = 180° − 70° − 56° = 54°. Since 63° > 54°, QR > RS."),
+ compare("Check 15: Linear Pair and the Hinge Theorem","Choose the correct symbol: PQ ___ PS.",linearPair(104),true,"The marked angle and ∠PRS make a linear pair; their measures add to 180°.","m∠PRS = 180° − 104° = 76°. Since 104° > 76°, PQ > PS."),
+ lesson("Step 9: Converse of the Hinge Theorem (SSS Inequality)",'<p>If two sides of one triangle are congruent to two sides of another triangle, the triangle with the longer third side has the larger included angle.</p>'+box(hingePair({theta1:73.73,theta2:50.04,s1:12,s2:14,mode:"angle",op1:16,op2:11,rotate1:8,rotate2:-10})+eq('BC = 16 > EF = 11')+eq('m∠A > m∠D'))+tip('When third sides are given, you are comparing included angles. This is the converse of the Hinge Theorem.')),
+ compare("Check 16: Converse of the Hinge Theorem","Choose the correct symbol: m∠J ___ m∠M.",hingePair({labels:"JKLMNP",s1:12,s2:14,theta1:51,theta2:78,mode:"angle",op1:12,op2:17,rotate1:15,rotate2:4}),false,"The included angles are opposite the third sides measuring 12 and 17.","12 < 17, so m∠J < m∠M by the converse of the Hinge Theorem."),
+ compare("Check 17: Converse with a Shared Side","Choose the correct symbol: m∠QPR ___ m∠RPS.",shared({a:76,b:47,mode:"sides",length1:15,length2:9,rotation:10}),true,"PR is common, PQ ≅ PS, and QR is longer than RS.","QR = 15 > RS = 9, so m∠QPR > m∠RPS."),
+ lesson("Compare the Two Theorems",box('<h3>Hinge Theorem</h3><p>Two pairs of congruent sides + larger included angle ⇒ longer third side.</p><h3>Converse of the Hinge Theorem</h3><p>Two pairs of congruent sides + longer third side ⇒ larger included angle.</p>')+tip('Check the congruent sides first. If the comparison is inside just one triangle, use the opposite side/angle relationship instead.')),
+ rangeQ("Mixed Practice: Third Side",26,14),
+ orderQ("Mixed Practice: Ordering Angles","XYZ",[22,16,19],false,false,-35),
+ orderQ("Mixed Practice: Ordering Sides","GHI",[51,35,94],true,true,8),
+ selectQ("Exit Ticket Practice: Possible Lengths",16,25,[9,10,23,40,41,42]),
+ compare("Exit Ticket Practice: Compare Two Triangles","Choose the correct symbol: m∠QPR ___ m∠RPS.",shared({a:45,b:80,mode:"sides",length1:9,length2:16,rotation:-10}),false,"Use the shared side and the marked congruent segments. Then compare the two third sides.","QR = 9 < RS = 16, so m∠QPR < m∠RPS."),
+ {title:"Lesson Complete!",complete:true}
+ ];
+}
+let pages=build(state.seed);
+if(state.page<0||state.page>=pages.length)state.page=0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$("saveMessage").textContent="Progress saved automatically in this browser."}catch(e){$("saveMessage").textContent="Progress could not be saved in this browser."}}
+function readAnswers(p){
+ if(p.kind==="mc")return [document.querySelector('input[name="answer"]:checked')?.value??""];
+ if(p.kind==="multi")return Array.from(document.querySelectorAll('input[name="answer"]:checked')).map(el=>el.value);
+ if(p.kind==="order")return p.answers.map((_,i)=>$("answer"+i)?.value??"");
+ return p.fields.map((_,i)=>$("answer"+i)?.value.trim().replace(/°$/,"").trim()??"");
+}
+function storeDraft(){const p=pages[state.page];if(!p.answers||state.done[state.page])return;state.drafts[state.page]=readAnswers(p);save()}
+function show(){
+ const p=pages[state.page],total=pages.filter(q=>q.answers).length,complete=pages.filter((q,i)=>q.answers&&state.done[i]).length,percent=Math.round((state.page+1)/pages.length*100);
+ $("progressText").textContent="Part "+(state.page+1)+" of "+pages.length+"  •  "+complete+" of "+total+" self-checks complete";
+ $("progressBar").style.width=percent+"%";document.querySelector(".progress").setAttribute("aria-valuenow",percent);
+ let h='<h2 id="pageTitle" tabindex="-1">'+p.title+'</h2>';
+ if(p.content)h+=p.content;
+ if(p.answers){
+ const done=!!state.done[state.page],draft=state.drafts[state.page]||[],selected=done?p.answers.map(String):draft;
+ h+='<p>'+p.prompt+'</p>'+box(p.diagram)+'<form id="answerForm">';
+ if(p.kind==="mc"||p.kind==="multi"){h+='<fieldset class="choices"><legend>'+(p.kind==="multi"?"Select all possible answers":"Your answer")+'</legend>'+p.options.map((v,i)=>'<label><input type="'+(p.kind==="multi"?"checkbox":"radio")+'" name="answer" value="'+i+'" '+(selected.includes(String(i))?"checked ":"")+(done?"disabled":"")+'>'+v+'</label>').join("")+'</fieldset>'}
+ else if(p.kind==="order"){h+='<div class="order-list">'+p.answers.map((_,i)=>'<label for="answer'+i+'">Position '+(i+1)+'</label><select id="answer'+i+'" '+(done?"disabled":"")+'><option value="">Choose...</option>'+p.options.map(v=>'<option value="'+v+'" '+(selected[i]===v?"selected":"")+'>'+v+'</option>').join("")+'</select>').join("")+'</div>'}
+ else h+=p.fields.map((f,i)=>'<div class="response"><label for="answer'+i+'">'+f+'</label><input type="text" inputmode="decimal" autocomplete="off" id="answer'+i+'" placeholder="Enter a number" '+(done?"disabled":"")+'></div>').join("");
+ h+='<button type="submit" '+(done?"disabled":"")+'>Check Answer</button><button type="button" class="secondary" id="hintButton" '+(done?"disabled":"")+'>Give Me a Hint</button></form><div class="feedback '+(done?"correct":"")+'" id="feedback" role="status">'+(done?"Correct! "+esc(p.why):"Enter your answer and check your work.")+'</div>';
+ }
+ if(p.complete){
+ const first=pages.filter((q,i)=>q.answers&&state.done[i]&&state.attempts[i]===1&&!state.hints[i]).length;
+ h+=box('<h3>Great Work!</h3><p>You completed <strong>'+complete+' of '+total+'</strong> self-checks.</p><p>Correct on the first try without hints: <strong>'+first+' of '+total+'</strong>.</p><h3>Remember</h3><ul><li>Add the two shortest sides and compare with the longest.</li><li>The third side is between the difference and the sum.</li><li>In one triangle, longer sides are opposite larger angles.</li><li>In two triangles with two congruent side pairs, the larger included angle is opposite the longer third side.</li></ul>')+tip('Return to Canvas to complete your teacher’s next assignment.')+'<button id="restartButton">Start New Practice</button>';
+ }
+ $("lessonContent").innerHTML=h;
+ if(p.answers){
+ const draft=state.drafts[state.page]||[];
+ if(p.fields)p.fields.forEach((_,i)=>$("answer"+i).value=state.done[state.page]?p.answers[i]:(draft[i]??""));
+ $("answerForm").addEventListener("submit",e=>{e.preventDefault();check()});$("answerForm").addEventListener("input",storeDraft);$("answerForm").addEventListener("change",storeDraft);$("hintButton").addEventListener("click",()=>{state.hints[state.page]=true;feedback(p.hint);save()});
+ }
+ if(p.complete)$("restartButton").addEventListener("click",restart);
+ $("backButton").disabled=state.page===0;$("nextButton").disabled=!!p.answers&&!state.done[state.page];$("nextButton").style.display=p.complete?"none":"inline-block";save();
+}
+function feedback(msg,cls=""){$("feedback").className="feedback "+cls;$("feedback").textContent=msg}
+function check(){
+ const p=pages[state.page];if(state.done[state.page])return;
+ const raw=readAnswers(p);
+ if(raw.length===0||raw.some(v=>v==="")){feedback("Please answer every part before checking.");return}
+ if(p.fields&&raw.some(v=>!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(v))){feedback("Please enter numbers only.");return}
+ if(p.kind==="order"&&new Set(raw).size!==raw.length){feedback("Use each option exactly once.");return}
+ state.attempts[state.page]=(state.attempts[state.page]||0)+1;
+ const matched=raw.map((v,i)=>p.kind==="order"?v===p.answers[i]:Math.abs(Number(v)-p.answers[i])<1e-8);
+ const correct=raw.length===p.answers.length&&matched.every(Boolean);
+ if(correct){state.done[state.page]=true;show();$("feedback").setAttribute("tabindex","-1");$("feedback").focus()}
+ else{feedback(p.kind==="multi"?"Not quite. Check each choice against the lower and upper bounds. Select every valid length and no others.":p.kind==="order"?"Not quite. "+matched.filter(Boolean).length+" of 3 positions are correct. Match each side to its opposite angle.":p.fields?"Not quite. "+matched.filter(Boolean).length+" of "+matched.length+" parts are correct. Review and try again.":"Not quite. Review the theorem and markings, then try again.","incorrect");storeDraft()}save();
+}
+function move(d){const p=pages[state.page];if(d>0&&p.answers&&!state.done[state.page])return;const next=state.page+d;if(next<0||next>=pages.length)return;state.page=next;show();$("pageTitle").focus();window.scrollTo({top:0,behavior:"smooth"})}
+function restart(){if(!confirm("Start over? Your saved progress for this lesson will be cleared."))return;state={page:0,done:{},attempts:{},hints:{},drafts:{},seed:(state.seed+1+Math.floor(Math.random()*19))%1000000};pages=build(state.seed);show();$("pageTitle").focus();window.scrollTo({top:0,behavior:"smooth"})}
+$("backButton").addEventListener("click",()=>move(-1));$("nextButton").addEventListener("click",()=>move(1));show();
+</script>
+</body>
+</html>
