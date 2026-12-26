@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometry 5.1 - Triangle Midsegments</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;font-family:Arial,sans-serif;background:#edf4fc;color:#183153}
+.lesson{max-width:800px;margin:auto;padding:25px;background:white;border-radius:16px;box-shadow:0 4px 20px #00000015}
+.header{color:#2563eb;font-weight:bold;font-size:14px;letter-spacing:.04em}h1{color:#1859ad;font-size:26px;margin:12px 0}h2{color:#245fa9;font-size:22px}h3{font-size:17px;color:#183153}p,li{line-height:1.6}
+.progress{background:#dbe7f7;height:12px;border-radius:10px;overflow:hidden;margin:12px 0 20px}.progress-bar{background:#2563eb;height:100%;width:0;transition:width .3s}
+.card{background:#f1f6ff;border:1px solid #d7e5f8;padding:18px;border-radius:12px;margin:18px 0}.tip{background:#eaf3ff;border-left:5px solid #2563eb;padding:14px;margin:18px 0;line-height:1.6}
+.equation{text-align:center;font:23px "Cambria Math","STIX Two Math",serif;line-height:1.5;margin:10px 0}.seg{text-decoration:overline;text-decoration-thickness:1px;font-family:"Cambria Math",serif}
+svg{display:block;width:100%;max-width:480px;margin:auto;height:auto;overflow:visible}.diagram-note{text-align:center;font-size:12px;color:#53657e;margin:0}.figure{background:#fff;border-radius:10px;padding:10px}
+input[type=text]{padding:11px;border:1px solid #8296b1;border-radius:8px;font-size:17px;width:100%;max-width:230px;margin:5px 0 13px}label{display:block;font-weight:bold}.response{margin:10px 0}
+button{background:#2563eb;color:white;border:none;border-radius:8px;padding:12px 18px;margin:6px 5px 6px 0;cursor:pointer;font-size:15px;font-weight:bold}button.secondary{background:#e2eaf5;color:#183153}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:3px solid #e5a122;outline-offset:3px}
+.feedback{background:#f1f5f9;padding:14px;border-radius:8px;margin-top:15px;min-height:48px;line-height:1.5}.correct{background:#e4f7eb;border-left:5px solid #198754}.incorrect{background:#fff1e6;border-left:5px solid #d97706}
+.navigation{margin-top:25px;display:flex;flex-wrap:wrap;gap:8px}.small{font-size:13px;color:#53657e}.choices{border:0;padding:0;margin:0}.choices legend{font-weight:bold;margin:0 0 7px}.choices label{font-weight:normal;padding:10px;border:1px solid #d7e5f8;border-radius:8px;margin:6px 0;cursor:pointer}.choices input{margin-right:10px;accent-color:#2563eb}.choices label:has(input:checked){background:#eaf3ff;border-color:#2563eb}.done-count{font-weight:bold;color:#245fa9}
+@media(max-width:500px){body{padding:8px}.lesson{padding:16px}h1{font-size:24px}.card{padding:12px}.equation{font-size:20px}}
+</style>
+</head>
+<body>
+<main class="lesson">
+<div class="header">GEOMETRY 5.1 | INTERACTIVE LESSON</div>
+<h1>Triangle Midsegments</h1>
+<p><strong>Identify, calculate and apply the Triangle Midsegment Theorem.</strong></p>
+<div id="progressText"></div><div class="progress" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressBar" class="progress-bar"></div></div>
+<div id="lessonContent"></div>
+<div class="navigation"><button id="backButton" class="secondary">Back</button><button id="nextButton">Continue</button></div>
+<p class="small" id="saveMessage">Progress saves automatically in this browser.</p>
+</main>
+<script>
+"use strict";
+const KEY="Geometry5_1TriangleMidsegments_v1";
+const $=id=>document.getElementById(id);
+const S=(s)=>'<span class="seg">'+s+'</span>';
+const eq=s=>'<div class="equation">'+s+'</div>';
+const tip=s=>'<div class="tip">'+s+'</div>';
+const box=s=>'<div class="card">'+s+'</div>';
+const lesson=(title,content)=>({title,content});
+const num=(title,prompt,diagram,fields,answers,hint,why)=>({title,prompt,diagram,fields,answers,hint,why});
+const mc=(title,prompt,diagram,options,answer,hint,why)=>({title,prompt,diagram,options,answers:[answer],hint,why});
+const midpoint=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2];
+const lerp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
+const line=(p,q,color="#183153",w=2.4)=>'<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+const txt=(p,s,size=15,color="#183153")=>'<text x="'+p[0]+'" y="'+p[1]+'" font-size="'+size+'" text-anchor="middle" dominant-baseline="central" fill="'+color+'" font-family="Arial,sans-serif" stroke="white" stroke-width="4" stroke-linejoin="round" paint-order="stroke">'+s+'</text>';
+function ticks(p,q,n){
+ const dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy),u=[dx/l,dy/l],v=[-u[1],u[0]],m=midpoint(p,q);
+ let h="";for(let i=0;i<n;i++){const t=(i-(n-1)/2)*5,c=[m[0]+t*u[0],m[1]+t*u[1]];h+=line([c[0]-v[0]*6,c[1]-v[1]*6],[c[0]+v[0]*6,c[1]+v[1]*6],"#183153",2)}return h;
+}
+function arc(p,o,q,label,rad=21,dist=39){
+ const a=Math.atan2(p[1]-o[1],p[0]-o[0]),b=Math.atan2(q[1]-o[1],q[0]-o[0]);let d=(b-a+Math.PI*3)%(Math.PI*2)-Math.PI;
+ const start=[o[0]+rad*Math.cos(a),o[1]+rad*Math.sin(a)],end=[o[0]+rad*Math.cos(a+d),o[1]+rad*Math.sin(a+d)];
+ const mid=a+d/2,at=[o[0]+dist*Math.cos(mid),o[1]+dist*Math.sin(mid)];
+ return '<path d="M '+start.join(' ')+' A '+rad+' '+rad+' 0 0 '+(d>0?1:0)+' '+end.join(' ')+'" stroke="#2563eb" stroke-width="1.8" fill="none"/>'+(label?txt(at,label,14,"#1859ad"):"");
+}
+// Triangle ABC has midpoints D on AB, E on AC and F on BC.
+// Labels may be remapped for new examples. All line positions use exact midpoints.
+function diagram({all=false,labels="ABCDEF",values={},angles=[],rotate=0,highlight="DE",description=""}={}){
+ const center=[210,145],rp=p=>{const a=rotate*Math.PI/180,x=p[0]-center[0],y=p[1]-center[1];return [center[0]+x*Math.cos(a)-y*Math.sin(a),center[1]+x*Math.sin(a)+y*Math.cos(a)]};
+ const A=rp([182,46]),B=rp([67,240]),C=rp([354,240]),D=midpoint(A,B),E=midpoint(A,C),F=midpoint(B,C),P={A,B,C,D,E,F};
+ const names="ABCDEF";let h='<polygon points="'+[A,B,C].map(p=>p.join(",")).join(" ")+'" fill="#fff" stroke="#183153" stroke-width="2.5" stroke-linejoin="round"/>';
+ for(const k of all?["DE","DF","EF"]:["DE"])h+=line(P[k[0]],P[k[1]],highlight===k||highlight==="all"?"#2563eb":"#64748b",3.2);
+ h+=ticks(A,D,1)+ticks(D,B,1)+ticks(A,E,2)+ticks(E,C,2);
+ if(all)h+=ticks(B,F,3)+ticks(F,C,3);
+ for(const k of ["A","B","C","D","E",...(all?["F"]:[])]){
+ const p=P[k],g=[(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3],v=[p[0]-g[0],p[1]-g[1]],l=Math.hypot(...v);
+ h+=txt([p[0]+v[0]/l*17,p[1]+v[1]/l*17],labels[names.indexOf(k)],16);
+ }
+ for(const [k,v] of Object.entries(values)){
+ const p=P[k[0]],q=P[k[1]],outer=["AB","AC","BC"].includes(k),m=outer?lerp(p,q,k==="BC"?0.69:0.34):midpoint(p,q),d=[q[0]-p[0],q[1]-p[1]],l=Math.hypot(...d);
+ let n=[-d[1]/l,d[0]/l],g=[(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3];
+ if(["AB","AC","BC","BF","FC","AD","DB","AE","EC"].includes(k)&&(n[0]*(m[0]-g[0])+n[1]*(m[1]-g[1])<0))n=n.map(x=>-x);
+ const offset=outer?27:19; h+=txt([m[0]+n[0]*offset,m[1]+n[1]*offset],String(v),15,"#1859ad");
+ }
+ for(const [k,v,dist] of angles)h+=arc(P[k[0]],P[k[1]],P[k[2]],v,20,dist||37);
+ const alt=description||"Triangle "+labels.slice(0,3)+", with "+labels[3]+" and "+labels[4]+" marked as midpoints"+(all?", and "+labels[5]+" marked on the third side":"")+". "+Object.entries(values).map(([k,v])=>[...k].map(c=>labels[names.indexOf(c)]).join("")+" = "+v).join("; ")+". "+angles.map(([k,v])=>"Angle "+[...k].map(c=>labels[names.indexOf(c)]).join("")+" marked "+v).join("; ");
+ return '<div class="figure"><svg viewBox="0 0 420 310" role="img" aria-label="'+alt.replace(/"/g,"&quot;")+'">'+h+'</svg><p class="diagram-note">Diagram not necessarily drawn to scale.</p></div>';
+}
+let state={page:0,done:{},attempts:{},hints:{},drafts:{},seed:Math.floor(Math.random()*1000000)};
+try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&Number.isInteger(saved.page)&&Number.isInteger(saved.seed)&&saved.done&&saved.attempts&&saved.hints&&saved.drafts)state=saved}catch(e){}
+function build(seed){
+ let t=seed%5, u=seed%4;
+ const m=12+t*2, n=15+u, p=18+t;
+ const x=4+t, mid=3*x+2, full=2*mid, c=8*x-full;
+ const a=46+t*2,b=70-u*3, third=180-a-b, angleX=6+t, angleVal=5*angleX+18, supp=180-angleVal, qconst=supp-7*angleX;
+ return [
+ lesson("Your Mission",'<h3>Learning Targets</h3><p>By the end of this lesson, you will be able to:</p><ol><li>Identify midsegments of a triangle.</li><li>Use the Triangle Midsegment Theorem to identify parallel segments.</li><li>Find missing side lengths and perimeters.</li><li>Solve equations involving midsegments and angle measures.</li></ol>'+tip('Have your notebook or scratch paper ready. Pay attention to the congruence tick marks.')),
+ lesson("Step 1: What Is a Triangle Midsegment?",'<p>A <strong>triangle midsegment</strong> is a segment connecting the midpoints of two sides of a triangle.</p>'+box(diagram({labels:"JKLPQR"})+'<p>P is the midpoint of JK, and Q is the midpoint of JL. So '+S('PQ')+' is a midsegment of △JKL.</p>')+tip('Match the tick marks. A midsegment connects two midpoints, not a vertex to a midpoint (that would be a median).')),
+ mc("Check 1: Identify the Midsegment","In △RST, U and V are the marked midpoints. Which segment is a midsegment?",diagram({labels:"RSTUVW",rotate:12}),["RU","UV","ST","SV"],1,"Find the segment that connects the two marked midpoints.","UV joins the midpoint of RS to the midpoint of RT."),
+ lesson("Step 2: Triangle Midsegment Theorem",'<p>If a segment joins the midpoints of two sides of a triangle, then it is <strong>parallel</strong> to the third side and <strong>half as long</strong> as the third side.</p>'+box(diagram({labels:"JKLPQR",values:{DE:16,BC:32}})+eq(S('PQ')+' ∥ '+S('KL'))+eq('PQ = ½(KL)')+eq('KL = 2(PQ)'))+tip('To find the midsegment, divide the third side by 2. To find the third side, multiply the midsegment by 2.')),
+ lesson("Step 3: Identify Parallel Segments",'<p>Every triangle has three midsegments. Each one is parallel to the side it does not touch.</p>'+box(diagram({all:true,highlight:"all",labels:"ABCDEF"})+eq(S('DE')+' ∥ '+S('BC'))+eq(S('DF')+' ∥ '+S('AC'))+eq(S('EF')+' ∥ '+S('AB')))+tip('Find the one side of the original triangle that does not contain either endpoint of the midsegment. That is its parallel side.')),
+ mc("Check 2: Parallel Segments","In △PQR, L, M and N are midpoints. Which list contains all three pairs of parallel segments?",diagram({all:true,labels:"PQRLMN",rotate:-18,highlight:"all"}),["LM ∥ PQ; LN ∥ QR; MN ∥ PR","LM ∥ QR; LN ∥ PR; MN ∥ PQ","LM ∥ PR; LN ∥ PQ; MN ∥ QR","All three midsegments are parallel to QR"],1,"Each midsegment is parallel to the side it does not touch.","LM ∥ QR, LN ∥ PR and MN ∥ PQ."),
+ lesson("Step 4: Missing Lengths",box(diagram({all:true,highlight:"all",values:{BC:38,AC:30,EF:13}})+'<p>Find DE, DF, AB and AD.</p>'+eq('DE = ½(38) = 19')+eq('DF = ½(30) = 15')+eq('AB = 2(13) = 26')+eq('AD = ½(26) = 13'))+tip('A midpoint also divides its own side into two congruent segments. Keep track of whether the problem asks for a whole side or just half of it.')),
+ num("Check 3: Missing Lengths","D, E and F are midpoints. Find each requested length.",diagram({all:true,highlight:"all",values:{BC:42,AC:36,EF:14}}),["DE","DF","AB","AD"],[21,18,28,14],"DE and DF are half their parallel sides. AB is twice EF. D is the midpoint of AB.","DE = 21, DF = 18, AB = 28 and AD = 14."),
+ lesson("Step 5: Perimeter",'<p>The perimeter is the sum of the three outside side lengths.</p>'+box(diagram({all:true,highlight:"all",values:{DE:17,DF:14,AB:24}})+'<p>Find the perimeter of △ABC.</p>'+eq('BC = 2(17) = 34')+eq('AC = 2(14) = 28')+eq('P = 24 + 34 + 28 = 86'))+tip('Find all three outside side lengths before adding. The perimeter of the original triangle is twice the perimeter of its midsegment triangle.')),
+ num("Check 4: Perimeter","Given the marked midpoints, find the perimeter of △XYZ.",diagram({all:true,labels:"XYZGHI",highlight:"all",values:{DE:m,DF:n,EF:p},rotate:10}),["Perimeter"],[2*(m+n+p)],"Double each midsegment to get the three outer sides, then add.","Perimeter = 2("+m+" + "+n+" + "+p+") = "+2*(m+n+p)+"."),
+ lesson("Step 6: Algebra with Midsegments",'<p>When lengths are expressions, write an equation using the theorem.</p>'+box(diagram({values:{DE:"4x + 3",BC:"11x − 9"}})+eq('2(4x + 3) = 11x − 9')+eq('8x + 6 = 11x − 9')+eq('15 = 3x')+eq('x = 5')+'<h3>Find the requested length.</h3>'+eq('DE = 4(5) + 3 = 23')+eq('BC = 11(5) − 9 = 46'))+tip('Always double the MIDSEGMENT expression. If the problem asks for a length, substitute x back into the appropriate expression.')),
+ num("Check 5: Solve for x","D and E are midpoints. Find x.",diagram({values:{DE:"3x + 2",BC:"8x − "+c},rotate:-8}),["x"],[x],"Write 2(3x + 2) = 8x − "+c+".","6x + 4 = 8x − "+c+", so 2x = "+(c+4)+" and x = "+x+"."),
+ num("Check 6: Find the Actual Length","Find both x and the length of BC.",diagram({values:{DE:"5x − 4",BC:"7x + 10"}}),["x","BC"],[6,52],"Set 2(5x − 4) = 7x + 10, then substitute into BC.","10x − 8 = 7x + 10, so x = 6. BC = 7(6) + 10 = 52."),
+ lesson("Step 7: Perimeter with Algebra",box(diagram({all:true,highlight:"all",values:{DE:22,DF:"4x + 1",EF:19,AC:"10x − 12"}})+'<p>Find the perimeter of △ABC.</p>'+eq('2(4x + 1) = 10x − 12')+eq('8x + 2 = 10x − 12')+eq('x = 7')+eq('AC = 10(7) − 12 = 58')+eq('AB = 2(19) = 38, BC = 2(22) = 44')+eq('P = 38 + 44 + 58 = 140'))),
+ num("Check 7: Algebra and Perimeter","Find x and the perimeter of △ABC.",diagram({all:true,highlight:"all",values:{DE:20,EF:18,DF:"3x + 4",AC:"9x − 7"}}),["x","Perimeter"],[5,114],"Use 2(3x + 4) = 9x − 7. Then use all three outside sides.","6x + 8 = 9x − 7, so x = 5. AC = 38, AB = 36 and BC = 40. Perimeter = 114."),
+ lesson("Step 8: Parallel Lines and Angle Measures",'<p>A midsegment is parallel to the third side. The other sides of the triangle act as transversals.</p>'+box(diagram({angles:[["ABC","58°",41],["ADE","58°",41],["BDE","122°",40],["BAC","64°",40],["ACB","58°",43]]})+'<p><strong>Corresponding angles:</strong> ∠ADE ≅ ∠ABC because DE ∥ BC.</p>'+eq('m∠ADE = 58°')+'<p><strong>Linear pair:</strong> ∠ADE and ∠BDE are supplementary.</p>'+eq('m∠BDE = 180° − 58° = 122°'))+tip('Corresponding angles are congruent. Same-side interior angles and linear pairs are supplementary. The angles inside a triangle add to 180°.')),
+ num("Check 8: Missing Angles","Use DE ∥ BC, the given angles and the Triangle Sum Theorem. Enter angle measures in degrees.",diagram({angles:[["ABC",a+"°",42],["BAC",b+"°",42],["ADE","?",40],["BDE","?",39],["ACB","?",40],["AED","?",39]]}),["m∠ADE","m∠BDE","m∠ACB","m∠AED"],[a,180-a,third,third],"∠ADE corresponds to ∠ABC. ∠BDE forms a linear pair with ∠ADE. Use the triangle sum to find ∠ACB.","m∠ADE = "+a+"°, m∠BDE = "+(180-a)+"°, m∠ACB = "+third+"°, and m∠AED = "+third+"°."),
+ lesson("Step 9: Angle Expressions",box(diagram({angles:[["ABC","(8x − 10)°",54],["ADE","(5x + 14)°",55]]})+'<p>These angles are corresponding, so they are equal.</p>'+eq('8x − 10 = 5x + 14')+eq('3x = 24')+eq('x = 8')+eq('m∠ABC = 8(8) − 10 = 54°'))+box(diagram({angles:[["ABC","(4x + 12)°",54],["BDE","(7x + 25)°",55]]})+'<p>These angles are same-side interior, so they add to 180°.</p>'+eq('(4x + 12) + (7x + 25) = 180')+eq('11x + 37 = 180')+eq('x = 13'))+tip('First identify the angle relationship. Then decide whether to set the expressions equal or add them to 180°.')),
+ num("Check 9: Corresponding Angles","Find x and m∠ABC.",diagram({angles:[["ABC","(9x − 16)°",55],["ADE","(6x + 11)°",55]]}),["x","m∠ABC"],[9,65],"Corresponding angles are congruent. Set 9x − 16 equal to 6x + 11.","3x = 27, so x = 9. m∠ABC = 9(9) − 16 = 65°."),
+ num("Check 10: Supplementary Angles","Find x and m∠BDE.",diagram({angles:[["ABC","(5x + 18)°",55],["BDE","(7x "+(qconst<0?"− "+(-qconst):"+ "+qconst)+")°",60]]}),["x","m∠BDE"],[angleX,supp],"These same-side interior angles are supplementary. Add the expressions and set the sum equal to 180.","12x + "+(18+qconst)+" = 180, so x = "+angleX+". m∠BDE = "+supp+"°."),
+ mc("Mixed Practice: Which Equation?","D and E are midpoints. Which equation would you use to find x?",diagram({values:{DE:"2x + 7",BC:"7x − 4"},rotate:15}),["2x + 7 = 7x − 4","2(7x − 4) = 2x + 7","2(2x + 7) = 7x − 4","(2x + 7) + (7x − 4) = 180"],2,"The midsegment is half as long as the parallel side.","Double the midsegment: 2(2x + 7) = 7x − 4."),
+ num("Mixed Practice: Lengths","D, E and F are midpoints. Find the requested lengths.",diagram({all:true,highlight:"all",values:{DE:25,AB:34,AC:44},rotate:-13}),["BC","EF","DF","EC"],[50,17,22,22],"Match each midsegment to its parallel side; E is the midpoint of AC.","BC = 50, EF = 17, DF = 22 and EC = 22."),
+ num("Exit Ticket Practice","Find x and the perimeter of △ABC.",diagram({all:true,highlight:"all",values:{AB:48,DE:27,DF:"5x − 2",AC:"12x − 20"}}),["x","Perimeter"],[8,178],"Use 2(5x − 2) = 12x − 20. Remember to find BC as well.","10x − 4 = 12x − 20, so x = 8. AC = 76, BC = 54 and AB = 48. Perimeter = 178."),
+ num("Exit Ticket Practice: Angles","Find x and m∠BDE.",diagram({angles:[["ABC","(3x + 11)°",55],["BDE","(8x + 4)°",60]]}),["x","m∠BDE"],[15,124],"The marked angles are same-side interior angles. Their sum is 180°.","11x + 15 = 180, so x = 15. m∠BDE = 8(15) + 4 = 124°."),
+ {title:"Lesson Complete!",complete:true}
+ ];
+}
+let pages=build(state.seed);
+if(state.page<0||state.page>=pages.length)state.page=0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$("saveMessage").textContent="Progress saved automatically in this browser."}catch(e){$("saveMessage").textContent="Progress could not be saved in this browser."}}
+function storeDraft(){const p=pages[state.page];if(!p.answers||state.done[state.page])return;state.drafts[state.page]=p.options?[document.querySelector('input[name="answer"]:checked')?.value??""]:p.fields.map((_,i)=>$("answer"+i)?.value??"");save()}
+function show(){
+ const p=pages[state.page],total=pages.filter(q=>q.answers).length,complete=pages.filter((q,i)=>q.answers&&state.done[i]).length,percent=Math.round((state.page+1)/pages.length*100);
+ $("progressText").textContent="Part "+(state.page+1)+" of "+pages.length+"  •  "+complete+" of "+total+" self-checks complete";
+ $("progressBar").style.width=percent+"%";document.querySelector(".progress").setAttribute("aria-valuenow",percent);
+ let h='<h2 id="pageTitle" tabindex="-1">'+p.title+'</h2>';
+ if(p.content)h+=p.content;
+ if(p.answers){
+ const done=!!state.done[state.page],draft=state.drafts[state.page]||[];
+ h+='<p>'+p.prompt+'</p>'+box(p.diagram)+'<form id="answerForm">';
+ if(p.options){h+='<fieldset class="choices"><legend>Your answer</legend>'+p.options.map((v,i)=>'<label><input type="radio" name="answer" value="'+i+'" '+((done?i===p.answers[0]:String(i)===draft[0])?"checked ":"")+(done?"disabled":"")+'>'+v+'</label>').join("")+'</fieldset>'}
+ else h+=p.fields.map((f,i)=>'<div class="response"><label for="answer'+i+'">'+f+'</label><input type="text" inputmode="decimal" autocomplete="off" id="answer'+i+'" placeholder="Enter a number" '+(done?"disabled":"")+'></div>').join("");
+ h+='<button type="submit" '+(done?"disabled":"")+'>Check Answer</button><button type="button" class="secondary" id="hintButton" '+(done?"disabled":"")+'>Give Me a Hint</button></form><div class="feedback '+(done?"correct":"")+'" id="feedback" role="status">'+(done?"Correct! "+p.why:"Enter your answer and check your work.")+'</div>';
+ }
+ if(p.complete){
+ const first=pages.filter((q,i)=>q.answers&&state.done[i]&&state.attempts[i]===1&&!state.hints[i]).length;
+ h+=box('<h3>Great Work!</h3><p>You completed <strong>'+complete+' of '+total+'</strong> self-checks.</p><p>Correct on the first try without hints: <strong>'+first+' of '+total+'</strong>.</p><h3>Remember the Triangle Midsegment Theorem</h3><ul><li>A midsegment joins two midpoints.</li><li>It is parallel to the third side and half as long.</li><li>Use parallel-line angle relationships to solve angle problems.</li></ul>')+tip('Return to Canvas to complete your teacher’s next assignment.')+'<button id="restartButton">Start New Practice</button>';
+ }
+ $("lessonContent").innerHTML=h;
+ if(p.answers){
+ const draft=state.drafts[state.page]||[];
+ if(p.fields)p.fields.forEach((_,i)=>$("answer"+i).value=state.done[state.page]?p.answers[i]:(draft[i]??""));
+ $("answerForm").addEventListener("submit",e=>{e.preventDefault();check()});$("answerForm").addEventListener("input",storeDraft);$("hintButton").addEventListener("click",()=>{state.hints[state.page]=true;feedback(p.hint);save()});
+ }
+ if(p.complete)$("restartButton").addEventListener("click",restart);
+ $("backButton").disabled=state.page===0;$("nextButton").disabled=!!p.answers&&!state.done[state.page];$("nextButton").style.display=p.complete?"none":"inline-block";save();
+}
+function feedback(msg,cls=""){$("feedback").className="feedback "+cls;$("feedback").textContent=msg}
+function check(){
+ const p=pages[state.page];if(state.done[state.page])return;
+ const raw=p.options?[document.querySelector('input[name="answer"]:checked')?.value??""]:p.fields.map((_,i)=>$("answer"+i).value.trim().replace(/°$/,"").trim());
+ if(raw.some(v=>v==="")){feedback("Please answer every part before checking.");return}
+ if(raw.some(v=>!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(v))){feedback("Please enter numbers only (a degree symbol is optional).");return}
+ state.attempts[state.page]=(state.attempts[state.page]||0)+1;
+ const matched=raw.map((v,i)=>Math.abs(Number(v)-p.answers[i])<1e-8);
+ if(matched.every(Boolean)){state.done[state.page]=true;show();$("feedback").setAttribute("tabindex","-1");$("feedback").focus()}
+ else {feedback(p.fields?"Not quite. "+matched.filter(Boolean).length+" of "+matched.length+" parts are correct. Review the theorem and try again.":"Not quite. Review the markings and try again.","incorrect");storeDraft()}
+ save();
+}
+function move(d){const p=pages[state.page];if(d>0&&p.answers&&!state.done[state.page])return;const next=state.page+d;if(next<0||next>=pages.length)return;state.page=next;show();$("pageTitle").focus();window.scrollTo({top:0,behavior:"smooth"})}
+function restart(){if(!confirm("Start over? Your saved progress for this lesson will be cleared."))return;state={page:0,done:{},attempts:{},hints:{},drafts:{},seed:(state.seed+1+Math.floor(Math.random()*19))%1000000};pages=build(state.seed);show();$("pageTitle").focus();window.scrollTo({top:0,behavior:"smooth"})}
+$("backButton").addEventListener("click",()=>move(-1));$("nextButton").addEventListener("click",()=>move(1));show();
+</script>
+</body>
+</html>
