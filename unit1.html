@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 1 Geometry Lessons</title>
+<style>
+:root {
+    color-scheme: light;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #222;
+    background: #eef3fa;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    line-height: 1.6;
+}
+
+header {
+    padding: 28px 20px;
+    color: white;
+    text-align: center;
+    background: linear-gradient(135deg, #0057b8, #3f87ff);
+}
+
+header h1 { margin: 0 0 6px; }
+header p { margin: 0; }
+
+main {
+    width: min(900px, calc(100% - 32px));
+    margin: 28px auto;
+}
+
+.card {
+    margin: 18px 0;
+    padding: 24px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .09);
+}
+
+h2, h3 { color: #0057b8; }
+h2 { margin-top: 0; }
+
+.example {
+    padding: 16px;
+    border-left: 5px solid #3f87ff;
+    background: #f3f7ff;
+    white-space: pre-line;
+}
+
+.lesson-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+a, button {
+    font: inherit;
+}
+
+.button-link, .answer {
+    display: inline-block;
+    padding: 10px 15px;
+    color: white;
+    text-decoration: none;
+    border: 0;
+    border-radius: 8px;
+    background: #0057b8;
+    cursor: pointer;
+}
+
+.button-link:hover, .answer:hover:not(:disabled) { background: #003f88; }
+.button-link:focus-visible, .answer:focus-visible { outline: 3px solid #ffbf47; outline-offset: 2px; }
+.answer { display: block; width: 100%; margin-top: 8px; text-align: left; }
+.answer:disabled { cursor: default; opacity: .8; }
+
+.question {
+    margin: 18px 0;
+    padding: 18px;
+    border-radius: 10px;
+    background: #f5f8fc;
+}
+
+.feedback { min-height: 1.6em; margin: 10px 0 0; font-weight: 600; }
+.progress-track { height: 22px; overflow: hidden; border-radius: 12px; background: #ddd; }
+.progress-bar {
+    width: 0;
+    height: 100%;
+    color: white;
+    text-align: center;
+    line-height: 22px;
+    background: #248a45;
+    transition: width .2s ease;
+}
+
+.source-link { color: #0057b8; }
+.muted { color: #555; }
+
+@media (max-width: 520px) {
+    .card { padding: 18px; }
+    .lesson-nav { flex-direction: column; }
+    .lesson-nav a { text-align: center; }
+}
+</style>
+</head>
+<body>
+<header>
+    <h1 id="lesson-title">Unit 1 Geometry</h1>
+    <p id="unit-label"></p>
+</header>
+<main>
+    <nav class="lesson-nav card" aria-label="Lesson navigation">
+        <a class="button-link" href="index.html">← Course home</a>
+        <a class="button-link" id="previous-link">← Previous lesson</a>
+        <a class="button-link" id="next-link">Next lesson →</a>
+    </nav>
+
+    <section class="card" aria-labelledby="target-heading">
+        <h2 id="target-heading">Learning target</h2>
+        <p id="target"></p>
+    </section>
+
+    <section class="card" aria-labelledby="notes-heading">
+        <h2 id="notes-heading">Lesson notes</h2>
+        <div id="notes"></div>
+        <h3>Worked example</h3>
+        <p class="example" id="example"></p>
+    </section>
+
+    <section class="card" aria-labelledby="practice-heading">
+        <h2 id="practice-heading">Check your understanding</h2>
+        <p>Choose an answer for each question. Read the explanation, then move on.</p>
+        <div class="progress-track" role="progressbar" aria-label="Practice questions correct" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
+            <div class="progress-bar" id="progress-bar">0 / 3 correct</div>
+        </div>
+        <div id="questions"></div>
+        <p class="feedback" id="overall-feedback" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+        <h2>Keep practicing</h2>
+        <p class="muted">Use your class notes and practice sheet to try additional problems.</p>
+        <a class="source-link" id="worksheet-link">Open the original notes / practice PDF</a>
+    </section>
+</main>
+<script>
+const lessons = [
+    {
+        id: "1.0",
+        title: "Geometry Dictionary",
+        unit: "Unit 1A · Foundations of Geometry",
+        target: "I can use precise geometric vocabulary to describe basic figures and their relationships.",
+        notes: [
+            "A point names an exact location. A line extends forever in two directions; a plane is a flat surface that extends without end.",
+            "A segment has two endpoints. A ray has one endpoint and extends forever in one direction. An angle is formed by two rays with a common endpoint, called its vertex.",
+            "Points on the same line are collinear; points in the same plane are coplanar. A midpoint divides a segment into two congruent segments, and a bisector divides a segment or angle into two congruent parts."
+        ],
+        example: "Use the figure name that matches each description:\n• Starts at A, passes through B, and continues forever: ray AB\n• Has endpoints C and D: segment CD\n• Two rays sharing endpoint V: angle with vertex V",
+        pdf: "Geometry_1.0_Geometry_Dictionary.pdf",
+        questions: [
+            { q: "What is the common endpoint of the rays that form an angle called?", choices: ["The vertex", "The midpoint", "The plane"], answer: "The vertex", why: "The shared endpoint of an angle's rays is its vertex." },
+            { q: "Which figure has one endpoint and extends forever in one direction?", choices: ["A line", "A ray", "A segment"], answer: "A ray", why: "A ray begins at one endpoint and continues in one direction." },
+            { q: "Points that lie on the same line are…", choices: ["Coplanar", "Collinear", "Congruent"], answer: "Collinear", why: "Collinear means lying on the same line." }
+        ]
+    },
+    {
+        id: "1.1",
+        title: "Points, Lines, and Planes",
+        unit: "Unit 1A · Foundations of Geometry",
+        target: "I can describe points, lines, and planes and identify the figures formed by their intersections.",
+        notes: [
+            "Points, lines, and planes are the basic building blocks of geometry. A line is determined by two distinct points; a plane is determined by three noncollinear points.",
+            "Two distinct lines that meet intersect at one point. If two planes intersect, their intersection is a line.",
+            "When naming a plane with points, choose three points that are not all on one line."
+        ],
+        example: "If planes P and Q share points A and B, and A and B are distinct, then their common intersection is line AB.",
+        pdf: "Geometry_1.1_Points_Lines_and_Planes.pdf",
+        questions: [
+            { q: "Two distinct planes intersect in what figure?", choices: ["A point", "A line", "A segment"], answer: "A line", why: "The intersection of two distinct planes is a line." },
+            { q: "How many noncollinear points determine a plane?", choices: ["Two", "Three", "Four"], answer: "Three", why: "Three noncollinear points lie in exactly one plane." },
+            { q: "Two distinct lines that intersect share…", choices: ["Exactly one point", "Exactly one plane only", "No points"], answer: "Exactly one point", why: "Intersecting distinct lines meet at one point." }
+        ]
+    },
+    {
+        id: "1.2",
+        title: "Segment Addition Postulate",
+        unit: "Unit 1A · Foundations of Geometry",
+        target: "I can use segment addition, congruence, and midpoint definitions to find lengths.",
+        notes: [
+            "If B is between A and C, the Segment Addition Postulate says AB + BC = AC.",
+            "Congruent segments have equal lengths. A midpoint lies between a segment's endpoints and divides the segment into two congruent parts.",
+            "A segment bisector passes through a segment's midpoint. Draw a quick sketch and mark the order of the points before writing an equation."
+        ],
+        example: "B is between A and C. If AB = 7 and BC = 11, then AC = AB + BC = 7 + 11 = 18.",
+        pdf: "Geometry_1.2_Segment_Addition_Postulate.pdf",
+        questions: [
+            { q: "B is between A and C. If AB = 5 and BC = 9, what is AC?", choices: ["4", "14", "45"], answer: "14", why: "Segment addition gives AC = AB + BC = 5 + 9 = 14." },
+            { q: "M is the midpoint of segment XY, and XY = 20. What is XM?", choices: ["10", "20", "40"], answer: "10", why: "A midpoint creates two equal halves, so XM = 20 ÷ 2 = 10." },
+            { q: "If segment AB is congruent to segment CD and AB = 8, then CD is…", choices: ["4", "8", "16"], answer: "8", why: "Congruent segments have equal lengths." }
+        ]
+    },
+    {
+        id: "1.3",
+        title: "Distance and Midpoint Formulas",
+        unit: "Unit 1A · Foundations of Geometry",
+        target: "I can find distances and midpoints on a coordinate plane and use a midpoint to find an endpoint.",
+        notes: [
+            "For points (x₁, y₁) and (x₂, y₂), distance is √((x₂ − x₁)² + (y₂ − y₁)²). It comes from the Pythagorean Theorem.",
+            "The midpoint is the average of the coordinates: ((x₁ + x₂)/2, (y₁ + y₂)/2).",
+            "If an endpoint and midpoint are known, double each midpoint coordinate and subtract the matching endpoint coordinate to find the other endpoint."
+        ],
+        example: "Between A(−2, 1) and B(4, 9):\nDistance = √(6² + 8²) = √100 = 10\nMidpoint = ((−2 + 4)/2, (1 + 9)/2) = (1, 5)",
+        pdf: "Geometry_1.3_Distance_and_Midpoint_Formulas.pdf",
+        questions: [
+            { q: "What is the midpoint of (2, 4) and (8, 10)?", choices: ["(5, 7)", "(6, 6)", "(10, 14)"], answer: "(5, 7)", why: "Average the coordinates: ((2+8)/2, (4+10)/2) = (5, 7)." },
+            { q: "What is the distance between (0, 0) and (3, 4)?", choices: ["5", "7", "25"], answer: "5", why: "√(3² + 4²) = √25 = 5." },
+            { q: "The midpoint of A(1, 3) and B is (4, 7). What is B?", choices: ["(7, 11)", "(5, 10)", "(3, 4)"], answer: "(7, 11)", why: "B = (2·4−1, 2·7−3) = (7, 11)." }
+        ]
+    },
+    {
+        id: "1.4",
+        title: "Partitioning a Segment",
+        unit: "Unit 1A · Foundations of Geometry",
+        target: "I can locate a point that divides a segment into a given ratio.",
+        notes: [
+            "A point P partitions segment AB into AP and PB. The ratio AP:PB compares the lengths of those two parts.",
+            "For A(x₁, y₁), B(x₂, y₂), and AP:PB = m:n, the coordinates of P are ((n·x₁ + m·x₂)/(m+n), (n·y₁ + m·y₂)/(m+n)).",
+            "The weights are opposite the endpoints: a 1:2 ratio places P one-third of the way from A to B. Check the result by confirming that P lies between the endpoints."
+        ],
+        example: "A = (0, 0), B = (12, 6), and AP:PB = 1:2.\nP = ((2·0 + 1·12)/3, (2·0 + 1·6)/3) = (4, 2).\nP is one-third of the way from A to B.",
+        pdf: "Geometry_1.4_Partitioning_a_Segment.pdf",
+        questions: [
+            { q: "If AP:PB = 1:3, what fraction of the full segment is AP?", choices: ["1/3", "1/4", "3/4"], answer: "1/4", why: "There are 1 + 3 = 4 equal ratio parts; AP is one of them." },
+            { q: "A = (0, 0), B = (10, 0). What is the point one-half of the way from A to B?", choices: ["(2, 0)", "(5, 0)", "(10, 5)"], answer: "(5, 0)", why: "Halfway between the endpoints is the midpoint, (5, 0)." },
+            { q: "For AP:PB = 2:1, is P closer to A or to B?", choices: ["A", "B", "Equally close"], answer: "B", why: "AP is the longer part, so P is closer to B." }
+        ]
+    },
+    {
+        id: "1.5",
+        title: "Angles and Angle Addition",
+        unit: "Unit 1A · Foundations of Geometry",
+        target: "I can classify angles and use angle addition and angle bisectors to solve for measures.",
+        notes: [
+            "An angle is named with its vertex in the middle, such as ∠ABC. Its measure describes the amount of rotation between its sides.",
+            "An acute angle is less than 90°, a right angle is 90°, an obtuse angle is between 90° and 180°, and a straight angle is 180°.",
+            "If ray BD lies inside ∠ABC, then m∠ABD + m∠DBC = m∠ABC. An angle bisector divides an angle into two congruent angles. Perpendicular lines meet at right angles."
+        ],
+        example: "Ray BD splits ∠ABC. If m∠ABD = 35° and m∠DBC = 42°, then m∠ABC = 35° + 42° = 77°.",
+        pdf: "Geometry_1.5_Intro_to_Angles_Angle_Addition_Postulate.pdf",
+        questions: [
+            { q: "An angle measures 125°. How is it classified?", choices: ["Acute", "Right", "Obtuse"], answer: "Obtuse", why: "An obtuse angle is greater than 90° and less than 180°." },
+            { q: "An angle bisector divides a 68° angle into…", choices: ["Two 34° angles", "Two 68° angles", "One 34° angle and one 36° angle"], answer: "Two 34° angles", why: "The bisector creates two congruent angles: 68° ÷ 2 = 34°." },
+            { q: "Adjacent angles measure 24° and 51°. What is their whole angle?", choices: ["27°", "75°", "1,224°"], answer: "75°", why: "Angle addition gives 24° + 51° = 75°." }
+        ]
+    },
+    {
+        id: "1.6",
+        title: "Angle Relationships",
+        unit: "Unit 1A · Foundations of Geometry",
+        target: "I can use angle-pair relationships to find unknown angle measures.",
+        notes: [
+            "Adjacent angles share a vertex and a side without overlapping interiors. Vertical angles are opposite angles formed by two intersecting lines; vertical angles are congruent.",
+            "A linear pair is a pair of adjacent angles whose noncommon sides form a line. Linear-pair angles are supplementary.",
+            "Complementary angles have measures that add to 90°. Supplementary angles have measures that add to 180°. Complementary or supplementary angles do not have to be adjacent."
+        ],
+        example: "Two angles form a linear pair. If one is 118°, the other is 180° − 118° = 62°.",
+        pdf: "Geometry_1.6_Angle_Relationships.pdf",
+        questions: [
+            { q: "A vertical angle is 73°. What is its opposite vertical angle?", choices: ["17°", "73°", "107°"], answer: "73°", why: "Vertical angles are congruent." },
+            { q: "An angle forms a linear pair with a 129° angle. What is its measure?", choices: ["51°", "61°", "129°"], answer: "51°", why: "Linear-pair angles sum to 180°: 180° − 129° = 51°." },
+            { q: "Two angles are complementary. One is 38°. What is the other?", choices: ["52°", "142°", "218°"], answer: "52°", why: "Complementary angles total 90°: 90° − 38° = 52°." }
+        ]
+    },
+    {
+        id: "1.7",
+        title: "Inductive Reasoning and Counterexamples",
+        unit: "Unit 1B · Logic and Proof",
+        target: "I can use patterns to make conjectures and use counterexamples to test universal claims.",
+        notes: [
+            "Inductive reasoning uses observed examples or patterns to form a conjecture—a statement believed to be true based on the evidence.",
+            "A pattern can suggest a rule, but checking several cases does not prove that the rule is always true.",
+            "One valid counterexample is enough to disprove a claim that says something is true for every case."
+        ],
+        example: "Sequence: 4, 7, 10, 13, … The differences are all 3, so a reasonable conjecture is that each term increases by 3. More terms support the pattern but do not prove every possible claim about it.",
+        pdf: "Geometry_1.7_Inductive_Reasoning_Conjectures_Counterexamples.pdf",
+        questions: [
+            { q: "What is a conjecture?", choices: ["A conclusion suggested by observed patterns", "A statement proved from definitions", "A diagram with no labels"], answer: "A conclusion suggested by observed patterns", why: "Inductive reasoning uses observed cases to suggest a conjecture." },
+            { q: "How many counterexamples are needed to disprove a universal claim?", choices: ["One", "Three", "Every possible case"], answer: "One", why: "A single case where the claim fails disproves an 'always' statement." },
+            { q: "A pattern fits the first 20 examples. Is that alone a proof that it always works?", choices: ["Yes", "No"], answer: "No", why: "A finite set of examples can suggest a rule but cannot establish it for every case." }
+        ]
+    },
+    {
+        id: "1.8",
+        title: "Conditional and Biconditional Statements",
+        unit: "Unit 1B · Logic and Proof",
+        target: "I can identify the parts of a conditional statement and write its related statements.",
+        notes: [
+            "A conditional statement has the form “If p, then q.” The hypothesis is p; the conclusion is q.",
+            "The converse switches the hypothesis and conclusion. The inverse negates both parts. The contrapositive switches and negates both parts.",
+            "A conditional and its contrapositive are logically equivalent. A biconditional says “p if and only if q” and is true when both the conditional and its converse are true."
+        ],
+        example: "Conditional: If a figure is a square, then it has four sides.\nConverse: If a figure has four sides, then it is a square.\nThe converse is false; a non-square quadrilateral is a counterexample.",
+        pdf: "Geometry_1.8_Conditional_Statements_and_Biconditional_Statements.pdf",
+        questions: [
+            { q: "In “If a figure is a square, then it has four equal sides,” what is the hypothesis?", choices: ["The figure is a square", "It has four equal sides"], answer: "The figure is a square", why: "The hypothesis is the part immediately after “if.”" },
+            { q: "Which statement is the converse of “If p, then q”?", choices: ["If q, then p", "If not p, then not q", "If not q, then not p"], answer: "If q, then p", why: "The converse switches the hypothesis and conclusion." },
+            { q: "Which related statement is logically equivalent to a conditional?", choices: ["Its converse", "Its inverse", "Its contrapositive"], answer: "Its contrapositive", why: "A conditional and its contrapositive always have the same truth value." }
+        ]
+    },
+    {
+        id: "1.9",
+        title: "Properties of Equality",
+        unit: "Unit 1B · Logic and Proof",
+        target: "I can name properties of equality and use them to justify steps in an equation.",
+        notes: [
+            "The reflexive property says a = a; the symmetric property lets you reverse an equality; the transitive property combines equalities through a shared value.",
+            "The addition, subtraction, multiplication, and division properties of equality allow the same operation on both sides. Division is valid only when dividing by a nonzero number.",
+            "The substitution property allows one quantity to replace another quantity known to be equal."
+        ],
+        example: "If x + 4 = 11, subtract 4 from both sides (Subtraction Property of Equality): x + 4 − 4 = 11 − 4. Therefore x = 7.",
+        pdf: "Geometry_1.9_Properties_of_Equality_Intro_to_Algebraic_Proofs.pdf",
+        questions: [
+            { q: "If a = b, which property lets you conclude b = a?", choices: ["Symmetric", "Reflexive", "Substitution"], answer: "Symmetric", why: "The symmetric property reverses an equality." },
+            { q: "From x = 5, what property justifies replacing x with 5 in another expression?", choices: ["Substitution", "Transitive", "Addition"], answer: "Substitution", why: "Substitution replaces a quantity with an equal quantity." },
+            { q: "To solve 3x = 21, what property justifies dividing both sides by 3?", choices: ["Division Property of Equality", "Reflexive Property", "Segment Addition"], answer: "Division Property of Equality", why: "The same nonzero number is divided from both sides." }
+        ]
+    },
+    {
+        id: "1.10",
+        title: "Algebraic Proofs",
+        unit: "Unit 1B · Logic and Proof",
+        target: "I can organize algebraic steps into a proof and name a reason for each step.",
+        notes: [
+            "An algebraic proof is a sequence of equivalent statements that demonstrates a conclusion from given information.",
+            "Each line needs a reason, such as a given fact, a property of equality, combining like terms, or simplifying.",
+            "Keep equations balanced: perform the same valid operation on both sides, and use the order of operations carefully."
+        ],
+        example: "Given 3x + 4 = 19, prove x = 5:\n3x + 4 = 19  (Given)\n3x = 15      (Subtraction Property of Equality)\nx = 5         (Division Property of Equality)",
+        pdf: "Geometry_1.10_Algebraic_Proofs.pdf",
+        questions: [
+            { q: "Solve 2x + 7 = 19. What is x?", choices: ["5", "6", "13"], answer: "6", why: "Subtract 7 to get 2x = 12, then divide by 2." },
+            { q: "What should accompany each line in a formal algebraic proof?", choices: ["A reason", "A new variable", "A drawing only"], answer: "A reason", why: "Each step must be justified by a given or a property." },
+            { q: "From 5x = 30 to x = 6, which property is used?", choices: ["Division Property of Equality", "Addition Property of Equality", "Symmetric Property"], answer: "Division Property of Equality", why: "Divide both sides by 5 to isolate x." }
+        ]
+    },
+    {
+        id: "1.11",
+        title: "Segment Proofs",
+        unit: "Unit 1B · Logic and Proof",
+        target: "I can use segment definitions and postulates to prove statements about lengths and midpoints.",
+        notes: [
+            "A segment proof combines geometric definitions with algebraic reasoning. Translate words such as midpoint, bisects, and congruent into precise statements.",
+            "If M is the midpoint of AB, then M lies between A and B and AM = MB. If AM = MB and M lies on AB between the endpoints, then M is the midpoint.",
+            "Use the Segment Addition Postulate when a point lies between two others. Keep the statement and its reason aligned at every step."
+        ],
+        example: "Given: M is the midpoint of AB. Prove: AM = MB.\n1. M is the midpoint of AB — Given\n2. AM = MB — Definition of midpoint",
+        pdf: "Geometry_1.11_Segment_Proofs.pdf",
+        questions: [
+            { q: "M is the midpoint of AB and AB = 18. What is AM?", choices: ["9", "18", "36"], answer: "9", why: "A midpoint divides the segment into two equal parts." },
+            { q: "Which definition justifies AM = MB when M is the midpoint of AB?", choices: ["Definition of midpoint", "Angle Addition Postulate", "Transitive Property"], answer: "Definition of midpoint", why: "The definition of midpoint states that it divides a segment into two congruent segments." },
+            { q: "A point P lies between A and B. Which equation represents segment addition?", choices: ["AP + PB = AB", "AP = AB + PB", "AP · PB = AB"], answer: "AP + PB = AB", why: "The two smaller lengths add to the entire segment." }
+        ]
+    },
+    {
+        id: "1.12",
+        title: "Angle Proofs",
+        unit: "Unit 1B · Logic and Proof",
+        target: "I can use angle relationships and definitions to write a justified angle proof.",
+        notes: [
+            "Angle proofs use facts such as angle addition, the definition of a linear pair, and the Vertical Angles Theorem.",
+            "Angles that form a linear pair are supplementary. Vertical angles are congruent, so their measures are equal.",
+            "After translating the geometric relationship into an equation, use algebra properties to solve. State both the measure relationship and its reason."
+        ],
+        example: "∠1 and ∠2 are vertical angles. If m∠1 = 3x + 10 and m∠2 = 5x − 6:\n3x + 10 = 5x − 6  (Vertical Angles Theorem)\n16 = 2x            (Subtraction Property)\nx = 8              (Division Property)\nEach angle measures 34°.",
+        pdf: "Geometry_1.12_Angle_Proofs.pdf",
+        questions: [
+            { q: "What theorem justifies that vertical angles have equal measures?", choices: ["Vertical Angles Theorem", "Segment Addition Postulate", "Triangle Sum Theorem"], answer: "Vertical Angles Theorem", why: "Vertical angles are congruent, so their measures are equal." },
+            { q: "Angles in a linear pair have measures that add to…", choices: ["90°", "180°", "360°"], answer: "180°", why: "A linear pair is supplementary." },
+            { q: "A linear-pair angle measures 64°. What is the other angle?", choices: ["26°", "116°", "296°"], answer: "116°", why: "Supplementary angles total 180°; 180° − 64° = 116°." }
+        ]
+    }
+];
+
+const params = new URLSearchParams(window.location.search);
+const requestedId = params.get("lesson");
+const lessonIndex = lessons.findIndex((lesson) => lesson.id === requestedId);
+const currentIndex = lessonIndex >= 0 ? lessonIndex : 0;
+const lesson = lessons[currentIndex];
+
+document.title = `${lesson.id} ${lesson.title} | Geometry`;
+document.getElementById("lesson-title").textContent = `${lesson.id} · ${lesson.title}`;
+document.getElementById("unit-label").textContent = lesson.unit;
+document.getElementById("target").textContent = lesson.target;
+document.getElementById("example").textContent = lesson.example;
+
+const notes = document.getElementById("notes");
+lesson.notes.forEach((note) => {
+    const paragraph = document.createElement("p");
+    paragraph.textContent = note;
+    notes.append(paragraph);
+});
+
+const worksheetLink = document.getElementById("worksheet-link");
+worksheetLink.href = `resources/unit1/${lesson.pdf}`;
+worksheetLink.target = "_blank";
+worksheetLink.rel = "noopener";
+
+function setLessonLink(id, label) {
+    const link = document.getElementById(id);
+    if (label !== null) {
+        link.href = `unit1.html?lesson=${lessons[label].id}`;
+    } else {
+        link.hidden = true;
+    }
+}
+
+setLessonLink("previous-link", currentIndex > 0 ? currentIndex - 1 : null);
+setLessonLink("next-link", currentIndex < lessons.length - 1 ? currentIndex + 1 : null);
+
+let correctCount = 0;
+let answeredCount = 0;
+const questionList = document.getElementById("questions");
+const progress = document.querySelector('[role="progressbar"]');
+const progressBar = document.getElementById("progress-bar");
+const overallFeedback = document.getElementById("overall-feedback");
+
+lesson.questions.forEach((item, index) => {
+    const article = document.createElement("article");
+    article.className = "question";
+
+    const prompt = document.createElement("p");
+    const strong = document.createElement("strong");
+    strong.textContent = `${index + 1}. ${item.q}`;
+    prompt.append(strong);
+    article.append(prompt);
+
+    const feedback = document.createElement("p");
+    feedback.className = "feedback";
+    feedback.setAttribute("aria-live", "polite");
+
+    item.choices.forEach((choice) => {
+        const button = document.createElement("button");
+        button.className = "answer";
+        button.type = "button";
+        button.textContent = choice;
+        button.addEventListener("click", () => {
+            if (button.disabled) return;
+            article.querySelectorAll("button").forEach((option) => { option.disabled = true; });
+            answeredCount += 1;
+            const isCorrect = choice === item.answer;
+            if (isCorrect) {
+                correctCount += 1;
+                feedback.textContent = `Correct. ${item.why}`;
+                feedback.style.color = "#176b32";
+            } else {
+                feedback.textContent = `Not quite. ${item.why} The answer is ${item.answer}.`;
+                feedback.style.color = "#9c2f2f";
+            }
+            const percentage = Math.round(correctCount / lesson.questions.length * 100);
+            progress.setAttribute("aria-valuenow", String(correctCount));
+            progressBar.style.width = `${percentage}%`;
+            progressBar.textContent = `${correctCount} / ${lesson.questions.length} correct`;
+            if (answeredCount === lesson.questions.length) {
+                overallFeedback.textContent = `Practice complete: ${correctCount} of ${lesson.questions.length} correct.`;
+            }
+        });
+        article.append(button);
+    });
+
+    article.append(feedback);
+    questionList.append(article);
+});
+</script>
+</body>
+</html>
