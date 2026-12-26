@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometry 5.2 - Perpendicular Bisectors and Angle Bisectors</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:20px;font-family:Arial,sans-serif;background:#edf4fc;color:#183153}
+.lesson{max-width:800px;margin:auto;padding:25px;background:white;border-radius:16px;box-shadow:0 4px 20px #00000015}
+.header{color:#2563eb;font-weight:bold;font-size:14px;letter-spacing:.04em}h1{color:#1859ad;font-size:26px;margin:12px 0}h2{color:#245fa9;font-size:22px}h3{font-size:17px;color:#183153}p,li{line-height:1.6}
+.progress{background:#dbe7f7;height:12px;border-radius:10px;overflow:hidden;margin:12px 0 20px}.progress-bar{background:#2563eb;height:100%;width:0;transition:width .3s}
+.card{background:#f1f6ff;border:1px solid #d7e5f8;padding:18px;border-radius:12px;margin:18px 0}.tip{background:#eaf3ff;border-left:5px solid #2563eb;padding:14px;margin:18px 0;line-height:1.6}
+.equation{text-align:center;font:23px "Cambria Math","STIX Two Math",serif;line-height:1.5;margin:10px 0;overflow-x:auto}.seg{text-decoration:overline;text-decoration-thickness:1px;font-family:"Cambria Math",serif}
+svg{display:block;width:100%;max-width:480px;margin:auto;height:auto}.diagram-note{text-align:center;font-size:12px;color:#53657e;margin:0}.figure{background:#fff;border-radius:10px;padding:10px}
+input[type=text]{padding:11px;border:1px solid #8296b1;border-radius:8px;font-size:17px;width:100%;max-width:230px;margin:5px 0 13px}label{display:block;font-weight:bold}.response{margin:10px 0}
+button{background:#2563eb;color:white;border:none;border-radius:8px;padding:12px 18px;margin:6px 5px 6px 0;cursor:pointer;font-size:15px;font-weight:bold}button.secondary{background:#e2eaf5;color:#183153}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:3px solid #e5a122;outline-offset:3px}
+.feedback{background:#f1f5f9;padding:14px;border-radius:8px;margin-top:15px;min-height:48px;line-height:1.5}.correct{background:#e4f7eb;border-left:5px solid #198754}.incorrect{background:#fff1e6;border-left:5px solid #d97706}
+.navigation{margin-top:25px;display:flex;flex-wrap:wrap;gap:8px}.small{font-size:13px;color:#53657e}
+.choices{border:0;padding:0;margin:0}.choices legend{font-weight:bold;margin:0 0 7px}.choices label{font-weight:normal;padding:10px;border:1px solid #d7e5f8;border-radius:8px;margin:6px 0;cursor:pointer}.choices input{margin-right:10px;accent-color:#2563eb}.choices label:has(input:checked){background:#eaf3ff;border-color:#2563eb}
+@media(max-width:500px){body{padding:8px}.lesson{padding:16px}h1{font-size:24px}.card{padding:12px}.equation{font-size:20px}}
+</style>
+</head>
+<body>
+<main class="lesson">
+<div class="header">GEOMETRY 5.2 | INTERACTIVE LESSON</div>
+<h1>Perpendicular Bisectors and Angle Bisectors</h1>
+<p><strong>Use the bisector theorems and their converses to find missing measures.</strong></p>
+<div id="progressText"></div><div class="progress" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressBar" class="progress-bar"></div></div>
+<div id="lessonContent"></div>
+<div class="navigation"><button id="backButton" class="secondary">Back</button><button id="nextButton">Continue</button></div>
+<p class="small" id="saveMessage">Progress saves automatically in this browser.</p>
+</main>
+<script>
+"use strict";
+const KEY="Geometry5_2BisectorTheorems_v1";
+const $=id=>document.getElementById(id);
+const seg=s=>'<span class="seg">'+s+'</span>';
+const eq=s=>'<div class="equation">'+s+'</div>';
+const tip=s=>'<div class="tip">'+s+'</div>';
+const box=s=>'<div class="card">'+s+'</div>';
+const lesson=(title,content)=>({title,content});
+const num=(title,prompt,diagram,fields,answers,hint,why)=>({title,prompt,diagram,fields,answers,hint,why});
+const mc=(title,prompt,diagram,options,answer,hint,why)=>({title,prompt,diagram,options,answers:[answer],hint,why});
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],mul=(a,k)=>[a[0]*k,a[1]*k],mid=(a,b)=>mul(add(a,b),.5),unit=a=>mul(a,1/Math.hypot(...a)),normal=a=>[-a[1],a[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
+const line=(p,q,color="#183153",w=2.4,dash="")=>'<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>';
+const txt=(p,s,size=16,color="#183153")=>{const a='<text x="'+p[0]+'" y="'+p[1]+'" font-size="'+size+'" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" ';return a+'fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">'+s+'</text>'+a+'fill="'+color+'">'+s+'</text>'};
+const point=p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.4" fill="#183153"/>';
+function tick(p,q,n=1){const m=mid(p,q),u=unit(sub(q,p)),v=normal(u);let h="";for(let i=0;i<n;i++){const c=add(m,mul(u,(i-(n-1)/2)*5));h+=line(add(c,mul(v,-6)),add(c,mul(v,6)),"#183153",2)}return h}
+function right(o,p,q){const a=mul(unit(sub(p,o)),12),b=mul(unit(sub(q,o)),12),s=add(o,a),t=add(s,b),e=add(o,b);return '<polyline points="'+[s,t,e].map(x=>x.join(",")).join(" ")+'" fill="none" stroke="#183153" stroke-width="2"/>'}
+function arrow(p,q,color="#183153"){const u=unit(sub(q,p)),v=normal(u),base=add(q,mul(u,-9));return line(p,q,color,2.5)+'<polyline points="'+[add(base,mul(v,4)),q,add(base,mul(v,-4))].map(x=>x.join(",")).join(" ")+'" stroke="'+color+'" stroke-width="2.4" fill="none"/>'}
+function arc(o,p,q,label="",r=30,d=90){const a=Math.atan2(p[1]-o[1],p[0]-o[0]),b=Math.atan2(q[1]-o[1],q[0]-o[0]);let t=(b-a+3*Math.PI)%(2*Math.PI)-Math.PI;
+ const start=add(o,[r*Math.cos(a),r*Math.sin(a)]),end=add(o,[r*Math.cos(a+t),r*Math.sin(a+t)]),at=add(o,[d*Math.cos(a+t/2),d*Math.sin(a+t/2)]);
+ return '<path d="M '+start.join(" ")+' A '+r+' '+r+' 0 0 '+(t>0?1:0)+' '+end.join(" ")+'" stroke="#2563eb" stroke-width="2" fill="none"/>'+(label?txt(at,label,14,"#1859ad"):"")}
+function rot(p,a){const c=[240,170],v=sub(p,c),t=a*Math.PI/180;return add(c,[v[0]*Math.cos(t)-v[1]*Math.sin(t),v[0]*Math.sin(t)+v[1]*Math.cos(t)])}
+function valueLabel(p,q,v,away,offset=22){const m=mid(p,q);let n=normal(unit(sub(q,p)));if(dot(n,sub(m,away))<0)n=mul(n,-1);return txt(add(m,mul(n,offset)),String(v),15,"#1859ad")}
+function figure(h,desc,scale=false){return '<div class="figure"><svg viewBox="0 0 480 340" role="img" aria-label="'+desc.replace(/"/g,"&quot;")+'">'+h+'</svg><p class="diagram-note">'+(scale?"Coordinate grid drawn to scale.":"Diagram not necessarily drawn to scale.")+'</p></div>'}
+// A,B = endpoints; C = point on perpendicular bisector; D = foot.
+function pb({mode="theorem",labels="ABCD",values={},rotate=0,description=""}={}){
+ const A=rot([114,234],rotate),B=rot([366,234],rotate),C=rot([240,65],rotate),D=mid(A,B),P={A,B,C,D},g=mul(add(add(A,B),C),1/3);
+ const u=unit(sub(C,D)),v=unit(sub(B,A));
+ let h=line(A,B)+line(A,C)+line(B,C);
+ h+=mode==="theorem"||mode==="both"?arrow(add(D,mul(u,-46)),add(C,mul(u,21)),"#2563eb")+arrow(add(C,mul(u,21)),add(D,mul(u,-46)),"#2563eb"):line(C,D,"#2563eb",2.7,mode==="converseLine"?"6 5":"");
+ if(mode!=="converseLine")h+=right(D,C,B);
+ if(mode==="theorem"||mode==="both")h+=tick(A,D)+tick(D,B);
+ if(mode==="converse"||mode==="converseLine"||mode==="both")h+=tick(A,C,2)+tick(B,C,2);
+ for(const k of "ABC"){const p=P[k];h+=point(p)+txt(k==="C"?add(add(C,mul(u,8)),mul(v,-17)):add(p,mul(unit(sub(p,g)),17)),labels["ABCD".indexOf(k)])}
+ h+=point(D)+txt(add(add(D,mul(u,-15)),mul(v,15)),labels[3]);
+ for(const [k,val] of Object.entries(values))h+=valueLabel(P[k[0]],P[k[1]],val,g,k==="AD"||k==="DB"?36:35);
+ const desc=description||"Segment "+labels.slice(0,2)+", point "+labels[2]+", and point "+labels[3]+" on the segment. "+(mode==="theorem"?"Equal half-segments and perpendicular bisector marked.":mode==="converseLine"?"Equal distances from the point to both endpoints marked; blue connecting segment dashed.":mode==="converse"?"Equal distances from the point to both endpoints and perpendicular at the foot marked.":"Both pairs of distances congruent and right angle marked.")+" "+Object.entries(values).map(([k,val])=>[...k].map(ch=>labels["ABCD".indexOf(ch)]).join("")+" = "+val).join("; ");
+ return figure(h,desc);
+}
+// A = angle vertex; B,C = perpendicular feet; D = interior point.
+// The feet are calculated by orthogonal projection onto the angle rays.
+function ab({mode="theorem",labels="ABCD",values={},angles=[],rotate=0,description=""}={}){
+ const origin=[85,170],interior=[310,170],theta=Math.PI/6;
+ const u=[Math.cos(theta),-Math.sin(theta)],v=[Math.cos(theta),Math.sin(theta)],offset=sub(interior,origin);
+ const A=rot(origin,rotate),B=rot(add(origin,mul(u,dot(offset,u))),rotate),C=rot(add(origin,mul(v,dot(offset,v))),rotate),D=rot(interior,rotate),P={A,B,C,D};
+ const top=rot(add(origin,mul(u,265)),rotate),bottom=rot(add(origin,mul(v,265)),rotate),end=rot([360,170],rotate);
+ let h=arrow(A,top)+arrow(A,bottom)+arrow(A,end,"#2563eb")+line(B,D)+line(C,D)+right(B,A,D)+right(C,A,D);
+ if(mode==="theorem"||mode==="both")h+=arc(A,B,D,"",31)+arc(A,D,C,"",31);
+ if(mode==="converse"||mode==="both")h+=tick(B,D)+tick(C,D);
+ h+=point(A)+point(B)+point(C)+point(D);
+ h+=txt(rot([65,170],rotate),labels[0])+txt(add(B,mul(unit(sub(B,D)),16)),labels[1])+txt(add(C,mul(unit(sub(C,D)),16)),labels[2])+txt(rot([319,185],rotate),labels[3]);
+ for(const [k,val] of Object.entries(values))h+=valueLabel(P[k[0]],P[k[1]],val,A,37);
+ for(const [key,val] of angles)h+=arc(P[key[1]],P[key[0]],P[key[2]],val,46,103);
+ const desc=description||"Angle "+labels[1]+labels[0]+labels[2]+" with interior point "+labels[3]+". Perpendicular distances from point "+labels[3]+" to both sides are marked. "+(mode==="theorem"?"Equal half-angles marked.":mode==="converse"?"Equal perpendicular distances marked.":"Equal angles and equal distances marked.")+" "+Object.entries(values).map(([k,val])=>[...k].map(ch=>labels["ABCD".indexOf(ch)]).join("")+" = "+val).join("; ")+". "+angles.map(([k,val])=>"Angle "+[...k].map(ch=>labels["ABCD".indexOf(ch)]).join("")+" = "+val).join("; ");
+ return figure(h,desc);
+}
+function coord(A,B,P,labels="ABP"){
+ const scale=22,ox=232,oy=185,xy=p=>[ox+p[0]*scale,oy-p[1]*scale];let h="";
+ for(let i=-7;i<=7;i++){h+=line(xy([i,-6]),xy([i,7]),"#e0e9f5",1);if(i!==0)h+=txt(add(xy([i,0]),[0,12]),i,11,"#53657e")}
+ for(let j=-6;j<=7;j++){h+=line(xy([-7,j]),xy([7,j]),"#e0e9f5",1);if(j!==0)h+=txt(add(xy([0,j]),[-12,0]),j,11,"#53657e")}
+ h+=arrow(xy([-7.6,0]),xy([7.6,0]),"#64748b")+arrow(xy([0,-6.5]),xy([0,7.5]),"#64748b")+txt(xy([8,0]),"x",13)+txt(xy([0,7.7]),"y",13);
+ const pts=[A,B,P].map(xy);h+=line(pts[0],pts[1],"#183153",3)+line(pts[0],pts[2],"#2563eb",2.5)+line(pts[1],pts[2],"#2563eb",2.5);
+ pts.forEach((q,i)=>{h+=point(q)+txt(add(q,[Math.abs(q[0]-ox)<26?18:0,i===0?18:-17]),labels[i],15)});
+ return figure(h,"Coordinate plane: "+[A,B,P].map((q,i)=>labels[i]+" ("+q.join(", ")+")").join("; ")+". Blue segments connect the third point to the endpoints.",true);
+}
+const expr=(a,b)=>a+"x "+(b<0?"− "+(-b):"+ "+b);
+let state={page:0,done:{},attempts:{},hints:{},drafts:{},seed:Math.floor(Math.random()*1000000)};
+try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&Number.isInteger(saved.page)&&Number.isInteger(saved.seed)&&saved.done&&saved.attempts&&saved.hints&&saved.drafts)state=saved}catch(e){}
+function build(seed){
+ const t=seed%5,u=seed%4;
+ const x=5+t,half=4*x+3;
+ const ax=6+u,ang=4*ax+5,axc=2*ax+5;
+ const ex=7+t;
+ const dx=9+u,da=3*dx+7,dc=3*dx+7-5*dx;
+ return [
+ lesson("Your Mission",'<h3>Learning Targets</h3><p>By the end of this lesson, you will be able to:</p><ol><li>Apply the Perpendicular Bisector Theorem and its converse.</li><li>Use the distance formula to determine whether a point lies on a perpendicular bisector.</li><li>Apply the Angle Bisector Theorem and its converse.</li><li>Solve equations to find missing segment lengths and angle measures.</li></ol>'+tip('Have your notebook or scratch paper ready. Equidistant means the same distance from two objects.')),
+ lesson("Step 1: Perpendicular Bisector Theorem",'<p>A perpendicular bisector is perpendicular to a segment and passes through its midpoint.</p>'+box(pb({mode:"theorem"})+'<p><strong>Perpendicular Bisector Theorem:</strong> If a point lies on the perpendicular bisector of a segment, then it is equidistant from the endpoints of that segment.</p>'+eq(seg('CD')+' ⟂ '+seg('AB')+' and AD = DB')+eq('⇒ CA = CB'))+tip('The right-angle square tells you the lines are perpendicular. Matching tick marks on AD and DB tell you D is a midpoint. Therefore the two slanted segments are congruent.')),
+ mc("Check 1: Identify the Congruent Segments","In this diagram, the blue line is the perpendicular bisector of JK. Which equality must be true?",pb({labels:"JKLM",rotate:12}),["JL = LK","JL = JM","LM = JK","LM = MK"],0,"The point on the perpendicular bisector is L. Which distances start at L and end at J and K?","JL = LK because L is equidistant from the endpoints of JK."),
+ lesson("Step 2: Solve for x and a Length",box(pb({mode:"theorem",values:{AC:"5x + 6",BC:"8x − 15"}})+'<p>Find x and AC. C lies on the perpendicular bisector of AB.</p>'+eq('5x + 6 = 8x − 15')+eq('21 = 3x')+eq('x = 7')+eq('AC = 5(7) + 6 = 41'))+tip('Set the two endpoint distances equal. If the question asks for a segment length, substitute x back into the expression.')),
+ num("Check 2: Solve for x","Find x using the markings in the diagram.",pb({mode:"theorem",labels:"RSTU",values:{AC:"4x + 3",BC:expr(7,3-3*x)},rotate:180}),["x"],[x],"RT = ST. Set 4x + 3 equal to "+expr(7,3-3*x)+".","4x + 3 = "+expr(7,3-3*x)+", so 3x = "+3*x+" and x = "+x+"."),
+ num("Check 3: Find a Segment Length","Find x and length QR.",pb({mode:"theorem",labels:"PQRD",values:{AC:"6x − 7",BC:"3x + 17"}}),["x","QR"],[8,41],"PR and QR are equal because R lies on the perpendicular bisector of PQ. After solving for x, substitute into QR.","6x − 7 = 3x + 17, so x = 8. QR = 3(8) + 17 = 41."),
+ lesson("Step 3: Converse of the Perpendicular Bisector Theorem",'<p>A converse switches the hypothesis and conclusion of a theorem.</p>'+box(pb({mode:"converseLine",labels:"EFGH"})+'<p><strong>Converse:</strong> If a point is equidistant from the endpoints of a segment, then the point lies on the perpendicular bisector of that segment.</p>'+eq('GE = GF')+eq('⇒ the perpendicular bisector of EF passes through G'))+box(pb({mode:"both",labels:"EFGH"})+'<p>If H is the foot of the perpendicular from G to EF, then EH = HF.</p>')+tip('When the two slanted segments are marked congruent, work backward: the point is on the perpendicular bisector.')),
+ mc("Check 4: Apply the Converse","C is equidistant from A and B, and CD is perpendicular to AB. What can you conclude?",pb({mode:"converse",rotate:-13}),["CD = AB","AD = DB","AC = AB","AD = CD"],1,"The converse puts C on the perpendicular bisector of AB.","CD meets AB at its midpoint D, so AD = DB."),
+ lesson("Step 4: Find a Half or the Whole Segment",box(pb({mode:"converse",values:{AD:"5x − 8",DB:"2x + 13"},rotate:-10})+'<p>Find x, AD and AB.</p>'+eq('5x − 8 = 2x + 13')+eq('3x = 21')+eq('x = 7')+eq('AD = 5(7) − 8 = 27')+eq('AB = AD + DB = 2(27) = 54'))+tip('AD and DB are the two halves of AB. When asked for the entire segment, double either half.')),
+ num("Check 5: Find a Half Segment","Find x and the length of EF.",pb({mode:"converse",labels:"EGHF",values:{AD:"2x + 9",DB:expr(5,9-3*ex)},rotate:90}),["x","EF"],[ex,2*ex+9],"H is equidistant from E and G; EF = FG. Set their expressions equal.","2x + 9 = "+expr(5,9-3*ex)+", so x = "+ex+". EF = "+(2*ex+9)+"."),
+ num("Check 6: Find the Whole Segment","Find x and AB.",pb({mode:"converse",values:{AD:"4x + 3",DB:expr(7,3-3*x)},rotate:0}),["x","AB"],[x,2*half],"AD = DB; solve for x, then double the length of AD.","4x + 3 = "+expr(7,3-3*x)+", so x = "+x+". AD = "+half+" and AB = "+2*half+"."),
+ lesson("Step 5: Perpendicular Bisectors on the Coordinate Plane",'<p>To decide whether a point lies on a perpendicular bisector, compare its distances to the endpoints of the segment.</p>'+eq('d = √[(x₂ − x₁)² + (y₂ − y₁)²]')+box(coord([-4,-1],[2,3],[-3,4],"JKL")+'<p>Does L(−3, 4) lie on the perpendicular bisector of JK, where J(−4, −1) and K(2, 3)?</p>'+eq('JL = √[(−3 + 4)² + (4 + 1)²] = √26')+eq('KL = √[(−3 − 2)² + (4 − 3)²] = √26')+'<p>Yes. JL = KL, so L is equidistant from J and K.</p>')+tip('You do not have to find the midpoint or slope. You can compare the squared distances, since equal nonnegative squared distances give equal distances.')),
+ num("Check 7: Compare Distances","A(−2, −3), B(4, 1) and P(−1, 2). Find the squared distances AP² and BP².",coord([-2,-3],[4,1],[-1,2]),["AP²","BP²"],[26,26],"Use (x₂ − x₁)² + (y₂ − y₁)² for each endpoint.","AP² = 1² + 5² = 26 and BP² = (−5)² + 1² = 26. P lies on the perpendicular bisector."),
+ mc("Check 8: Does the Point Lie on the Bisector?","A(−2, −3), B(4, 1) and P(0, 2). Does P lie on the perpendicular bisector of AB?",coord([-2,-3],[4,1],[0,2]),["Yes, AP = BP.","No, AP ≠ BP."],1,"Find AP² and BP², then compare.","AP² = 29 and BP² = 17, so P is not equidistant from A and B."),
+ lesson("Step 6: Angle Bisector Theorem",'<p>An angle bisector divides an angle into two congruent angles.</p>'+box(ab({mode:"theorem"})+'<p><strong>Angle Bisector Theorem:</strong> If a point is on the bisector of an angle, then it is equidistant from the sides of the angle.</p>'+eq('∠BAD ≅ ∠DAC')+eq(seg('BD')+' ⟂ '+seg('AB')+' and '+seg('CD')+' ⟂ '+seg('AC'))+eq('⇒ BD = CD'))+tip('The distance from a point to a line is measured along a perpendicular segment. Do not use the distance from D to vertex A. This is the distance-to-the-sides theorem, not the triangle side-ratio theorem.')),
+ mc("Check 9: Identify the Equal Distances","The blue ray from J through M bisects ∠KJL. Which segments must be congruent?",ab({mode:"theorem",labels:"JKLM",rotate:-8}),["JK and JL","KM and LM","JM and KM","JM and LM"],1,"Follow the two perpendicular segments from M to the sides of the angle.","KM = LM, since M lies on the angle bisector."),
+ lesson("Step 7: Find x and the Distance to a Side",box(ab({mode:"theorem",values:{BD:"7x − 4",CD:"3x + 24"}})+'<p>Find x and BD.</p>'+eq('7x − 4 = 3x + 24')+eq('4x = 28')+eq('x = 7')+eq('BD = 7(7) − 4 = 45'))+tip('The angle bisector makes the two perpendicular distances equal. Set the length expressions equal.')),
+ num("Check 10: Angle Bisector Lengths","Find x and the length of BD.",ab({mode:"theorem",values:{BD:"4x + 7",CD:expr(7,7-3*ax)},rotate:4}),["x","BD"],[ax,4*ax+7],"BD and CD are perpendicular distances to the sides; set them equal.","4x + 7 = "+expr(7,7-3*ax)+", so x = "+ax+". BD = "+(4*ax+7)+"."),
+ lesson("Step 8: Converse of the Angle Bisector Theorem",box(ab({mode:"converse"})+'<p><strong>Converse:</strong> If a point lies in the interior of an angle and is equidistant from the sides of the angle, then it lies on the angle bisector.</p>'+eq('BD = CD, BD ⟂ AB, CD ⟂ AC')+eq('⇒ ∠BAD ≅ ∠DAC'))+tip('If the perpendicular distances are marked congruent, the angles at the vertex are equal. Use the interior-point condition.')),
+ mc("Check 11: Angle Bisector Converse","P lies inside ∠QRS. The perpendicular distances from P to the two sides are congruent. Which conclusion is justified?",ab({mode:"converse",labels:"RQSP",rotate:-6}),["∠QRP ≅ ∠PRS","QR = PS","∠RQP ≅ ∠QRP","RP = RQ"],0,"Equal perpendicular distances imply that the ray from R through P bisects the angle.","∠QRP ≅ ∠PRS, by the converse of the Angle Bisector Theorem."),
+ lesson("Step 9: Find an Individual Angle",box(ab({mode:"converse",angles:[["BAD","(6x − 8)°"],["DAC","(3x + 13)°"]]})+'<p>Find m∠BAD.</p>'+eq('6x − 8 = 3x + 13')+eq('3x = 21')+eq('x = 7')+eq('m∠BAD = 6(7) − 8 = 34°'))+tip('The two angle expressions are equal because the perpendicular distances are equal. Substitute into the expression for the requested angle.')),
+ num("Check 12: Find an Angle Measure","Find x and m∠BAD.",ab({mode:"converse",angles:[["BAD","("+expr(4,5)+")°"],["DAC","("+expr(2,axc)+")°"]]}),["x","m∠BAD"],[ax,ang],"BD = CD, so ∠BAD ≅ ∠DAC. Set the two angle expressions equal.","4x + 5 = "+expr(2,axc)+", so x = "+ax+". m∠BAD = "+ang+"°."),
+ lesson("Step 10: Find the Entire Angle",box(ab({mode:"converse",angles:[["BAD","(2x + 12)°"],["DAC","(5x − 18)°"]]})+'<p>Find m∠BAC, the entire angle.</p>'+eq('2x + 12 = 5x − 18')+eq('30 = 3x')+eq('x = 10')+eq('m∠BAD = 2(10) + 12 = 32°')+eq('m∠BAC = 2(32°) = 64°'))+tip('Always check the requested angle name. If it describes the entire angle, add the two equal parts.')),
+ num("Check 13: Find the Entire Angle","Find x and m∠BAC.",ab({mode:"converse",angles:[["BAD","(3x + 7)°"],["DAC","("+expr(5,dc)+")°"]],rotate:5}),["x","m∠BAC"],[dx,2*da],"The two angle expressions are equal. Find one angle, then double it.","3x + 7 = "+expr(5,dc)+", so x = "+dx+". Each half equals "+da+"°. m∠BAC = "+2*da+"°."),
+ mc("Mixed Practice: Which Theorem?","C is equidistant from A and B. Which theorem explains why C lies on the perpendicular bisector of AB?",pb({mode:"converseLine",rotate:-20}),["Perpendicular Bisector Theorem","Converse of the Perpendicular Bisector Theorem","Angle Bisector Theorem","Converse of the Angle Bisector Theorem"],1,"The equality of the endpoint distances is given, and you are concluding the point lies on a bisector.","This is the converse of the Perpendicular Bisector Theorem."),
+ num("Mixed Practice: Whole Segment","Find x and the length of JK.",pb({mode:"converse",labels:"JKLM",values:{AD:"6x − 12",DB:"4x + 8"},rotate:180}),["x","JK"],[10,96],"Because LJ = LK and LM is perpendicular to JK, JM = MK. Equal expressions give x; double to get JK.","6x − 12 = 4x + 8, so x = 10. JM = 48 and JK = 96."),
+ num("Exit Ticket Practice: Perpendicular Bisector","Find x and CA.",pb({mode:"theorem",values:{AC:"3x + 14",BC:"7x − 18"},rotate:8}),["x","CA"],[8,38],"Use the theorem to set CA = CB, then substitute.","3x + 14 = 7x − 18, so x = 8 and CA = 38."),
+ num("Exit Ticket Practice: Angle Bisector","Find x and m∠QRS.",ab({mode:"converse",labels:"RQSP",angles:[["BAD","(5x − 9)°"],["DAC","(2x + 15)°"]],rotate:-5}),["x","m∠QRS"],[8,62],"The marked perpendicular distances are equal. Use the converse and then double the smaller angle.","5x − 9 = 2x + 15, so x = 8. Each half measures 31°, and m∠QRS = 62°."),
+ {title:"Lesson Complete!",complete:true}
+ ];
+}
+let pages=build(state.seed);
+if(state.page<0||state.page>=pages.length)state.page=0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$("saveMessage").textContent="Progress saved automatically in this browser."}catch(e){$("saveMessage").textContent="Progress could not be saved in this browser."}}
+function storeDraft(){const p=pages[state.page];if(!p.answers||state.done[state.page])return;state.drafts[state.page]=p.options?[document.querySelector('input[name="answer"]:checked')?.value??""]:p.fields.map((_,i)=>$("answer"+i)?.value??"");save()}
+function show(){
+ const p=pages[state.page],total=pages.filter(q=>q.answers).length,complete=pages.filter((q,i)=>q.answers&&state.done[i]).length,percent=Math.round((state.page+1)/pages.length*100);
+ $("progressText").textContent="Part "+(state.page+1)+" of "+pages.length+"  •  "+complete+" of "+total+" self-checks complete";
+ $("progressBar").style.width=percent+"%";document.querySelector(".progress").setAttribute("aria-valuenow",percent);
+ let h='<h2 id="pageTitle" tabindex="-1">'+p.title+'</h2>';
+ if(p.content)h+=p.content;
+ if(p.answers){
+ const done=!!state.done[state.page],draft=state.drafts[state.page]||[];
+ h+='<p>'+p.prompt+'</p>'+box(p.diagram)+'<form id="answerForm">';
+ if(p.options){h+='<fieldset class="choices"><legend>Your answer</legend>'+p.options.map((v,i)=>'<label><input type="radio" name="answer" value="'+i+'" '+((done?i===p.answers[0]:String(i)===draft[0])?"checked ":"")+(done?"disabled":"")+'>'+v+'</label>').join("")+'</fieldset>'}
+ else h+=p.fields.map((f,i)=>'<div class="response"><label for="answer'+i+'">'+f+'</label><input type="text" inputmode="decimal" autocomplete="off" id="answer'+i+'" placeholder="Enter a number" '+(done?"disabled":"")+'></div>').join("");
+ h+='<button type="submit" '+(done?"disabled":"")+'>Check Answer</button><button type="button" class="secondary" id="hintButton" '+(done?"disabled":"")+'>Give Me a Hint</button></form><div class="feedback '+(done?"correct":"")+'" id="feedback" role="status">'+(done?"Correct! "+p.why:"Enter your answer and check your work.")+'</div>';
+ }
+ if(p.complete){
+ const first=pages.filter((q,i)=>q.answers&&state.done[i]&&state.attempts[i]===1&&!state.hints[i]).length;
+ h+=box('<h3>Great Work!</h3><p>You completed <strong>'+complete+' of '+total+'</strong> self-checks.</p><p>Correct on the first try without hints: <strong>'+first+' of '+total+'</strong>.</p><h3>Remember the Four Theorems</h3><ul><li>Perpendicular bisector → equal distances to the endpoints.</li><li>Equal endpoint distances → perpendicular bisector.</li><li>Angle bisector → equal perpendicular distances to the sides.</li><li>Interior point with equal perpendicular distances → angle bisector.</li></ul>')+tip('Return to Canvas to complete your teacher’s next assignment.')+'<button id="restartButton">Start New Practice</button>';
+ }
+ $("lessonContent").innerHTML=h;
+ if(p.answers){
+ const draft=state.drafts[state.page]||[];
+ if(p.fields)p.fields.forEach((_,i)=>$("answer"+i).value=state.done[state.page]?p.answers[i]:(draft[i]??""));
+ $("answerForm").addEventListener("submit",e=>{e.preventDefault();check()});$("answerForm").addEventListener("input",storeDraft);$("hintButton").addEventListener("click",()=>{state.hints[state.page]=true;feedback(p.hint);save()});
+ }
+ if(p.complete)$("restartButton").addEventListener("click",restart);
+ $("backButton").disabled=state.page===0;$("nextButton").disabled=!!p.answers&&!state.done[state.page];$("nextButton").style.display=p.complete?"none":"inline-block";save();
+}
+function feedback(msg,cls=""){$("feedback").className="feedback "+cls;$("feedback").textContent=msg}
+function check(){
+ const p=pages[state.page];if(state.done[state.page])return;
+ const raw=p.options?[document.querySelector('input[name="answer"]:checked')?.value??""]:p.fields.map((_,i)=>$("answer"+i).value.trim().replace(/°$/,"").trim());
+ if(raw.some(v=>v==="")){feedback("Please answer every part before checking.");return}
+ if(raw.some(v=>!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(v))){feedback("Please enter numbers only (a degree symbol is optional).");return}
+ state.attempts[state.page]=(state.attempts[state.page]||0)+1;
+ const matched=raw.map((v,i)=>Math.abs(Number(v)-p.answers[i])<1e-8);
+ if(matched.every(Boolean)){state.done[state.page]=true;show();$("feedback").setAttribute("tabindex","-1");$("feedback").focus()}
+ else{feedback(p.fields?"Not quite. "+matched.filter(Boolean).length+" of "+matched.length+" parts are correct. Review the markings and try again.":"Not quite. Review the markings and try again.","incorrect");storeDraft()}save();
+}
+function move(d){const p=pages[state.page];if(d>0&&p.answers&&!state.done[state.page])return;const next=state.page+d;if(next<0||next>=pages.length)return;state.page=next;show();$("pageTitle").focus();window.scrollTo({top:0,behavior:"smooth"})}
+function restart(){if(!confirm("Start over? Your saved progress for this lesson will be cleared."))return;state={page:0,done:{},attempts:{},hints:{},drafts:{},seed:(state.seed+1+Math.floor(Math.random()*19))%1000000};pages=build(state.seed);show();$("pageTitle").focus();window.scrollTo({top:0,behavior:"smooth"})}
+$("backButton").addEventListener("click",()=>move(-1));$("nextButton").addEventListener("click",()=>move(1));show();
+</script>
+</body>
+</html>
