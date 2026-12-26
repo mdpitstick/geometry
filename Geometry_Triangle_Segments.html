@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Geometry - Special Segments of Triangles</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #edf4fc;
+  color: #183153;
+}
+
+.lesson {
+  max-width: 800px;
+  margin: auto;
+  padding: 25px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px #00000015;
+}
+
+h1 {
+  color: #1859ad;
+  font-size: 26px;
+}
+
+h2 {
+  color: #245fa9;
+}
+
+p, li {
+  line-height: 1.6;
+}
+
+.header {
+  color: #2563eb;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.progress {
+  background: #dbe7f7;
+  height: 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.progress-bar {
+  background: #2563eb;
+  height: 100%;
+  width: 0%;
+  transition: width .3s;
+}
+
+.card {
+  background: #f1f6ff;
+  border: 1px solid #d7e5f8;
+  padding: 20px;
+  border-radius: 12px;
+  margin: 18px 0;
+}
+
+.equation {
+  font-family: "Cambria Math", "STIX Two Math", serif;
+  font-size: 25px;
+  text-align: center;
+  margin: 18px 0;
+  overflow-x: auto;
+}
+
+math {
+  font-family: "Cambria Math", "STIX Two Math", serif;
+  font-size: 1.1em;
+}
+
+.tip {
+  background: #eaf3ff;
+  border-left: 5px solid #2563eb;
+  padding: 14px;
+  margin: 18px 0;
+}
+
+input {
+  padding: 12px;
+  border: 1px solid #8296b1;
+  border-radius: 8px;
+  font-size: 17px;
+  width: 100%;
+  max-width: 250px;
+  margin: 8px 0;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  margin: 6px 5px 6px 0;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+button.secondary {
+  background: #e2eaf5;
+  color: #183153;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #e5a122;
+  outline-offset: 2px;
+}
+
+.feedback {
+  background: #f1f5f9;
+  padding: 14px;
+  border-radius: 8px;
+  margin-top: 15px;
+  min-height: 48px;
+}
+
+.correct {
+  background: #e4f7eb;
+  border-left: 5px solid #198754;
+}
+
+.incorrect {
+  background: #fff1e6;
+  border-left: 5px solid #d97706;
+}
+
+.navigation {
+  margin-top: 25px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.small {
+  font-size: 13px;
+  color: #53657e;
+}
+
+@media(max-width: 500px) {
+  body { padding: 8px; }
+  .lesson { padding: 16px; }
+  .equation { font-size: 20px; }
+}
+svg {width:100%; max-width:460px; display:block; margin:auto;} .choices label {font-weight:normal; padding:9px; border:1px solid #d7e5f8; border-radius:8px; margin:6px 0;} .choices input {width:auto; margin:0 10px 0 0;} </style>
+</head>
+
+<body>
+
+<div class="lesson">
+
+  <div class="header">
+    GEOMETRY | INTERACTIVE LESSON
+  </div>
+
+  <h1>Altitudes, Medians and Perpendicular Bisectors</h1>
+  <p><strong>Identifying special segments of triangles</strong></p>
+
+  <div id="progressText"></div>
+
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div id="lessonContent" aria-live="polite"></div>
+
+  <div class="navigation">
+    <button id="backButton" class="secondary"
+      onclick="previousPage()">Back</button>
+
+    <button id="nextButton"
+      onclick="nextPage()">Continue</button>
+  </div>
+
+  <p class="small" id="saveMessage">
+    Progress saves automatically in this browser.
+  </p>
+
+</div>
+
+<script>
+"use strict";
+const KEY='GeometrySpecialSegmentsV1';
+let page=0, done={}, attempts={}, hints={}, seed=Math.floor(Math.random()*1000000);
+const types=['Altitude','Median','Perpendicular bisector','None of these','All three'];
+// Coordinates are generated from exact geometric relationships.
+function diagram(kind,variant=0){
+ const outside=kind==='outside', right=kind==='right', all=kind==='all';
+ const B=[100,180], C=[300,180], A=[outside?55:right?100:all?200:150+variant%4*15,45+variant%3*10];
+ const M=[200,180], F=[A[0],180];
+ let P=A,Q=kind==='median'||all?M:kind==='none'?[245,180]:F;
+ if(kind==='bisector'){P=[200,30];Q=[200,225];}
+ const line=(p,q,extra='')=>`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" ${extra}/>`;
+ const label=(p,t,dx=0,dy=0)=>`<text x="${p[0]+dx}" y="${p[1]+dy}" font-size="15" fill="#183153">${t}</text>`;
+ const perp=['altitude','outside','right','bisector','all'].includes(kind), mid=['median','bisector','all'].includes(kind);
+ const x=kind==='bisector'?200:F[0];
+ return `<svg viewBox="0 0 360 245" role="img" aria-label="Triangle ABC with highlighted blue segment${perp?', right angle marked':''}${mid?', equal halves of BC marked':''}${outside?', side BC extended':''}"><polygon points="${[A,B,C].map(p=>p.join(',')).join(' ')}" fill="#fff" stroke="#183153" stroke-width="2.5"/>${outside?line(F,B,'stroke="#64748b" stroke-width="2" stroke-dasharray="6 5"'):''}${line(P,Q,'stroke="#2563eb" stroke-width="4"')}${perp?`<path d="M ${x} 168 h 12 v 12" fill="none" stroke="#183153" stroke-width="2"/>`:''}${mid?[150,250].map(t=>line([t-3,174],[t+3,186],'stroke="#183153" stroke-width="2.5"')).join(''):''}${label(A,'A',-8,-10)}${label(B,'B',-15,19)}${label(C,'C',5,19)}${kind==='bisector'?label(M,'D',6,19):right?'':label(Q,'D',-5,19)}${kind==='bisector'?label(P,'E',8,0):''}</svg>`;
+}
+const lesson=(title,content)=>({title,content});
+const q=(title,kind,answer,hint,why,variant=0)=>({title,kind,answer,hint,why,variant});
+function build(){return [
+ lesson('Your Mission',`<h3>Learning Targets</h3><ol><li>Identify altitudes, including those outside a triangle.</li><li>Identify medians and perpendicular bisectors using diagram markings.</li><li>Explain how these three special segments differ.</li></ol><div class="tip">Look for vertices, right-angle squares and matching tick marks. Do not rely on appearance alone.</div>`),
+ lesson('Step 1: Altitudes',`<p>An <strong>altitude</strong> is a perpendicular segment from a vertex to the line containing the opposite side.</p><div class="card">${diagram('altitude')}<p>AD is an altitude because it starts at A and forms a 90° angle with BC.</p></div><div class="tip">Vertex + perpendicular = altitude. It does not have to bisect the side.</div>`),
+ q('Check 1: Identify the blue segment','altitude',0,'Does it start at a vertex and form a right angle?','AD starts at A and is perpendicular to BC.'),
+ lesson('Altitudes Outside a Triangle',`<p>In an obtuse triangle, two altitudes lie outside the triangle. Extend the opposite side when necessary.</p><div class="card">${diagram('outside')}<p>AD is an altitude even though D lies outside BC. The dashed line is an extension of BC.</p></div><div class="card">${diagram('right')}<p>In a right triangle, a leg can be an altitude. Here AB is perpendicular to BC.</p></div><div class="tip">Acute triangles have three interior altitudes. Right triangles have two altitudes along their legs and one to the hypotenuse.</div>`),
+ q('Check 2: Outside the triangle','outside',0,'The opposite side may be extended. Look for the right-angle square.','AD is perpendicular to the line containing BC.'),
+ lesson('Step 2: Medians',`<p>A <strong>median</strong> connects a vertex to the midpoint of the opposite side.</p><div class="card">${diagram('median')}<p>AD is a median because BD = DC, as shown by matching tick marks.</p></div><div class="tip">Vertex + midpoint = median. A right angle is not required.</div>`),
+ q('Check 3: Identify the blue segment','median',1,'What do matching tick marks tell you?','AD connects A to the midpoint of BC.'),
+ lesson('Step 3: Perpendicular Bisectors',`<p>A <strong>perpendicular bisector</strong> is a line, ray or segment that passes through the midpoint of a side at a 90° angle.</p><div class="card">${diagram('bisector')}<p>The blue segment ED is perpendicular to BC and passes through its midpoint D. It does not need to pass through a vertex.</p></div><div class="tip">Midpoint + perpendicular = perpendicular bisector.</div>`),
+ q('Check 4: Identify the blue segment','bisector',2,'Look for both matching tick marks and a right-angle square.','ED is perpendicular to BC at its midpoint.'),
+ lesson('Compare the Three',`<div class="card"><p><strong>Altitude:</strong> vertex + perpendicular.</p><p><strong>Median:</strong> vertex + midpoint.</p><p><strong>Perpendicular bisector:</strong> midpoint + perpendicular.</p></div><p>Sometimes a segment has more than one name.</p>${diagram('all')}<p>Here AD starts at A, is perpendicular to BC and bisects BC. It is all three!</p>`),
+ ...['median','outside','bisector','none','right','all','altitude'].map((k,i)=>q('Mixed Practice',k,({median:1,outside:0,bisector:2,none:3,right:0,all:4,altitude:0})[k],'Check for a vertex, midpoint markings and a right-angle square.',({median:'The segment joins a vertex to a marked midpoint.',outside:'The segment is perpendicular to the extended opposite side.',bisector:'The segment is perpendicular at the marked midpoint.',none:'No midpoint or perpendicular relationship is indicated.',right:'AB is an altitude because AB is perpendicular to BC.',all:'All three conditions are marked: vertex, midpoint and perpendicular.',altitude:'The segment connects a vertex to the opposite side at 90°.'})[k],seed+i)).sort((a,b)=>((a.kind.charCodeAt(0)*seed)%97)-((b.kind.charCodeAt(0)*seed)%97)),
+ q('Exit Ticket Practice','outside',0,'Look at the relationship between the blue segment and the extended side.','An altitude may lie outside an obtuse triangle.',seed),{title:'Lesson Complete!',complete:true}];}
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Number.isInteger(s.page)){({page,done,attempts,hints,seed}=s);}}catch(e){}
+let pages=build();if(page<0||page>=pages.length)page=0;
+const el=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(KEY,JSON.stringify({page,done,attempts,hints,seed}));el('saveMessage').textContent='Progress saved automatically in this browser.';}catch(e){el('saveMessage').textContent='Progress could not be saved in this browser.';}}
+function show(){const p=pages[page];el('progressText').textContent=`Part ${page+1} of ${pages.length}`;el('progressBar').style.width=`${(page+1)/pages.length*100}%`;let h=`<h2>${p.title}</h2>`;
+ if(p.content)h+=p.content;
+ if(p.kind){h+=`<p>Which description best fits the blue segment, based on the marked information?</p><div class="card">${diagram(p.kind,p.variant)}</div><fieldset class="choices"><legend>Your answer</legend>${types.map((t,i)=>`<label><input type="radio" name="answer" value="${i}" ${done[page]&&i===p.answer?'checked':''} ${done[page]?'disabled':''}>${t}</label>`).join('')}</fieldset><button onclick="check()" ${done[page]?'disabled':''}>Check Answer</button><button class="secondary" onclick="hint()" ${done[page]?'disabled':''}>Give Me a Hint</button><div id="feedback" class="feedback ${done[page]?'correct':''}" aria-live="polite">${done[page]?'Correct! '+p.why:'Choose an answer and check your work.'}</div>`;}
+ if(p.complete){const total=pages.filter(x=>x.kind).length;const first=Object.keys(done).filter(k=>attempts[k]===1&&!hints[k]).length;h+=`<div class="card"><h3>Great Work!</h3><p>Completed: ${Object.keys(done).length} of ${total} self-checks.</p><p>Correct on the first try without hints: ${first} of ${total}.</p><p>Remember: vertex + perpendicular = altitude; vertex + midpoint = median; midpoint + perpendicular = perpendicular bisector.</p></div><div class="tip">Return to Canvas for your teacher's next assignment.</div><button onclick="restart()">Start New Practice</button>`;}
+ el('lessonContent').innerHTML=h;el('backButton').disabled=page===0;el('nextButton').disabled=!!p.kind&&!done[page];el('nextButton').style.display=p.complete?'none':'inline-block';save();}
+function feedback(t,c=''){el('feedback').className='feedback '+c;el('feedback').textContent=t;}
+function check(){if(done[page])return;const a=document.querySelector('input[name=answer]:checked');if(!a){feedback('Choose an answer first.');return;}attempts[page]=(attempts[page]||0)+1;if(+a.value===pages[page].answer){done[page]=true;show();}else{feedback('Not quite. Look again at the markings and try another answer.','incorrect');save();}}
+function hint(){hints[page]=true;feedback(pages[page].hint);save();}
+function previousPage(){if(page>0){page--;show();}}
+function nextPage(){if(page<pages.length-1&&(!pages[page].kind||done[page])){page++;show();}}
+function restart(){if(confirm('Start over with new practice? Your current progress will be cleared.')){page=0;done={};attempts={};hints={};seed=Math.floor(Math.random()*1000000);pages=build();show();}}
+show();
+</script></body></html>
