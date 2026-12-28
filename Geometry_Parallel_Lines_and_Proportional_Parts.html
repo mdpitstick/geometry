@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geometry 7.5 | Parallel Lines and Proportional Parts</title>
+<style>
+:root{--blue:#2563eb;--navy:#163467;--ink:#172b4d;--muted:#526982;--line:#d9e5f4;--light:#edf4fc;--green:#146b45;--red:#a52d36}
+*{box-sizing:border-box}body{margin:0;background:var(--light);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+main{max-width:860px;margin:auto;padding:28px 18px 45px}header{margin:0 0 22px}header p{margin:0;color:var(--blue);font-size:.83rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.16;margin:5px 0 8px;color:var(--navy)}h2{font-size:1.45rem;line-height:1.3;margin:0 0 13px}h3{font-size:1.03rem;margin:0 0 8px}p{margin:8px 0 14px}small{color:var(--muted)}
+.track{height:9px;background:#d7e4f5;border-radius:10px;overflow:hidden;margin:9px 0 20px}.fill{height:100%;background:var(--blue);transition:width .25s}.progressline{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.88rem;font-weight:650}
+.card{background:white;border:1px solid var(--line);padding:clamp(19px,4vw,35px);border-radius:18px;box-shadow:0 6px 24px #1d4b8610}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tag{font-size:.76rem;font-weight:800;border-radius:6px;padding:4px 10px;background:#e7efff;color:#154eb6;letter-spacing:.02em}.basic{background:#e5f5ed;color:#176642}.intermediate{background:#fff0c9;color:#80510a}.advanced{background:#f0e7ff;color:#6240a0}
+.objective{font-size:.91rem;color:var(--muted);font-weight:650;margin-bottom:16px}.lessonbox{border:1px solid var(--line);background:#f7faff;border-radius:12px;padding:17px 19px;margin:15px 0}.lessonbox p:last-child{margin-bottom:0}.rule{border-left:5px solid var(--blue);background:#eaf2ff;padding:12px 16px;border-radius:3px 9px 9px 3px;margin:15px 0}.mathline{font-size:1.32rem;text-align:center;padding:9px 4px;margin:7px 0;color:var(--navy);overflow-x:auto}.mathline math{font-size:1.22em}.steps{margin:10px 0 0;padding-left:25px}.steps li{margin:7px 0}.steps strong{color:var(--navy)}.prompt{font-size:1.12rem;margin-bottom:16px}.data{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:.97rem}.data th,.data td{border-bottom:1px solid var(--line);padding:8px 12px;text-align:left}.data th{background:#eff5fd;color:var(--navy)}.data td:last-child{text-align:right}.fields{display:grid;gap:12px;margin:14px 0}.field{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.field label{font-weight:600;min-width:130px}input{width:155px;max-width:100%;border:1.5px solid #aabed7;border-radius:8px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff}input:focus{outline:3px solid #b8d2ff;border-color:var(--blue)}input[readonly]{background:#eaf7f0;color:var(--green);border-color:#83ba9d}.bad{border-color:var(--red)}.unit{color:var(--muted);font-size:.9rem}
+button{cursor:pointer;font:inherit;font-weight:700;border:0;border-radius:9px;padding:11px 17px;background:var(--blue);color:white;transition:background .15s}button:hover{background:#1d4ed8}button:focus-visible{outline:3px solid #85b4ff;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.42}button.secondary{background:#eef4fd;color:#214f95;border:1px solid #d0def0}button.secondary:hover{background:#dceaff}.control{display:flex;flex-wrap:wrap;gap:9px;margin:17px 0}.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:19px;margin-top:22px}.feedback,.hint{border-radius:9px;padding:12px 15px;margin-top:12px}.feedback:empty,.hint:empty{display:none}.feedback.good{background:#e6f7ed;color:var(--green);border:1px solid #a7dbc0}.feedback.error{background:#fff0ef;color:var(--red);border:1px solid #edc0c0}.hint{background:#fff5da;color:#74520c;border:1px solid #f1dda1}.feedback p,.hint p{margin:3px 0}.options{display:grid;gap:8px;margin:12px 0}.option{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer}.option input{width:auto;accent-color:var(--blue)}.objective-list{display:grid;gap:10px;margin:16px 0}.objective-item{padding:13px 15px;background:#f4f8fd;border:1px solid var(--line);border-radius:10px}.objective-item strong{display:block;color:var(--navy)}.objective-item span{font-size:.87rem;color:var(--muted)}.score{font-size:2.2rem;font-weight:800;color:var(--blue);line-height:1.2}.summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.summary div{padding:15px;background:#f4f8ff;border-radius:10px}.summary small{display:block}.footer{text-align:center;color:var(--muted);font-size:.83rem;margin-top:16px}.choice-note{color:var(--muted);font-size:.9rem}.displayfrac{font-size:1.4rem}.diagram{margin:14px 0;background:#f7faff;border:1px solid var(--line);border-radius:12px;padding:9px 7px 5px}.diagram svg{display:block;width:100%;height:auto;max-height:310px}.diagram figcaption{text-align:center;color:var(--muted);font-size:.75rem;margin:3px}.diagram svg text{font-family:system-ui,sans-serif;font-size:17px;font-weight:650;paint-order:stroke;stroke:#f7faff;stroke-width:4px;stroke-linejoin:round;fill:#163467}.diagram svg .length{fill:#164f9a;font-weight:600;font-size:16px}.diagram svg .shape{fill:#dceaff;fill-opacity:.25;stroke:#274b78;stroke-width:2.3;stroke-linejoin:round}.diagram svg .alt{fill:#e4eaff;stroke:#385a89}.diagram svg .inside{stroke:#2563eb;stroke-width:2.5;fill:none}.diagram svg .dim{stroke:#647b9e;stroke-width:1.5;fill:none}.diagram svg .figlabel{fill:#526982;font-size:15px}.similarity{text-align:center;font-weight:750;font-size:1.25rem;color:var(--navy);margin:6px 0 12px}.field label{min-width:170px} @media(max-width:480px){main{padding:16px 12px}.card{padding:18px}.summary{grid-template-columns:1fr}.field label{min-width:100%}.nav button{padding:10px 12px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.studentline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px;color:var(--muted);font-size:.88rem}.studentline strong{color:var(--navy)}.studentline button{padding:7px 12px;font-size:.85rem}.name-form{display:grid;gap:13px;max-width:420px;margin:18px 0}.name-form label{font-weight:650;font-size:.95rem}.name-form input{display:block;width:100%;margin-top:5px}.name-form button{justify-self:start}.storage-status{margin:15px 0 0;font-size:.85rem;color:var(--green)}.storage-warning{color:var(--red)}.student-details{padding:14px 16px;background:#f4f8ff;border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow-wrap:anywhere}.student-details p{margin:4px 0}.report-table th:nth-child(n+2),.report-table td:nth-child(n+2){text-align:center}.report-table{font-size:.9rem}.report-table td,.report-table th{padding:8px}.report-table td:first-child{min-width:80px}.report-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.resume-card{border:1px solid var(--line);background:#f4f8ff;padding:16px;border-radius:12px;margin:14px 0}.resume-card p:last-child{margin-bottom:0}
+@media print{body{background:white;color:#111}main{max-width:initial;padding:0}header{margin-bottom:8px}.studentline,.progressline,.track,.footer,.report-actions,.nav,.no-print{display:none!important}.card{border:0;padding:0;box-shadow:none}.report-table{font-size:11pt}.summary div,.student-details{border:1px solid #ddd;background:white}.summary,.student-details,.report-table tr{break-inside:avoid}.score{color:#111}h1{font-size:24pt}}
+.diagram svg .mark{stroke:#2457a3;stroke-width:2.7;fill:none;stroke-linecap:round}.diagram svg .parallelLine{stroke:#2457a3;stroke-width:2.4;fill:none}.diagram svg .transversal{stroke:#273b55;stroke-width:2.6;fill:none}.diagram svg{max-height:340px}.diagram svg .length{font-size:18px}.diagram svg .dim{stroke:#647b9e;stroke-width:1.5}
+</style>
+</head>
+<body>
+<main>
+<header><p>Geometry • Lesson 7.5</p><h1>Parallel Lines &amp; Proportional Parts</h1></header>
+<div class="progressline"><span id="progressText"></span><span id="stepText"></span></div>
+<div class="track" role="progressbar" aria-label="Practice completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="track"><div class="fill" id="fill"></div></div>
+<div id="studentLine" class="studentline" hidden></div>
+<section class="card" id="card" aria-label="Interactive lesson"></section>
+<p class="footer" id="saveNote">Your progress is saved in this browser when available.</p>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const objectives={1:"Use the Triangle Proportionality Theorem to solve problems",2:"Solve problems when three or more parallel lines intersect two transversals"};
+const codes={1:"7.5a",2:"7.5b"};
+const math=(s)=>'<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">'+s+'</math>';
+const row=s=>'<mrow>'+s+'</mrow>';
+const mn=n=>'<mn>'+n+'</mn>', mi=s=>'<mi>'+s+'</mi>', mo=s=>'<mo>'+s+'</mo>';
+const frac=(a,b)=>'<mfrac>'+row(a)+row(b)+'</mfrac>';
+const expr=s=>String(s).match(/\d+(?:\.\d+)?|x|[+\-−]/g).map(t=>t==="x"?mi("x"):/^\d+(?:\.\d+)?$/.test(t)?mn(t):mo(t==="-"?"−":t)).join("");
+const prop=(a,b,c,d)=>'<div class="mathline">'+math(frac(expr(a),expr(b))+mo('=')+frac(expr(c),expr(d)))+'</div>';
+const line=s=>'<div class="mathline">'+s+'</div>';
+const rule=s=>'<div class="rule">'+s+'</div>';
+const example=(title,html)=>'<div class="lessonbox"><h3>'+title+'</h3>'+html+'</div>';
+const steps=(...s)=>'<ol class="steps">'+s.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+const pages=[];
+function teach(obj,level,title,html){pages.push({type:"teach",obj,level,title,html});}
+function practice(obj,level,title,html,fields,hint,solution){pages.push({type:"practice",obj,level,title,html,fields,hint,solution});}
+const R=(answer)=>({label:"Ratio",kind:"ratio",answer,placeholder:"4:5"});
+const N=(label,answer,unit="")=>({label,kind:"number",answer,unit,placeholder:"Enter number"});
+const X=answer=>N("x =",answer);
+
+const Y=answer=>({label:"Parallel?",kind:"yesno",answer,placeholder:"Yes or No"});
+const prompt=s=>'<p class="prompt">'+s+'</p>';
+const info=s=>'<p class="choice-note">'+s+'</p>';
+const txt=(p,t,cls="")=>'<text x="'+p[0].toFixed(1)+'" y="'+p[1].toFixed(1)+'" text-anchor="middle" dominant-baseline="middle" class="'+cls+'">'+String(t).replace(/-/g,"−")+'</text>';
+const seg=(a,b,cls="inside")=>'<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" class="'+cls+'"/>';
+const mid=(a,b,t=.5)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+const plus=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
+const mul=(a,k)=>[a[0]*k,a[1]*k];
+const unit=a=>mul(a,1/Math.hypot(...a));
+function normal(a,b,c){let d=unit(sub(b,a)),n=[-d[1],d[0]];if(sub(mid(a,b),c).reduce((v,w,i)=>v+w*n[i],0)<0)n=mul(n,-1);return n;}
+function transform(deg,sc=1){let r=deg*Math.PI/180;return p=>{let [x,y]=sub(p,[320,155]);return [320+sc*(x*Math.cos(r)-y*Math.sin(r)),155+sc*(x*Math.sin(r)+y*Math.cos(r))];};}
+const svg=(content,label)=>'<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" role="img" aria-label="'+label+'">'+content+'</svg><figcaption>Diagram not drawn to scale.</figcaption></figure>';
+function poly(pts){return '<polygon points="'+pts.map(p=>p.map(x=>x.toFixed(1)).join(",")).join(" ")+'" class="shape"/>';}
+function arrow(a,b,t=.5){
+ let d=unit(sub(b,a)),n=[-d[1],d[0]],m=mid(a,b,t),tail=sub(m,mul(d,9)),l=plus(tail,mul(n,5)),r=sub(tail,mul(n,5));
+ return seg(l,m,"mark")+seg(r,m,"mark");
+}
+function label(a,b,c,value,d=24){return value===null||value===undefined||value===""?"":txt(plus(mid(a,b),mul(normal(a,b,c),String(value).length>3?d+8:d)),value,"length");}
+function bracket(a,b,c,value,d){
+ if(value===undefined||value===null||value==="")return "";
+ let n=normal(a,b,c),u=unit(sub(b,a)),p=plus(a,mul(n,d)),q=plus(b,mul(n,d));
+ return seg(p,q,"dim")+seg(sub(p,mul(n,6)),plus(p,mul(n,6)),"dim")+seg(sub(q,mul(n,6)),plus(q,mul(n,6)),"dim")+txt(plus(mid(p,q),mul(n,15)),value,"length");
+}
+function tri(vals,options={}){
+ const {rot=0,wl=null,wr=null,parallel=true,names="BACDE",t=.45,t2=t}=options;
+ const tr=transform(rot,Math.abs(rot)%180===90?.72:1),[B,A,C,D,E]=names;
+ let b=tr([315,60]),a=tr([127,239]),c=tr([513,239]),d=mid(b,a,t),e=mid(b,c,t2),cent=tr([315,175]);
+ let h=poly([a,b,c])+seg(d,e,"inside")+(parallel?arrow(d,e)+arrow(a,c):"");
+ [[b,B,18],[a,A,18],[c,C,18],[d,D,16],[e,E,16]].forEach(([p,s,r],i)=>{let n=i===3?normal(b,a,cent):i===4?normal(b,c,cent):unit(sub(p,cent));h+=txt(plus(p,mul(n,r)),s);});
+ h+=label(b,d,cent,vals[0],25)+label(d,a,cent,vals[1],25)+label(b,e,cent,vals[2],25)+label(e,c,cent,vals[3],25);
+ h+=bracket(b,a,cent,wl,62)+bracket(b,c,cent,wr,62);
+ let data=[[B+D,vals[0]],[D+A,vals[1]],[B+E,vals[2]],[E+C,vals[3]],[B+A,wl],[B+C,wr]].filter(q=>q[1]!==null&&q[1]!==undefined).map(q=>q[0]+" = "+q[1]).join("; ");
+ return svg(h,"Triangle "+A+B+C+" with "+D+E+" joining its sides. "+(parallel?D+E+" is parallel to "+A+C+". ":"Parallelism not given. ")+data+".");
+}
+function trans(vals,options={}){
+ const {rot=0,wl=null,wr=null,names=""}=options;
+ const tr=transform(rot,Math.abs(rot)%180===90?.59:Math.abs(rot)>10?.84:1);
+ const y=[65,145,225],xs=(y)=>175+(y-65)*.27,xt=(y)=>463-(y-65)*.32;
+ let l=y.map(v=>tr([xs(v),v])),r=y.map(v=>tr([xt(v),v])),cent=tr([320,145]);
+ let h="";
+ y.forEach(v=>{let a=tr([85,v]),b=tr([555,v]);h+=seg(a,b,"parallelLine")+arrow(a,b,.5);});
+ h+=seg(tr([xs(33),33]),tr([xs(257),257]),"transversal")+seg(tr([xt(33),33]),tr([xt(257),257]),"transversal");
+ if(rot===90){const v=(a,b,n,value)=>value===null||value===undefined?"":txt(plus(mid(a,b),[0,n]),value,"length");h+=v(l[0],l[1],-25,vals[0])+v(l[1],l[2],-25,vals[1])+v(r[0],r[1],25,vals[2])+v(r[1],r[2],25,vals[3]);}else h+=label(l[0],l[1],cent,vals[0],27)+label(l[1],l[2],cent,vals[1],27)+label(r[0],r[1],cent,vals[2],27)+label(r[1],r[2],cent,vals[3],27);
+ h+=bracket(l[0],l[2],cent,wl,69)+bracket(r[0],r[2],cent,wr,69);
+ if(names)for(let i=0;i<3;i++){h+=txt(plus(l[i],mul(normal(l[0],l[2],cent),16)),names[2*i]);h+=txt(plus(r[i],mul(normal(r[0],r[2],cent),16)),names[2*i+1]);}
+ const data=["upper left","lower left","upper right","lower right"].map((s,i)=>vals[i]===null||vals[i]===undefined?"":s+" = "+vals[i]).filter(Boolean).concat(wl!==null?["whole left transversal segment = "+wl]:[],wr!==null?["whole right transversal segment = "+wr]:[]).join("; ");
+ return svg(h,"Three marked parallel lines intersect two transversals. "+data+".");
+}
+const parallelQ=()=>prompt("The marked segments are parallel. Find x.");
+const transQ=()=>prompt("The three marked lines are parallel. Find x.");
+const converseQ=(a="DE",b="AC")=>prompt("Is "+a+" parallel to "+b+"? Type <strong>Yes</strong> or <strong>No</strong>.");
+pages.push({type:"intro"});
+teach(1,"Basic","Triangle Proportionality Theorem",'<p>If a line parallel to one side of a triangle intersects the other two sides, it divides them into segments of proportional lengths.</p>'+tri([null,null,null,null])+rule('<strong>If DE ∥ AC, then</strong>'+line('<math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mi>BD</mi><mi>DA</mi></mfrac><mo>=</mo><mfrac><mi>BE</mi><mi>EC</mi></mfrac></math>'))+example("Example: Solve for x",tri([10,15,8,"x"],{rot:180})+prop(10,15,8,"x")+steps("Cross multiply: 10x = 15(8).","Divide: x = 12."))+rule("Use part-to-part ratios in the same order on both sides. If a whole length is given, subtract to find the missing part."));
+practice(1,"Basic","Match the proportional parts",tri([14,21,10,"x"])+parallelQ(),[X(15)],"BD/DA = BE/EC, so 14/21 = 10/x.","14x = 210 → x = 15.");
+practice(1,"Basic","A rotated triangle",tri(["x",24,9,18],{rot:180})+parallelQ(),[X(12)],"Use x/24 = 9/18. Cross multiply.","18x = 216 → x = 12.");
+practice(1,"Basic","Subtract to find a missing part",tri([8,"x",12,null],{wr:42,rot:0})+parallelQ(),[X(20)],"EC = BC − BE = 42 − 12 = 30. Use 8/x = 12/30.","12x = 240 → x = 20.");
+practice(1,"Basic","Use the whole side",tri([null,25,12.6,"x"],{wl:40,rot:180})+parallelQ(),[X(21)],"BD = 40 − 25 = 15. Write 15/25 = 12.6/x.","15x = 315 → x = 21.");
+teach(1,"Intermediate","Proportional parts with algebra",'<p>Use the same theorem when one or two segments contain an algebraic expression. Cross multiply, distribute, and solve the linear equation.</p>'+example("Example: One expression",tri([12,"x+2",9,15])+prop(12,"x+2",9,15)+steps("12(15) = 9(x + 2).","180 = 9x + 18.","x = 18."))+example("Example: Two expressions",tri(["x+2",10,"2x-3",15],{rot:180})+prop("x+2",10,"2x-3",15)+steps("15(x + 2) = 10(2x − 3).","15x + 30 = 20x − 30.","5x = 60 → x = 12."))+rule("Keep the expressions in parentheses when you cross multiply. No equation in this lesson is quadratic."));
+practice(1,"Intermediate","One algebraic expression",tri([18,"x+4",12,16],{rot:180})+parallelQ(),[X(20)],"18/(x + 4) = 12/16.","18(16) = 12(x + 4) → 288 = 12x + 48 → x = 20.");
+practice(1,"Intermediate","Two algebraic expressions",tri(["2x+1",15,"x+5",10])+parallelQ(),[X(13)],"(2x + 1)/15 = (x + 5)/10.","10(2x + 1) = 15(x + 5) → 20x + 10 = 15x + 75 → x = 13.");
+practice(1,"Intermediate","Whole side and algebra",tri([14,null,"2x+2","4x-4"],{wl:35,rot:180})+parallelQ(),[X(7)],"DA = 35 − 14 = 21. Use 14/21 = (2x + 2)/(4x − 4).","2(4x − 4) = 3(2x + 2) → 8x − 8 = 6x + 6 → x = 7.");
+teach(1,"Advanced","Converse of the Triangle Proportionality Theorem",'<p>If a segment divides two sides of a triangle proportionally, then it is parallel to the third side. If the ratios are not equal, the segment is not parallel.</p>'+example("Example: Yes or no?",tri([6,9,10,15],{parallel:false,names:"KJLMN"})+line("6/9 = 10/15 = 2/3")+'<p>The ratios are equal, so MN ∥ JL. <strong>Yes.</strong></p>')+example("When the ratios are not equal",line("8/12 ≠ 9/15")+'<p>The segment does not divide the sides proportionally. <strong>No.</strong></p>')+rule("Do not judge by the drawing! Simplify the ratios or compare their cross products."));
+practice(1,"Advanced","Determine if the lines are parallel",tri([9,15,12,20],{parallel:false,names:"KJLMN"})+converseQ("MN","JL"),[Y("yes")],"Compare KM/MJ = 9/15 with KN/NL = 12/20.","Both ratios reduce to 3/5 (9·20 = 15·12). Yes, MN ∥ JL.");
+practice(1,"Advanced","Compare cross products",tri([14,21,10,16],{parallel:false,rot:180,names:"QPRST",t2:.49})+converseQ("ST","PR"),[Y("no")],"Compare QS/SP = 14/21 with QT/TR = 10/16.","14·16 = 224 and 21·10 = 210. The products are not equal, so no, ST is not parallel to PR.");
+practice(1,"Advanced","Converse with a whole side",tri([16,null,14,21],{wl:40,parallel:false,names:"BACDE",rot:180})+converseQ(),[Y("yes")],"DA = 40 − 16 = 24. Compare 16/24 and 14/21.","Both ratios reduce to 2/3. Yes, DE ∥ AC.");
+teach(2,"Basic","Parallel lines and proportional parts",'<p>If three or more parallel lines intersect two transversals, then the segments cut off on the transversals are proportional.</p>'+trans([null,null,null,null],{names:"ABCDEF"})+rule('<strong>If AB ∥ CD ∥ EF, then</strong>'+line('<math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mi>AC</mi><mi>CE</mi></mfrac><mo>=</mo><mfrac><mi>BD</mi><mi>DF</mi></mfrac></math>'))+example("Example: Solve for x",trans([12,18,16,"x"],{rot:-12})+prop(12,18,16,"x")+steps("Cross multiply: 12x = 288.","x = 24."))+rule("Match the intervals cut off by the same pair of parallel lines. The orientation of the diagram does not matter."));
+practice(2,"Basic","Set up the proportion",trans([18,30,12,"x"])+transQ(),[X(20)],"Use 18/30 = 12/x.","18x = 360 → x = 20.");
+practice(2,"Basic","Parallel lines on a slant",trans(["x",28,15,21],{rot:-16})+transQ(),[X(20)],"Use x/28 = 15/21.","21x = 420 → x = 20.");
+practice(2,"Basic","Find a missing partial length",trans([14,null,18,"x"],{wl:35,rot:8})+transQ(),[X(27)],"The second segment on the left is 35 − 14 = 21. Use 14/21 = 18/x.","14x = 378 → x = 27.");
+practice(2,"Basic","Decimal side lengths",trans([12,20,"x",12.5],{rot:90})+transQ(),[X(7.5)],"Use 12/20 = x/12.5.","20x = 150 → x = 7.5.");
+teach(2,"Intermediate","Algebra with two transversals",'<p>Write a proportion using the corresponding segments. Then cross multiply and solve.</p>'+example("Example: Two expressions",trans(["x+4",14,"2x-1",21],{rot:-10})+prop("x+4",14,"2x-1",21)+steps("21(x + 4) = 14(2x − 1).","21x + 84 = 28x − 14.","98 = 7x → x = 14."))+rule("If a total measurement is shown, subtract the known part first. All the proportions here lead to linear equations."));
+practice(2,"Intermediate","One expression",trans([24,36,"2x+4",18],{rot:0})+transQ(),[X(4)],"24/36 = (2x + 4)/18. Simplify 24/36 to 2/3.","2(18) = 3(2x + 4) → 36 = 6x + 12 → x = 4.");
+practice(2,"Intermediate","Two expressions",trans([21,"x+2",28,"2x-4"],{rot:-16})+transQ(),[X(10)],"21/(x + 2) = 28/(2x − 4).","21(2x − 4) = 28(x + 2) → 42x − 84 = 28x + 56 → x = 10.");
+practice(2,"Intermediate","Total length and two expressions",trans([20,null,"3x+1","5x-1"],{wl:48,rot:8})+transQ(),[X(3)],"The other segment is 48 − 20 = 28. Use 20/28 = (3x + 1)/(5x − 1).","5(5x − 1) = 7(3x + 1) → 25x − 5 = 21x + 7 → x = 3.");
+pages.push({type:"finish"});
+
+const total=pages.filter(p=>p.type==="practice").length;
+const key="geometry-7-5-parallel-lines-proportional-parts-student-v1";
+let canSave=true;
+const fresh=()=>({page:0,done:{},attempts:{},hints:{},drafts:{},firstName:"",lastName:"",completedAt:null});
+let state=fresh(), home=true;
+const hasName=()=>Boolean(state.firstName&&state.lastName);
+try{
+ const raw=localStorage.getItem(key);
+ if(raw){const s=JSON.parse(raw);if(Number.isInteger(s.page)&&s.page>=0&&s.page<pages.length&&s.done&&s.attempts&&s.hints&&s.drafts&&typeof s.firstName==="string"&&typeof s.lastName==="string"&&s.firstName.trim()&&s.lastName.trim())state=s;}
+}catch(e){canSave=false;}
+function showStorage(){
+ const n=$("saveNote");n.textContent=canSave?"Progress saved in this browser. Use the same device, browser, and lesson link to resume.":"Browser saving is unavailable. Progress is kept only while this page stays open.";
+ n.classList.toggle("storage-warning",!canSave);
+}
+function save(){
+ try{const raw=JSON.stringify(state);localStorage.setItem(key,raw);canSave=localStorage.getItem(key)===raw;}catch(e){canSave=false;}
+ showStorage();
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function numberValue(raw){let s=raw.trim().replace(/−/g,"-");if(/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s))return Number(s);let m=s.match(/^([-+]?\d+)\s*\/\s*([-+]?\d+)$/);if(m&&Number(m[2])!==0)return Number(m[1])/Number(m[2]);return NaN;}
+function checkField(f,v){
+ if(f.kind==="yesno"){let a=v.trim().toLowerCase();if(a==="y")a="yes";if(a==="n")a="no";if(a!=="yes"&&a!=="no")return {ok:false,msg:"Enter Yes or No."};return a===f.answer?{ok:true}:{ok:false,msg:"Check whether the cross products of the two part-to-part ratios are equal."};}
+ if(f.kind==="vertex"||f.kind==="segment"){const a=v.trim().toUpperCase().replace(/\s/g,""),b=f.answer.toUpperCase();if(f.kind==="vertex")return a===b?{ok:true}:{ok:false,msg:"Enter the corresponding vertex letter."};return (a===b||a===b.split("").reverse().join(""))?{ok:true}:{ok:false,msg:"Enter the two endpoint letters of the corresponding side."};}
+ if(f.kind==="ratio"){let m=v.trim().match(/^(\d+)\s*:\s*(\d+)$/);if(!m)return {ok:false,msg:"Use a colon between two numbers, like 4:5."};let a=Number(m[1]),b=Number(m[2]),[c,d]=f.answer.split(":").map(Number);if(!a||!b||!Number.isSafeInteger(a)||!Number.isSafeInteger(b))return {ok:false,msg:"Enter two positive whole numbers."};if(a*d!==b*c)return {ok:false,msg:"Check the order and quantities in your ratio."};if(gcd(a,b)!==1)return {ok:false,msg:"Your ratio is equivalent, but not in simplest form. Divide by the GCF."};return {ok:true};}
+ const n=numberValue(v);if(!Number.isFinite(n))return {ok:false,msg:"Enter a number or a fraction, without units."};
+ return Math.abs(n-f.answer)<1e-9?{ok:true}:{ok:false,msg:"Check your equation and arithmetic, then try again."};
+}
+function doneCount(){return pages.filter((p,i)=>p.type==="practice"&&state.done[i]).length;}
+function firstCount(){return pages.filter((p,i)=>p.type==="practice"&&state.done[i]&&state.attempts[i]===1&&!state.hints[i]).length;}
+const groups=[[1,"Basic"],[1,"Intermediate"],[1,"Advanced"],[2,"Basic"],[2,"Intermediate"]];
+function stats(){
+ return groups.map(([obj,level])=>{
+  const inds=pages.map((p,i)=>p.type==="practice"&&p.obj===obj&&p.level===level?i:-1).filter(i=>i>=0);
+  return {obj,level,n:inds.length,done:inds.filter(i=>state.done[i]).length,first:inds.filter(i=>state.done[i]&&state.attempts[i]===1&&!state.hints[i]).length,hints:inds.filter(i=>state.hints[i]).length,attempts:inds.reduce((n,i)=>n+(state.attempts[i]||0),0)};
+ });
+}
+const studentName=()=>state.firstName+" "+state.lastName;
+function completionDate(){
+ return state.completedAt?new Date(state.completedAt).toLocaleString(undefined,{year:"numeric",month:"long",day:"numeric",hour:"numeric",minute:"2-digit"}):"Not completed";
+}
+function reportText(){
+ const rows=stats();
+ return ["GEOMETRY 7.5 — PARALLEL LINES AND PROPORTIONAL PARTS","STUDENT COMPLETION REPORT","Student: "+studentName(),"Completed: "+completionDate(),"Questions completed: "+doneCount()+"/"+total,"Correct on first attempt without hints: "+firstCount()+"/"+total,"","Performance by objective and level",...rows.map(r=>codes[r.obj]+" — "+r.level+": "+r.done+"/"+r.n+" complete; "+r.first+"/"+r.n+" first try without hints; "+r.hints+" question(s) with hints; "+r.attempts+" answer checks"),"","Note: This is a student-generated report from the interactive lesson."].join("\n");
+}
+function downloadReport(){
+ const blob=new Blob([reportText()],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="Geometry_7.5_Completion_"+studentName().replace(/[^a-zA-Z0-9_-]/g,"_")+".txt";
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function resetLesson(){
+ if(!confirm("Start over? This will erase "+studentName()+"'s saved work and results for this lesson on this browser."))return;
+ state=fresh();home=true;save();render();window.scrollTo(0,0);
+}
+function render(){
+ let p=pages[state.page],i=state.page,done=doneCount(),pct=Math.round(done/total*100);
+ $("progressText").textContent=done+" of "+total+" practice questions complete";$("stepText").textContent="Screen "+(i+1)+" of "+pages.length;$("fill").style.width=pct+"%";$("track").setAttribute("aria-valuenow",pct);
+ const bar=$("studentLine");bar.hidden=home;bar.style.display=home?"none":"flex";
+ bar.innerHTML=home?"":'<span>Student: <strong>'+esc(studentName())+'</strong></span><button type="button" class="secondary" id="pauseBtn">Pause / save progress</button>';
+ if($("pauseBtn"))$("pauseBtn").onclick=()=>{save();home=true;render();window.scrollTo(0,0);};
+ if(home){
+  if(!hasName()){
+   $("card").innerHTML='<h2>Welcome!</h2><p>Enter your name to begin Geometry 7.5. Your name and progress stay in this browser; you will submit your completion report to your teacher.</p><form id="nameForm" class="name-form"><label>First name<input id="firstName" autocomplete="given-name" maxlength="80" required placeholder="First name"></label><label>Last name<input id="lastName" autocomplete="family-name" maxlength="80" required placeholder="Last name"></label><button type="submit">Start lesson →</button><p id="nameError" class="feedback error" role="status"></p></form><div class="rule">You can pause at any point and resume using the same browser, device, and lesson link when browser storage is available.</div>';
+   $("nameForm").onsubmit=e=>{e.preventDefault();const first=$("firstName").value.trim(),last=$("lastName").value.trim();if(!first||!last){$("nameError").textContent="Please enter both your first and last name.";return;} state=fresh();state.firstName=first;state.lastName=last;home=false;save();render();window.scrollTo(0,0);};
+  }else{
+   const location=p.obj?'<div class="meta"><span class="tag">Objective '+codes[p.obj]+'</span><span class="tag '+p.level.toLowerCase()+'">'+p.level+'</span></div><p><strong>'+objectives[p.obj]+'</strong></p><p>'+esc(p.title)+'</p>':p.type==="finish"?'<p><strong>Lesson complete!</strong></p>':'<p><strong>Learning objectives</strong></p>';
+   $("card").innerHTML='<h2>Welcome back, '+esc(state.firstName)+'!</h2><p>Your progress for <strong>'+esc(studentName())+'</strong> is ready.</p><div class="resume-card">'+location+'<p>'+done+' of '+total+' questions completed ('+pct+'%).</p></div><div class="report-actions"><button id="resumeBtn">'+(p.type==="finish"?"View completion report →":"Resume lesson →")+'</button><button class="secondary" id="restart">Start over / different student</button></div><p class="storage-status '+(!canSave?"storage-warning":"")+'">'+(canSave?"Saved in this browser. You may close this page and return later.":"Progress is available for this session only. Do not close the page if you want to keep your work.")+'</p>';
+   $("resumeBtn").onclick=()=>{home=false;render();window.scrollTo(0,0);};
+   $("restart").onclick=resetLesson;
+  }return;
+ }
+ let html="";
+ if(p.type==="intro"){
+ html='<h2>Learning objectives</h2><p>Study each worked example, then check your understanding with new figures.</p><div class="objective-list">'+[[1,"Basic · 4 • Intermediate · 3 • Advanced · 3"],[2,"Basic · 4 • Intermediate · 3"]].map(([obj,levels])=>'<div class="objective-item"><strong>'+codes[obj]+' · '+objectives[obj]+'</strong><span>'+levels+'</span></div>').join('')+'</div><p>Enter a number for x (a decimal or fraction is fine). For questions asking if lines are parallel, enter <strong>Yes</strong> or <strong>No</strong>. You can use hints and retry.</p><p>You must answer each practice question correctly before moving on.</p><div class="nav"><span></span><button id="next">Start lesson →</button></div>';
+ }else if(p.type==="finish"){
+ if(!state.completedAt){state.completedAt=new Date().toISOString();save();}
+ const rows=stats();
+ html='<h2>Completion report</h2><p class="no-print">Submit a screenshot, downloaded report, or printed PDF to your Canvas assignment.</p><div class="student-details"><p><strong>Student:</strong> '+esc(studentName())+'</p><p><strong>Completed:</strong> '+esc(completionDate())+'</p><p><strong>Status:</strong> Lesson complete</p></div><div class="summary"><div><span class="score">'+done+'/'+total+'</span><small>Practice questions complete</small></div><div><span class="score">'+firstCount()+'/'+total+'</span><small>Correct on first try without a hint</small></div></div><h3>Performance by objective and level</h3><table class="data report-table"><thead><tr><th>Objective / Level</th><th>Complete</th><th>First try*</th><th>Hints†</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+codes[r.obj]+' · '+r.level+'</td><td>'+r.done+'/'+r.n+'</td><td>'+r.first+'/'+r.n+'</td><td>'+r.hints+'</td></tr>').join('')+'</tbody></table><p class="choice-note">* Correct on first attempt, without a hint. † Number of questions on which a hint was used.</p><div class="report-actions"><button id="downloadReport">Download report (.txt)</button><button class="secondary" id="printReport">Print / Save as PDF</button></div><p class="choice-note no-print">If Canvas blocks downloads or printing, take a screenshot of this report instead.</p><div class="nav"><button class="secondary" id="back">← Back</button><button class="secondary" id="restart">Start over</button></div>';
+
+ }else{
+ html='<div class="meta"><span class="tag">Objective '+codes[p.obj]+'</span><span class="tag '+p.level.toLowerCase()+'">'+p.level+'</span></div><div class="objective">'+objectives[p.obj]+'</div><h2>'+p.title+'</h2>'+p.html;
+ if(p.type==="practice"){
+ const count=pages.slice(0,i+1).filter(q=>q.type==="practice").length;
+ html+='<p class="choice-note">Practice '+count+' of '+total+'</p><form id="answerForm" autocomplete="off"><div class="fields">'+p.fields.map((f,j)=>'<div class="field"><label for="answer'+j+'">'+f.label+'</label><input id="answer'+j+'" type="text" spellcheck="false" autocomplete="off" '+(f.kind==="ratio"?'':'inputmode="text" ')+'placeholder="'+f.placeholder+'" value="'+esc((state.drafts[i]||[])[j]||"")+'" '+(state.done[i]?'readonly':'')+'>'+(f.unit?'<span class="unit">'+f.unit+'</span>':'')+'</div>').join('')+'</div><div class="control"><button type="submit" id="check" '+(state.done[i]?'disabled':'')+'>Check answer'+(p.fields.length>1?'s':'')+'</button><button type="button" class="secondary" id="hintBtn" '+(state.done[i]?'disabled':'')+'>Show hint</button></div></form><div class="hint" id="hint" role="status">'+(state.hints[i]?'<strong>Hint:</strong> '+p.hint:'')+'</div><div class="feedback '+(state.done[i]?'good':'')+'" id="feedback" role="status" aria-live="polite">'+(state.done[i]?'<strong>Correct!</strong><br>'+p.solution:'')+'</div>';
+ }
+ html+='<div class="nav"><button class="secondary" id="back">← Back</button><button id="next" '+(p.type==="practice"&&!state.done[i]?'disabled':'')+'>'+(i===pages.length-2?'See results →':'Continue →')+'</button></div>';
+ }
+ $("card").innerHTML=html;
+ if($("next"))$("next").onclick=()=>{if(p.type==="practice"&&!state.done[i])return;state.page++;save();render();window.scrollTo({top:0,behavior:"auto"});};
+ if($("back"))$("back").onclick=()=>{state.page--;save();render();window.scrollTo({top:0,behavior:"auto"});};
+ if($("restart"))$("restart").onclick=resetLesson;
+ if($("downloadReport"))$("downloadReport").onclick=downloadReport;
+ if($("printReport"))$("printReport").onclick=()=>window.print();
+ if(p.type==="practice"){
+ const inputs=p.fields.map((_,j)=>$("answer"+j));
+ inputs.forEach(input=>input.addEventListener("input",()=>{state.drafts[i]=inputs.map(x=>x.value);input.classList.remove("bad");input.removeAttribute("aria-invalid");save();}));
+ $("hintBtn").onclick=()=>{state.hints[i]=true;save();$("hint").innerHTML="<strong>Hint:</strong> "+p.hint;};
+ $("answerForm").onsubmit=e=>{e.preventDefault();if(state.done[i])return;
+ const vals=inputs.map(x=>x.value);state.drafts[i]=vals;
+ if(vals.some(v=>!v.trim())){$("feedback").className="feedback error";$("feedback").textContent="Fill in every answer before checking.";return;}
+ state.attempts[i]=(state.attempts[i]||0)+1;
+ const checks=p.fields.map((f,j)=>checkField(f,vals[j]));
+ if(checks.every(c=>c.ok)){state.done[i]=true;save();render();$("next").focus();}
+ else{save();$("feedback").className="feedback error";$("feedback").innerHTML="<strong>Not quite yet.</strong><br>"+checks.map((c,j)=>c.ok?"":esc(p.fields.length>1?p.fields[j].label+": "+c.msg:c.msg)).filter(Boolean).join("<br>");inputs.forEach((x,j)=>{x.classList.toggle("bad",!checks[j].ok);x.setAttribute("aria-invalid",String(!checks[j].ok));});inputs[checks.findIndex(c=>!c.ok)].focus();}
+ };
+ }
+}
+save();render();
+</script>
+</body>
+</html>
