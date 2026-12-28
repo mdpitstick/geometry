@@ -137,7 +137,14 @@ Q(4,"AA","ADE","ABC",nested(angleShape([43,58,79]),"ABC","ADE",.58,.58,[null,nul
 Q(4,"SAS","PST","PQR",nested(geometry([18,26,24]),"PQR","PST",2/3,2/3,[12,16],[6,8],[null,null]),"Find PQ = 12 + 6 and PR = 16 + 8. Both triangles have the included angle at P.","PS/PQ = 12/18 = 2/3 and PT/PR = 16/24 = 2/3. ∠P is shared.");
 Q(4,"NS","EFG",null,SSS("EFG","HJK",[10,14,16],[15,21,25],14,185),"Compare all three side ratios.","10/15 = 14/21 = 2/3, but 16/25 ≠ 2/3. The triangles are not similar.");
 Q(4,"AA","LMN","SRQ",AA("LMN","SRQ",[30,60,90],[30,60,90],["30°",null,"90°"],[null,"60°","90°"],0,118),"Both triangles have a right angle. Use 180° to find the missing acute angles.","The first triangle has angles 30°, 60°, 90°, and the second has the same angle measures.");
-Q(4,"SSS","ADE","ABC",nested(geometry([20,24,30]),"ABC","ADE",.5,.5,[10,15],[10,15],[12,24]),"AB = 10 + 10, AC = 15 + 15. Check all three side ratios.","AD/AB = 10/20, AE/AC = 15/30, DE/BC = 12/24. All three equal 1/2.");
+Q(4,"SSS","ADE","ABC",nested(geometry([20,24,30]),"ABC","ADE",.5,.5,[10,15],[10,15],[12,24]),"AB = 10 + 10, AC = 15 + 15. Compare the corresponding sides and consider the shared angle at A.","AD/AB = 10/20, AE/AC = 15/30, DE/BC = 12/24. All three equal 1/2.");
+// Both proofs are valid for question 14. Accept either and explain the alternative after checking.
+const lastQuestion=pages[pages.length-1];
+lastQuestion.fields[0].alternatives=["SAS"];
+lastQuestion.solutionByMethod={
+ SSS:"<strong>SSS is correct!</strong> AD/AB = 10/20, AE/AC = 15/30, and DE/BC = 12/24. All three equal 1/2.<br><strong>SAS also works:</strong> AD/AB = AE/AC = 1/2, and the included angle ∠A is shared by both triangles.<br>△ADE ∼ △ABC.",
+ SAS:"<strong>SAS is correct!</strong> AD/AB = 10/20 = 1/2 and AE/AC = 15/30 = 1/2. The included angle ∠A is shared by both triangles.<br><strong>SSS also works:</strong> the third pair, DE/BC = 12/24 = 1/2, is proportional as well.<br>△ADE ∼ △ABC."
+};
 pages.push({type:"finish"});
 
 const total=pages.filter(p=>p.type==="practice").length;
@@ -162,7 +169,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
 function numberValue(raw){let s=raw.trim().replace(/−/g,"-");if(/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s))return Number(s);let m=s.match(/^([-+]?\d+)\s*\/\s*([-+]?\d+)$/);if(m&&Number(m[2])!==0)return Number(m[1])/Number(m[2]);return NaN;}
 function checkField(f,v){
- if(f.kind==="method"){return v===f.answer?{ok:true}:{ok:false,msg:"Check the given angles and side lengths. Which theorem, if any, is justified?"};}
+ if(f.kind==="method"){return (v===f.answer||(f.alternatives||[]).includes(v))?{ok:true}:{ok:false,msg:"Check the given angles and side lengths. Which theorem, if any, is justified?"};}
  if(f.kind==="statement"){let x=v.toUpperCase().replace(/[^A-Z]/g,"");if(x.length===6&&x.startsWith(f.first))x=x.slice(3);return x===f.answer?{ok:true}:{ok:false,msg:"Match each vertex of the first triangle to the corresponding vertex of the second triangle, in order."};}
 
  if(f.kind==="yesno"){let a=v.trim().toLowerCase();if(a==="y")a="yes";if(a==="n")a="no";if(a!=="yes"&&a!=="no")return {ok:false,msg:"Enter Yes or No."};return a===f.answer?{ok:true}:{ok:false,msg:"Check whether the cross products of the two part-to-part ratios are equal."};}
@@ -171,6 +178,7 @@ function checkField(f,v){
  const n=numberValue(v);if(!Number.isFinite(n))return {ok:false,msg:"Enter a number or a fraction, without units."};
  return Math.abs(n-f.answer)<1e-9?{ok:true}:{ok:false,msg:"Check your equation and arithmetic, then try again."};
 }
+function solutionFor(p,i){return p.solutionByMethod?.[(state.drafts[i]||[])[0]]||p.solution;}
 function doneCount(){return pages.filter((p,i)=>p.type==="practice"&&state.done[i]).length;}
 function firstCount(){return pages.filter((p,i)=>p.type==="practice"&&state.done[i]&&state.attempts[i]===1&&!state.hints[i]).length;}
 const groups=[[1,"AA"],[2,"SSS"],[3,"SAS"],[4,"Mixed"]];
@@ -226,7 +234,7 @@ function render(){
  html='<div class="meta"><span class="tag">'+(p.obj===4?"Mixed review":"Objective "+codes[p.obj])+'</span><span class="tag '+p.level.toLowerCase()+'">'+p.level+'</span></div><div class="objective">'+objectives[p.obj]+'</div><h2>'+p.title+'</h2>'+p.html;
  if(p.type==="practice"){
  const count=pages.slice(0,i+1).filter(q=>q.type==="practice").length;
- html+='<p class="choice-note">Practice '+count+' of '+total+'</p><form id="answerForm" autocomplete="off"><div class="fields">'+p.fields.map((f,j)=>{let value=(state.drafts[i]||[])[j]||"";return '<div class="field" id="field'+j+'"><label for="answer'+j+'">'+f.label+'</label>'+(f.kind==="method"?'<select id="answer'+j+'" '+(state.done[i]?'disabled':'')+'><option value="">Choose a theorem</option>'+[["AA","AA"],["SSS","SSS"],["SAS","SAS"],["NS","Not similar"]].map(([v,t])=>'<option value="'+v+'" '+(v===value?'selected':'')+'>'+t+'</option>').join('')+'</select>':'<input id="answer'+j+'" type="text" spellcheck="false" autocomplete="off" placeholder="Three letters" value="'+esc(value)+'" '+(state.done[i]?'readonly':'')+'>')+'</div>';}).join('')+'</div><div class="control"><button type="submit" id="check" '+(state.done[i]?'disabled':'')+'>Check answer'+(p.fields.length>1?'s':'')+'</button><button type="button" class="secondary" id="hintBtn" '+(state.done[i]?'disabled':'')+'>Show hint</button></div></form><div class="hint" id="hint" role="status">'+(state.hints[i]?'<strong>Hint:</strong> '+p.hint:'')+'</div><div class="feedback '+(state.done[i]?'good':'')+'" id="feedback" role="status" aria-live="polite">'+(state.done[i]?'<strong>Correct!</strong><br>'+p.solution:'')+'</div>';
+ html+='<p class="choice-note">Practice '+count+' of '+total+'</p><form id="answerForm" autocomplete="off"><div class="fields">'+p.fields.map((f,j)=>{let value=(state.drafts[i]||[])[j]||"";return '<div class="field" id="field'+j+'"><label for="answer'+j+'">'+f.label+'</label>'+(f.kind==="method"?'<select id="answer'+j+'" '+(state.done[i]?'disabled':'')+'><option value="">Choose a theorem</option>'+[["AA","AA"],["SSS","SSS"],["SAS","SAS"],["NS","Not similar"]].map(([v,t])=>'<option value="'+v+'" '+(v===value?'selected':'')+'>'+t+'</option>').join('')+'</select>':'<input id="answer'+j+'" type="text" spellcheck="false" autocomplete="off" placeholder="Three letters" value="'+esc(value)+'" '+(state.done[i]?'readonly':'')+'>')+'</div>';}).join('')+'</div><div class="control"><button type="submit" id="check" '+(state.done[i]?'disabled':'')+'>Check answer'+(p.fields.length>1?'s':'')+'</button><button type="button" class="secondary" id="hintBtn" '+(state.done[i]?'disabled':'')+'>Show hint</button></div></form><div class="hint" id="hint" role="status">'+(state.hints[i]?'<strong>Hint:</strong> '+p.hint:'')+'</div><div class="feedback '+(state.done[i]?'good':'')+'" id="feedback" role="status" aria-live="polite">'+(state.done[i]?'<strong>Correct!</strong><br>'+solutionFor(p,i):'')+'</div>';
  }
  html+='<div class="nav"><button class="secondary" id="back">← Back</button><button id="next" '+(p.type==="practice"&&!state.done[i]?'disabled':'')+'>'+(i===pages.length-2?'See results →':'Continue →')+'</button></div>';
  }
@@ -246,9 +254,9 @@ function render(){
  const vals=inputs.map(x=>x.value);state.drafts[i]=vals;
  if(!vals[0]||(vals[0]!=="NS"&&!vals[1].trim())){$("feedback").className="feedback error";$("feedback").textContent="Choose a theorem and complete the statement if the triangles are similar.";return;}
  state.attempts[i]=(state.attempts[i]||0)+1;
- const checks=p.fields.map((f,j)=>j===1&&vals[0]!==p.fields[0].answer?{ok:true}:checkField(f,vals[j]));
+ const checks=p.fields.map((f,j)=>j===1&&!checkField(p.fields[0],vals[0]).ok?{ok:true}:checkField(f,vals[j]));
  if(checks.every(c=>c.ok)){state.done[i]=true;save();render();$("next").focus();}
- else{save();$("feedback").className="feedback error";$("feedback").innerHTML="<strong>Not quite yet.</strong><br>"+checks.map((c,j)=>c.ok?"":esc(p.fields.length>1?p.fields[j].label+": "+c.msg:c.msg)).filter(Boolean).join("<br>");inputs.forEach((x,j)=>{x.classList.toggle("bad",!checks[j].ok);x.setAttribute("aria-invalid",String(!checks[j].ok));});inputs[checks.findIndex(c=>!c.ok)].focus();}
+ else{save();$("feedback").className="feedback error";$("feedback").innerHTML="<strong>Not quite yet.</strong><br>"+(p.solutionByMethod&&checks[0].ok?"Your choice of "+vals[0]+" is correct! "+(vals[0]==="SSS"?"SAS":"SSS")+" also works. Check the vertex order below.<br>":"")+checks.map((c,j)=>c.ok?"":esc(p.fields.length>1?p.fields[j].label+": "+c.msg:c.msg)).filter(Boolean).join("<br>");inputs.forEach((x,j)=>{x.classList.toggle("bad",!checks[j].ok);x.setAttribute("aria-invalid",String(!checks[j].ok));});inputs[checks.findIndex(c=>!c.ok)].focus();}
  };
  }
 }
