@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geometry 7.2 | Similar Figures</title>
+<style>
+:root{--blue:#2563eb;--navy:#163467;--ink:#172b4d;--muted:#526982;--line:#d9e5f4;--light:#edf4fc;--green:#146b45;--red:#a52d36}
+*{box-sizing:border-box}body{margin:0;background:var(--light);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+main{max-width:860px;margin:auto;padding:28px 18px 45px}header{margin:0 0 22px}header p{margin:0;color:var(--blue);font-size:.83rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.16;margin:5px 0 8px;color:var(--navy)}h2{font-size:1.45rem;line-height:1.3;margin:0 0 13px}h3{font-size:1.03rem;margin:0 0 8px}p{margin:8px 0 14px}small{color:var(--muted)}
+.track{height:9px;background:#d7e4f5;border-radius:10px;overflow:hidden;margin:9px 0 20px}.fill{height:100%;background:var(--blue);transition:width .25s}.progressline{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.88rem;font-weight:650}
+.card{background:white;border:1px solid var(--line);padding:clamp(19px,4vw,35px);border-radius:18px;box-shadow:0 6px 24px #1d4b8610}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tag{font-size:.76rem;font-weight:800;border-radius:6px;padding:4px 10px;background:#e7efff;color:#154eb6;letter-spacing:.02em}.basic{background:#e5f5ed;color:#176642}.intermediate{background:#fff0c9;color:#80510a}.advanced{background:#f0e7ff;color:#6240a0}
+.objective{font-size:.91rem;color:var(--muted);font-weight:650;margin-bottom:16px}.lessonbox{border:1px solid var(--line);background:#f7faff;border-radius:12px;padding:17px 19px;margin:15px 0}.lessonbox p:last-child{margin-bottom:0}.rule{border-left:5px solid var(--blue);background:#eaf2ff;padding:12px 16px;border-radius:3px 9px 9px 3px;margin:15px 0}.mathline{font-size:1.32rem;text-align:center;padding:9px 4px;margin:7px 0;color:var(--navy);overflow-x:auto}.mathline math{font-size:1.22em}.steps{margin:10px 0 0;padding-left:25px}.steps li{margin:7px 0}.steps strong{color:var(--navy)}.prompt{font-size:1.12rem;margin-bottom:16px}.data{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:.97rem}.data th,.data td{border-bottom:1px solid var(--line);padding:8px 12px;text-align:left}.data th{background:#eff5fd;color:var(--navy)}.data td:last-child{text-align:right}.fields{display:grid;gap:12px;margin:14px 0}.field{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.field label{font-weight:600;min-width:130px}input{width:155px;max-width:100%;border:1.5px solid #aabed7;border-radius:8px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff}input:focus{outline:3px solid #b8d2ff;border-color:var(--blue)}input[readonly]{background:#eaf7f0;color:var(--green);border-color:#83ba9d}.bad{border-color:var(--red)}.unit{color:var(--muted);font-size:.9rem}
+button{cursor:pointer;font:inherit;font-weight:700;border:0;border-radius:9px;padding:11px 17px;background:var(--blue);color:white;transition:background .15s}button:hover{background:#1d4ed8}button:focus-visible{outline:3px solid #85b4ff;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.42}button.secondary{background:#eef4fd;color:#214f95;border:1px solid #d0def0}button.secondary:hover{background:#dceaff}.control{display:flex;flex-wrap:wrap;gap:9px;margin:17px 0}.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:19px;margin-top:22px}.feedback,.hint{border-radius:9px;padding:12px 15px;margin-top:12px}.feedback:empty,.hint:empty{display:none}.feedback.good{background:#e6f7ed;color:var(--green);border:1px solid #a7dbc0}.feedback.error{background:#fff0ef;color:var(--red);border:1px solid #edc0c0}.hint{background:#fff5da;color:#74520c;border:1px solid #f1dda1}.feedback p,.hint p{margin:3px 0}.options{display:grid;gap:8px;margin:12px 0}.option{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer}.option input{width:auto;accent-color:var(--blue)}.objective-list{display:grid;gap:10px;margin:16px 0}.objective-item{padding:13px 15px;background:#f4f8fd;border:1px solid var(--line);border-radius:10px}.objective-item strong{display:block;color:var(--navy)}.objective-item span{font-size:.87rem;color:var(--muted)}.score{font-size:2.2rem;font-weight:800;color:var(--blue);line-height:1.2}.summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.summary div{padding:15px;background:#f4f8ff;border-radius:10px}.summary small{display:block}.footer{text-align:center;color:var(--muted);font-size:.83rem;margin-top:16px}.choice-note{color:var(--muted);font-size:.9rem}.displayfrac{font-size:1.4rem}.diagram{margin:14px 0;background:#f7faff;border:1px solid var(--line);border-radius:12px;padding:9px 7px 5px}.diagram svg{display:block;width:100%;height:auto;max-height:310px}.diagram figcaption{text-align:center;color:var(--muted);font-size:.75rem;margin:3px}.diagram svg text{font-family:system-ui,sans-serif;font-size:17px;font-weight:650;paint-order:stroke;stroke:#f7faff;stroke-width:4px;stroke-linejoin:round;fill:#163467}.diagram svg .length{fill:#164f9a;font-weight:600;font-size:16px}.diagram svg .shape{fill:#dceaff;fill-opacity:.25;stroke:#274b78;stroke-width:2.3;stroke-linejoin:round}.diagram svg .alt{fill:#e4eaff;stroke:#385a89}.diagram svg .inside{stroke:#2563eb;stroke-width:2.5;fill:none}.diagram svg .dim{stroke:#647b9e;stroke-width:1.5;fill:none}.diagram svg .figlabel{fill:#526982;font-size:15px}.similarity{text-align:center;font-weight:750;font-size:1.25rem;color:var(--navy);margin:6px 0 12px}.field label{min-width:170px} @media(max-width:480px){main{padding:16px 12px}.card{padding:18px}.summary{grid-template-columns:1fr}.field label{min-width:100%}.nav button{padding:10px 12px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><p>Geometry • Lesson 7.2</p><h1>Similar Figures</h1></header>
+<div class="progressline"><span id="progressText"></span><span id="stepText"></span></div>
+<div class="track" role="progressbar" aria-label="Practice completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="track"><div class="fill" id="fill"></div></div>
+<section class="card" id="card" aria-label="Interactive lesson"></section>
+<p class="footer" id="saveNote">Your progress is saved in this browser when available.</p>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const objectives={1:"Identify congruent angles and proportional sides in similar figures",2:"Identify the scale factor of two figures and solve for missing sides",3:"Solve problems involving sides of similar figures"};
+const codes={1:"7.2a",2:"7.2b",3:"7.2c"};
+const math=(s)=>'<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">'+s+'</math>';
+const row=s=>'<mrow>'+s+'</mrow>';
+const mn=n=>'<mn>'+n+'</mn>', mi=s=>'<mi>'+s+'</mi>', mo=s=>'<mo>'+s+'</mo>';
+const frac=(a,b)=>'<mfrac>'+row(a)+row(b)+'</mfrac>';
+const expr=s=>String(s).match(/\d+|x|[+\-−]/g).map(t=>t==="x"?mi("x"):/^\d+$/.test(t)?mn(t):mo(t==="-"?"−":t)).join("");
+const prop=(a,b,c,d)=>'<div class="mathline">'+math(frac(expr(a),expr(b))+mo('=')+frac(expr(c),expr(d)))+'</div>';
+const line=s=>'<div class="mathline">'+s+'</div>';
+const rule=s=>'<div class="rule">'+s+'</div>';
+const example=(title,html)=>'<div class="lessonbox"><h3>'+title+'</h3>'+html+'</div>';
+const steps=(...s)=>'<ol class="steps">'+s.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+const pages=[];
+function teach(obj,level,title,html){pages.push({type:"teach",obj,level,title,html});}
+function practice(obj,level,title,html,fields,hint,solution){pages.push({type:"practice",obj,level,title,html,fields,hint,solution});}
+const R=(answer)=>({label:"Ratio",kind:"ratio",answer,placeholder:"4:5"});
+const N=(label,answer,unit="")=>({label,kind:"number",answer,unit,placeholder:"Enter number"});
+const X=answer=>N("x =",answer);
+
+const V=answer=>({label:"",kind:"vertex",answer,placeholder:"One letter"});
+const S=answer=>({label:"",kind:"segment",answer,placeholder:"Two letters"});
+const field=(label,f)=>({...f,label});
+const letters=(a,b)=>a.split("").map((v,i)=>field("∠"+v+" ≅ ∠",V(b[i])));
+const sides=(a,b)=>a.split("").map((v,i)=>field(v+a[(i+1)%a.length]+" /",S(b[i]+b[(i+1)%b.length])));
+const statement=(a,b)=>'<div class="similarity">'+(a.length===3?'△':'')+a+' ∼ '+(b.length===3?'△':'')+b+'</div>';
+const txt=(x,y,t,cls="")=>'<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="middle" dominant-baseline="middle" class="'+cls+'">'+String(t).replace(/-/g,"−")+'</text>';
+const seg=(a,b,cls="inside")=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" class="'+cls+'"/>';
+const mid=(a,b,t=.5)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+function offset(a,b,c,d){let m=mid(a,b),dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len;if((m[0]-c[0])*nx+(m[1]-c[1])*ny<0){nx=-nx;ny=-ny;}return [m[0]+d*nx,m[1]+d*ny];}
+function shape(pts,names,labels=[],cls="shape"){
+ const center=pts.reduce((s,p)=>[s[0]+p[0]/pts.length,s[1]+p[1]/pts.length],[0,0]);
+ let h='<polygon points="'+pts.map(p=>p.join(",")).join(" ")+'" class="shape '+cls+'"/>';
+ pts.forEach((p,i)=>{let dx=p[0]-center[0],dy=p[1]-center[1],l=Math.hypot(dx,dy);if(names[i])h+=txt(p[0]+17*dx/l,p[1]+17*dy/l,names[i]);if(labels[i]!==undefined&&labels[i]!==""&&labels[i]!==null){let q=offset(p,pts[(i+1)%pts.length],center,String(labels[i]).length>3?28:18);h+=txt(...q,labels[i],"length");}});return h;
+}
+const svg=(content,label)=>'<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 265" role="img" aria-label="'+label+'">'+content+'</svg><figcaption>Figures not necessarily drawn to scale.</figcaption></figure>';
+function pair(a,b,la=[],lb=[],kind="triangle"){
+ let p,q;
+ if(kind==="rect"){p=[[51,88],[233,88],[233,178],[51,178]];q=[[520,34],[520,231],[425,231],[425,34]];}
+ else if(kind==="quad"){p=[[65,187],[110,63],[217,85],[254,177]];q=[[572,75],[528,199],[421,177],[384,85]];}
+ else{p=[[55,190],[134,48],[260,190]];q=[[583,61],[504,203],[378,61]];}
+ let h=shape(p,a,la)+shape(q,b,lb,"alt");
+ if(!a.replace(/ /g,""))h+=txt(p.reduce((i,v)=>i+v[0],0)/p.length,p.reduce((i,v)=>i+v[1],0)/p.length,"A","figlabel")+txt(q.reduce((i,v)=>i+v[0],0)/q.length,q.reduce((i,v)=>i+v[1],0)/q.length,"B","figlabel");
+ return svg(h,"Two similar "+(kind==="triangle"?"triangles":"quadrilaterals")+". "+a+" and "+b+". Side labels: "+la.join(", ")+"; "+lb.join(", ")+".");
+}
+function bow(a,b,la,lb){
+ const p=[[45,205],[137,42],[300,132]],q=[[555,59],[463,222],[300,132]];
+ return svg(shape(p,a,la)+shape(q,b.slice(0,2)+" ",lb,"alt"),"Similar triangles "+a+" and "+b+" sharing their last vertex. Sides: "+la.join(", ")+"; "+lb.join(", ")+".");
+}
+function nested(names,t,labels){
+ const [A,B,C,D,E]=names;
+ const p=[80,215],q=[305,45],r=[530,215],d=mid(p,q,t),e=mid(p,r,t),center=[305,160];
+ let h=shape([p,q,r],A+B+C,["",labels[3],""],"")+seg(d,e);
+ h+=txt(d[0]-13,d[1]-16,D)+txt(e[0],e[1]+19,E);
+ if(labels[0])h+=txt(...offset(p,d,center,15),labels[0],"length");
+ if(labels[4])h+=txt(...offset(d,q,center,15),labels[4],"length");
+ if(labels[2])h+=txt(...offset(d,e,p,17),labels[2],"length");
+ if(labels[1]){
+  let m=mid(p,q),z=offset(p,q,center,42),v=[z[0]-m[0],z[1]-m[1]],a=[p[0]+v[0],p[1]+v[1]],b=[q[0]+v[0],q[1]+v[1]];
+  h+=seg(a,b,"dim")+seg([a[0]-5,a[1]-7],[a[0]+5,a[1]+7],"dim")+seg([b[0]-5,b[1]-7],[b[0]+5,b[1]+7],"dim")+txt(z[0]-6,z[1]-7,labels[1],"length");
+ }
+ return svg(h,"Nested similar triangles "+A+D+E+" and "+A+B+C+". "+ADesc(A,B,C,D,E,labels));
+}
+function ADesc(A,B,C,D,E,l){return [A+D,A+B,D+E,B+C,D+B].map((s,i)=>l[i]?s+" = "+l[i]:"").filter(Boolean).join("; ")+".";}
+const prompt=s=>'<p class="prompt">'+s+'</p>';
+const info=s=>'<p class="choice-note">'+s+'</p>';
+const ratioRule=rule("Keep the same figure in the numerator in every ratio. In this lesson, the scale factor of A to B means a side of A divided by its corresponding side of B.");
+pages.push({type:"intro"});
+teach(1,"Basic","Similar figures and correspondence",'<p>Similar polygons have the same shape. Their <strong>corresponding angles are congruent</strong> and their <strong>corresponding sides are proportional</strong>.</p>'+statement("ABC","PQR")+pair("ABC","PQR")+example("Read the similarity statement in order",'<p>First vertices match: A ↔ P. Second: B ↔ Q. Third: C ↔ R.</p>'+line('∠A ≅ ∠P &nbsp; ∠B ≅ ∠Q &nbsp; ∠C ≅ ∠R')+'<div class="mathline">'+math(frac(mi("AB"),mi("PQ"))+mo("=")+frac(mi("BC"),mi("QR"))+mo("=")+frac(mi("CA"),mi("RP")))+'</div>')+rule("A figure can be rotated or turned over. Always match letters using the order of the similarity statement, not the appearance of the figure."));
+practice(1,"Basic","Match congruent angles",statement("DEF","UTS")+pair("DEF","UTS")+prompt("Complete each congruent angle pair. Enter one vertex letter."),letters("DEF","UTS"),"Match the first, second, and third letters in the similarity statement.","∠D ≅ ∠U, ∠E ≅ ∠T, ∠F ≅ ∠S.");
+practice(1,"Basic","Match proportional sides",statement("GHI","MKL")+pair("GHI","MKL")+prompt("Complete the denominators of the proportion GH / ___ = HI / ___ = IG / ___. Enter two letters per side."),sides("GHI","MKL"),"G ↔ M, H ↔ K, I ↔ L. Match both endpoints of each side.","GH/MK = HI/KL = IG/LM.");
+practice(1,"Basic","Correspondence in quadrilaterals",statement("ABCD","WXYZ")+pair("ABCD","WXYZ",[],[],"quad")+prompt("Identify the corresponding angles in the second quadrilateral."),letters("ABCD","WXYZ"),"Match the four letters in order, even though the second figure is rotated.","∠A ≅ ∠W, ∠B ≅ ∠X, ∠C ≅ ∠Y, ∠D ≅ ∠Z.");
+practice(1,"Basic","Shared vertex",statement("JKL","NML")+bow("JKL","NML",[],[])+prompt("Complete the denominators of JK / ___ = KL / ___ = LJ / ___. Enter the two endpoints."),sides("JKL","NML"),"J ↔ N, K ↔ M, L ↔ L.","JK/NM = KL/ML = LJ/LN.");
+teach(2,"Basic","Find the scale factor",'<p>The <strong>scale factor</strong> is the ratio of corresponding side lengths. The ratio of the perimeters is the same as the ratio of corresponding sides.</p>'+pair("   ","   ",[6,8,10],[9,12,15])+example("Scale factors in both directions",line('A to B: 6:9 = 2:3')+line('B to A: 9:6 = 3:2')+'<p>Order matters! The two scale factors are reciprocals.</p>')+ratioRule+'<p>Type scale factors in simplest form using a colon, such as <strong>2:3</strong>.</p>');
+practice(2,"Basic","Scale factor of A to B",pair("    ","    ",[8,4,,],[24,12,,],"rect")+prompt("The rectangles are similar. Find the scale factor of figure A to figure B in simplest form."),[R("1:3")],"Compare the long sides: 8 to 24, or the short sides: 4 to 12.","8:24 = 1:3.");
+practice(2,"Basic","Scale factor of B to A",pair("   ","   ",[10,12,14],[15,18,21])+prompt("The triangles are similar. Find the scale factor of figure B to figure A."),[R("3:2")],"B comes first: 15:10.","15:10 = 3:2.");
+practice(2,"Basic","Ratio of perimeters",pair("   ","   ",[9,12,15],[6,8,10])+prompt("Find the ratio of the perimeter of figure A to the perimeter of figure B."),[R("3:2")],"Perimeters are proportional to corresponding sides. Use 9:6.","9:6 = 3:2. Equivalently, 36:24 = 3:2.");
+teach(2,"Intermediate","Use a given scale factor",'<p>If the scale factor is given, write it as one ratio and match it to a ratio of corresponding sides.</p>'+pair("   ","   ",["x",,],[18,,])+example("Scale factor A to B is 2:3",prop(2,3,"x",18)+steps("Cross multiply: 3x = 2(18).","Divide: x = 12."))+rule("The same strategy works with perimeters. Replace the side lengths with the two perimeters."));
+practice(2,"Intermediate","Given scale factor: missing side",pair("   ","   ",["x",,],[28,,])+prompt("The scale factor of A to B is 3:4. Find x."),[X(21)],"Set up 3/4 = x/28.","4x = 84 → x = 21.");
+practice(2,"Intermediate","Given scale factor: reverse direction",pair("   ","   ",[,15,],[,"x",])+prompt("The scale factor of A to B is 5:2. Find x."),[X(6)],"Set up 5/2 = 15/x.","5x = 30 → x = 6.");
+practice(2,"Intermediate","Find a perimeter",pair("   ","   ",[,,],[8,10,12])+prompt("The scale factor of A to B is 4:3. Find the perimeter of figure A."),[N("Perimeter of A",40)],"Perimeter B = 8 + 10 + 12 = 30. Set up 4/3 = P/30.","3P = 120 → P = 40.");
+teach(3,"Basic","Write a proportion using corresponding sides",statement("ABC","DEF")+pair("ABC","DEF",["x",12,15],[10,16,20])+example("Find x",'<p>AB ↔ DE and BC ↔ EF.</p>'+prop("x",10,12,16)+steps("Cross multiply: 16x = 120.","Divide: x = 7.5."))+ratioRule);
+practice(3,"Basic","Find a missing side",statement("JKL","PQR")+pair("JKL","PQR",["x",18,],[14,21,])+prompt("Find x."),[X(12)],"JK/PQ = KL/QR, so x/14 = 18/21.","21x = 252 → x = 12.");
+practice(3,"Basic","Similar quadrilaterals",statement("MNPQ","RSTU")+pair("MNPQ","RSTU",[,24,"x",],[,16,10,],"quad")+prompt("Find x."),[X(15)],"NP/ST = PQ/TU, so 24/16 = x/10.","16x = 240 → x = 15.");
+practice(3,"Basic","Find two missing sides",statement("ABC","KLC")+bow("ABC","KLC",[12,"x",20],[18,15,"y"])+prompt("Find the values of x and y."),[X(10),N("y =",30)],"AB/KL = 12/18 = 2/3. Use x/15 and 20/y.","18x = 180 → x = 10. 12y = 360 → y = 30.");
+practice(3,"Basic","Two missing sides in separate figures",statement("DEF","GHI")+pair("DEF","GHI",[8,10,12],[14,"x","y"])+prompt("Find x and y."),[X(17.5),N("y =",21)],"DE/GH = 8/14. Match EF with HI and FD with IG.","8x = 140 → x = 17.5. 8y = 168 → y = 21.");
+teach(3,"Intermediate","Proportions with algebraic expressions",statement("ABC","JKL")+pair("ABC","JKL",[15,20,],[ "x+1","2x-2",])+example("Find x",'<p>AB ↔ JK and BC ↔ KL, so</p>'+prop(15,"x+1",20,"2x-2")+steps("Cross multiply: 15(2x − 2) = 20(x + 1).","Distribute: 30x − 30 = 20x + 20.","Solve: 10x = 50 → x = 5.")+'<p>If asked for a side length, substitute x into the expression. JK = x + 1 = 6.</p>')+rule("Keep parentheses around each expression. All equations in this lesson are linear."));
+practice(3,"Intermediate","Solve for x",statement("MNP","QRS")+pair("MNP","QRS",[18,24,],["x+2","2x-2",])+prompt("Find x."),[X(7)],"18/(x + 2) = 24/(2x − 2). Cross multiply.","18(2x − 2) = 24(x + 2) → 36x − 36 = 24x + 48 → x = 7.");
+practice(3,"Intermediate","Find the requested side length",statement("ABC","TUV")+pair("ABC","TUV",[24,30,],["x+2","2x-2",])+prompt("Find the length of UV, not just x."),[N("UV =",10)],"24/(x + 2) = 30/(2x − 2). Solve for x, then substitute into 2x − 2.","24(2x − 2) = 30(x + 2) → 18x = 108 → x = 6. UV = 2(6) − 2 = 10.");
+practice(3,"Intermediate","Algebra in shared-vertex triangles",statement("JKL","NML")+bow("JKL","NML",[, "x+4","2x+1"],[,12,18])+prompt("Find the length of JL."),[N("JL =",21)],"(x + 4)/12 = (2x + 1)/18. Cross multiply, then substitute into 2x + 1.","18(x + 4) = 12(2x + 1) → 60 = 6x → x = 10. JL = 21.");
+practice(3,"Intermediate","Expressions in corresponding sides",statement("DEF","GHI")+pair("DEF","GHI",["3x-3",30,],["x+4",20,])+prompt("Find x."),[X(6)],"(3x − 3)/(x + 4) = 30/20. Cross multiply.","20(3x − 3) = 30(x + 4) → 60x − 60 = 30x + 120 → x = 6.");
+teach(3,"Advanced","Nested similar triangles",statement("ADE","ABC")+nested("ABCDE",.6,[12,20,"x+2",25])+example("Find x",'<p>Match the <strong>whole side</strong> AB with AD, and BC with DE. The blue segment is the side of the inner triangle.</p>'+prop(12,20,"x+2",25)+steps("Cross multiply: 20(x + 2) = 12(25).","20x + 40 = 300.","x = 13.")+'<p>If only AD and DB are labeled, add them to get the entire side AB.</p>')+rule("Small triangle to large triangle: AD/AB = DE/BC = AE/AC. Do not use just the leftover segment DB in place of AB."));
+practice(3,"Advanced","Nested triangles: whole side",statement("PST","PQR")+nested("PQRST",.6,[15,25,"x+3",30])+prompt("Find x."),[X(15)],"PS/PQ = ST/QR, so 15/25 = (x + 3)/30.","25(x + 3) = 450 → 25x = 375 → x = 15.");
+practice(3,"Advanced","Nested triangles: two expressions",statement("ADE","ABC")+nested("ABCDE",.6,[18,30,"x+2","2x-4"])+prompt("Find x."),[X(22)],"18/30 = (x + 2)/(2x − 4). Cross multiply.","18(2x − 4) = 30(x + 2) → 36x − 72 = 30x + 60 → 6x = 132 → x = 22.");
+practice(3,"Advanced","Nested triangles: add the segments",statement("KNP","KLM")+nested("KLMNP",.4,[12,,"x+2","3x-1",18])+prompt("Find x. Be careful to use the entire side KL."),[X(12)],"KL = KN + NL = 12 + 18 = 30. Use 12/30 = (x + 2)/(3x − 1).","12(3x − 1) = 30(x + 2) → 36x − 12 = 30x + 60 → 6x = 72 → x = 12.");
+pages.push({type:"finish"});
+
+const total=pages.filter(p=>p.type==="practice").length;
+const key="geometry-7-2-similar-figures-v1";
+let canSave=true;
+const fresh=()=>({page:0,done:{},attempts:{},hints:{},drafts:{}});
+let state=fresh();
+try{const raw=localStorage.getItem(key);if(raw){const s=JSON.parse(raw);if(Number.isInteger(s.page)&&s.page>=0&&s.page<pages.length&&s.done&&s.attempts&&s.hints&&s.drafts)state=s;}}catch(e){canSave=false;}
+function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch(e){canSave=false;}if(!canSave)$("saveNote").textContent="Progress is available during this session, but browser saving is unavailable.";}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function numberValue(raw){let s=raw.trim().replace(/−/g,"-");if(/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s))return Number(s);let m=s.match(/^([-+]?\d+)\s*\/\s*([-+]?\d+)$/);if(m&&Number(m[2])!==0)return Number(m[1])/Number(m[2]);return NaN;}
+function checkField(f,v){
+ if(f.kind==="vertex"||f.kind==="segment"){const a=v.trim().toUpperCase().replace(/\s/g,""),b=f.answer.toUpperCase();if(f.kind==="vertex")return a===b?{ok:true}:{ok:false,msg:"Enter the corresponding vertex letter."};return (a===b||a===b.split("").reverse().join(""))?{ok:true}:{ok:false,msg:"Enter the two endpoint letters of the corresponding side."};}
+ if(f.kind==="ratio"){let m=v.trim().match(/^(\d+)\s*:\s*(\d+)$/);if(!m)return {ok:false,msg:"Use a colon between two numbers, like 4:5."};let a=Number(m[1]),b=Number(m[2]),[c,d]=f.answer.split(":").map(Number);if(!a||!b||!Number.isSafeInteger(a)||!Number.isSafeInteger(b))return {ok:false,msg:"Enter two positive whole numbers."};if(a*d!==b*c)return {ok:false,msg:"Check the order and quantities in your ratio."};if(gcd(a,b)!==1)return {ok:false,msg:"Your ratio is equivalent, but not in simplest form. Divide by the GCF."};return {ok:true};}
+ const n=numberValue(v);if(!Number.isFinite(n))return {ok:false,msg:"Enter a number or a fraction, without units."};
+ return Math.abs(n-f.answer)<1e-9?{ok:true}:{ok:false,msg:"Check your equation and arithmetic, then try again."};
+}
+function doneCount(){return pages.filter((p,i)=>p.type==="practice"&&state.done[i]).length;}
+function firstCount(){return pages.filter((p,i)=>p.type==="practice"&&state.done[i]&&state.attempts[i]===1&&!state.hints[i]).length;}
+function render(){
+ let p=pages[state.page],i=state.page,done=doneCount(),pct=Math.round(done/total*100);
+ $("progressText").textContent=done+" of "+total+" practice questions complete";$("stepText").textContent="Screen "+(i+1)+" of "+pages.length;$("fill").style.width=pct+"%";$("track").setAttribute("aria-valuenow",pct);
+ let html="";
+ if(p.type==="intro"){
+ html='<h2>Learning objectives</h2><p>Study each worked example, then check your understanding with new figures.</p><div class="objective-list">'+[[1,"Basic · 4 questions"],[2,"Basic · 3 • Intermediate · 3"],[3,"Basic · 4 • Intermediate · 4 • Advanced · 3"]].map(([obj,levels])=>'<div class="objective-item"><strong>'+codes[obj]+' · '+objectives[obj]+'</strong><span>'+levels+'</span></div>').join('')+'</div><p>Use a colon for scale factors, such as <strong>4:5</strong>. Enter vertex or side letters when requested and numbers for lengths. You can use hints and retry.</p><p>You must answer each practice question correctly before moving on.</p><div class="nav"><span></span><button id="next">Start lesson →</button></div>';
+ }else if(p.type==="finish"){
+ html='<h2>Lesson complete!</h2><p>You completed all three objectives.</p><div class="summary"><div><span class="score">'+done+'/'+total+'</span><small>Practice questions complete</small></div><div><span class="score">'+firstCount()+'/'+total+'</span><small>Correct on first try without a hint</small></div></div><table class="data"><thead><tr><th>Objective / Level</th><th>Completed</th></tr></thead><tbody>'+[[1,"Basic"],[2,"Basic"],[2,"Intermediate"],[3,"Basic"],[3,"Intermediate"],[3,"Advanced"]].map(([obj,level])=>{const inds=pages.map((p,i)=>p.type==="practice"&&p.obj===obj&&p.level===level?i:-1).filter(i=>i>=0);return '<tr><td>'+codes[obj]+' · '+objectives[obj]+' · '+level+'</td><td>'+inds.filter(i=>state.done[i]).length+'/'+inds.length+'</td></tr>';}).join('')+'</tbody></table><div class="rule"><strong>Remember:</strong> Match corresponding vertices in order, keep the same figure on top in every ratio, and cross multiply to solve. In nested figures, use the entire corresponding side.</div><div class="nav"><button class="secondary" id="back">← Back</button><button id="restart">Restart lesson</button></div>';
+ }else{
+ html='<div class="meta"><span class="tag">Objective '+codes[p.obj]+'</span><span class="tag '+p.level.toLowerCase()+'">'+p.level+'</span></div><div class="objective">'+objectives[p.obj]+'</div><h2>'+p.title+'</h2>'+p.html;
+ if(p.type==="practice"){
+ const count=pages.slice(0,i+1).filter(q=>q.type==="practice").length;
+ html+='<p class="choice-note">Practice '+count+' of '+total+'</p><form id="answerForm" autocomplete="off"><div class="fields">'+p.fields.map((f,j)=>'<div class="field"><label for="answer'+j+'">'+f.label+'</label><input id="answer'+j+'" type="text" spellcheck="false" autocomplete="off" '+(f.kind==="ratio"?'':'inputmode="text" ')+'placeholder="'+f.placeholder+'" value="'+esc((state.drafts[i]||[])[j]||"")+'" '+(state.done[i]?'readonly':'')+'>'+(f.unit?'<span class="unit">'+f.unit+'</span>':'')+'</div>').join('')+'</div><div class="control"><button type="submit" id="check" '+(state.done[i]?'disabled':'')+'>Check answer'+(p.fields.length>1?'s':'')+'</button><button type="button" class="secondary" id="hintBtn" '+(state.done[i]?'disabled':'')+'>Show hint</button></div></form><div class="hint" id="hint" role="status">'+(state.hints[i]?'<strong>Hint:</strong> '+p.hint:'')+'</div><div class="feedback '+(state.done[i]?'good':'')+'" id="feedback" role="status" aria-live="polite">'+(state.done[i]?'<strong>Correct!</strong><br>'+p.solution:'')+'</div>';
+ }
+ html+='<div class="nav"><button class="secondary" id="back">← Back</button><button id="next" '+(p.type==="practice"&&!state.done[i]?'disabled':'')+'>'+(i===pages.length-2?'See results →':'Continue →')+'</button></div>';
+ }
+ $("card").innerHTML=html;
+ if($("next"))$("next").onclick=()=>{if(p.type==="practice"&&!state.done[i])return;state.page++;save();render();window.scrollTo({top:0,behavior:"auto"});};
+ if($("back"))$("back").onclick=()=>{state.page--;save();render();window.scrollTo({top:0,behavior:"auto"});};
+ if($("restart"))$("restart").onclick=()=>{if(confirm("Restart from the beginning? Your current results will be cleared.")){state=fresh();save();render();window.scrollTo(0,0);}};
+ if(p.type==="practice"){
+ const inputs=p.fields.map((_,j)=>$("answer"+j));
+ inputs.forEach(input=>input.addEventListener("input",()=>{state.drafts[i]=inputs.map(x=>x.value);input.classList.remove("bad");input.removeAttribute("aria-invalid");save();}));
+ $("hintBtn").onclick=()=>{state.hints[i]=true;save();$("hint").innerHTML="<strong>Hint:</strong> "+p.hint;};
+ $("answerForm").onsubmit=e=>{e.preventDefault();if(state.done[i])return;
+ const vals=inputs.map(x=>x.value);state.drafts[i]=vals;
+ if(vals.some(v=>!v.trim())){$("feedback").className="feedback error";$("feedback").textContent="Fill in every answer before checking.";return;}
+ state.attempts[i]=(state.attempts[i]||0)+1;
+ const checks=p.fields.map((f,j)=>checkField(f,vals[j]));
+ if(checks.every(c=>c.ok)){state.done[i]=true;save();render();$("next").focus();}
+ else{save();$("feedback").className="feedback error";$("feedback").innerHTML="<strong>Not quite yet.</strong><br>"+checks.map((c,j)=>c.ok?"":esc(p.fields.length>1?p.fields[j].label+": "+c.msg:c.msg)).filter(Boolean).join("<br>");inputs.forEach((x,j)=>{x.classList.toggle("bad",!checks[j].ok);x.setAttribute("aria-invalid",String(!checks[j].ok));});inputs[checks.findIndex(c=>!c.ok)].focus();}
+ };
+ }
+}
+render();save();
+</script>
+</body>
+</html>

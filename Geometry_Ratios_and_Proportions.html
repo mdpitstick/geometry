@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geometry 7.1 | Ratios and Proportions</title>
+<style>
+:root{--blue:#2563eb;--navy:#163467;--ink:#172b4d;--muted:#526982;--line:#d9e5f4;--light:#edf4fc;--green:#146b45;--red:#a52d36}
+*{box-sizing:border-box}body{margin:0;background:var(--light);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+main{max-width:860px;margin:auto;padding:28px 18px 45px}header{margin:0 0 22px}header p{margin:0;color:var(--blue);font-size:.83rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.16;margin:5px 0 8px;color:var(--navy)}h2{font-size:1.45rem;line-height:1.3;margin:0 0 13px}h3{font-size:1.03rem;margin:0 0 8px}p{margin:8px 0 14px}small{color:var(--muted)}
+.track{height:9px;background:#d7e4f5;border-radius:10px;overflow:hidden;margin:9px 0 20px}.fill{height:100%;background:var(--blue);transition:width .25s}.progressline{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.88rem;font-weight:650}
+.card{background:white;border:1px solid var(--line);padding:clamp(19px,4vw,35px);border-radius:18px;box-shadow:0 6px 24px #1d4b8610}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tag{font-size:.76rem;font-weight:800;border-radius:6px;padding:4px 10px;background:#e7efff;color:#154eb6;letter-spacing:.02em}.basic{background:#e5f5ed;color:#176642}.intermediate{background:#fff0c9;color:#80510a}.advanced{background:#f0e7ff;color:#6240a0}
+.objective{font-size:.91rem;color:var(--muted);font-weight:650;margin-bottom:16px}.lessonbox{border:1px solid var(--line);background:#f7faff;border-radius:12px;padding:17px 19px;margin:15px 0}.lessonbox p:last-child{margin-bottom:0}.rule{border-left:5px solid var(--blue);background:#eaf2ff;padding:12px 16px;border-radius:3px 9px 9px 3px;margin:15px 0}.mathline{font-size:1.32rem;text-align:center;padding:9px 4px;margin:7px 0;color:var(--navy);overflow-x:auto}.mathline math{font-size:1.22em}.steps{margin:10px 0 0;padding-left:25px}.steps li{margin:7px 0}.steps strong{color:var(--navy)}.prompt{font-size:1.12rem;margin-bottom:16px}.data{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:.97rem}.data th,.data td{border-bottom:1px solid var(--line);padding:8px 12px;text-align:left}.data th{background:#eff5fd;color:var(--navy)}.data td:last-child{text-align:right}.fields{display:grid;gap:12px;margin:14px 0}.field{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.field label{font-weight:600;min-width:130px}input{width:155px;max-width:100%;border:1.5px solid #aabed7;border-radius:8px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff}input:focus{outline:3px solid #b8d2ff;border-color:var(--blue)}input[readonly]{background:#eaf7f0;color:var(--green);border-color:#83ba9d}.bad{border-color:var(--red)}.unit{color:var(--muted);font-size:.9rem}
+button{cursor:pointer;font:inherit;font-weight:700;border:0;border-radius:9px;padding:11px 17px;background:var(--blue);color:white;transition:background .15s}button:hover{background:#1d4ed8}button:focus-visible{outline:3px solid #85b4ff;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.42}button.secondary{background:#eef4fd;color:#214f95;border:1px solid #d0def0}button.secondary:hover{background:#dceaff}.control{display:flex;flex-wrap:wrap;gap:9px;margin:17px 0}.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:19px;margin-top:22px}.feedback,.hint{border-radius:9px;padding:12px 15px;margin-top:12px}.feedback:empty,.hint:empty{display:none}.feedback.good{background:#e6f7ed;color:var(--green);border:1px solid #a7dbc0}.feedback.error{background:#fff0ef;color:var(--red);border:1px solid #edc0c0}.hint{background:#fff5da;color:#74520c;border:1px solid #f1dda1}.feedback p,.hint p{margin:3px 0}.options{display:grid;gap:8px;margin:12px 0}.option{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer}.option input{width:auto;accent-color:var(--blue)}.objective-list{display:grid;gap:10px;margin:16px 0}.objective-item{padding:13px 15px;background:#f4f8fd;border:1px solid var(--line);border-radius:10px}.objective-item strong{display:block;color:var(--navy)}.objective-item span{font-size:.87rem;color:var(--muted)}.score{font-size:2.2rem;font-weight:800;color:var(--blue);line-height:1.2}.summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.summary div{padding:15px;background:#f4f8ff;border-radius:10px}.summary small{display:block}.footer{text-align:center;color:var(--muted);font-size:.83rem;margin-top:16px}.choice-note{color:var(--muted);font-size:.9rem}.displayfrac{font-size:1.4rem} @media(max-width:480px){main{padding:16px 12px}.card{padding:18px}.summary{grid-template-columns:1fr}.field label{min-width:100%}.nav button{padding:10px 12px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><p>Geometry • Lesson 7.1</p><h1>Ratios &amp; Proportions</h1></header>
+<div class="progressline"><span id="progressText"></span><span id="stepText"></span></div>
+<div class="track" role="progressbar" aria-label="Practice completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="track"><div class="fill" id="fill"></div></div>
+<section class="card" id="card" aria-label="Interactive lesson"></section>
+<p class="footer" id="saveNote">Your progress is saved in this browser when available.</p>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const objectives={1:"Write ratios in simplest form",2:"Use ratios to solve problems",3:"Solve proportions"};
+const math=(s)=>'<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">'+s+'</math>';
+const row=s=>'<mrow>'+s+'</mrow>';
+const mn=n=>'<mn>'+n+'</mn>', mi=s=>'<mi>'+s+'</mi>', mo=s=>'<mo>'+s+'</mo>';
+const frac=(a,b)=>'<mfrac>'+row(a)+row(b)+'</mfrac>';
+const expr=s=>String(s).match(/\d+|x|[+\-−]/g).map(t=>t==="x"?mi("x"):/^\d+$/.test(t)?mn(t):mo(t==="-"?"−":t)).join("");
+const prop=(a,b,c,d)=>'<div class="mathline">'+math(frac(expr(a),expr(b))+mo('=')+frac(expr(c),expr(d)))+'</div>';
+const line=s=>'<div class="mathline">'+s+'</div>';
+const rule=s=>'<div class="rule">'+s+'</div>';
+const example=(title,html)=>'<div class="lessonbox"><h3>'+title+'</h3>'+html+'</div>';
+const steps=(...s)=>'<ol class="steps">'+s.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+const pages=[];
+function teach(obj,level,title,html){pages.push({type:"teach",obj,level,title,html});}
+function practice(obj,level,title,html,fields,hint,solution){pages.push({type:"practice",obj,level,title,html,fields,hint,solution});}
+const R=(answer)=>({label:"Ratio",kind:"ratio",answer,placeholder:"4:5"});
+const N=(label,answer,unit="")=>({label,kind:"number",answer,unit,placeholder:"Enter number"});
+const X=answer=>N("x =",answer);
+const P=(level,a,b,c,d,answer,hint,solution)=>practice(3,level,"Solve for x",prop(a,b,c,d)+'<p class="choice-note">Enter the value of x. A fraction or an exact decimal is OK.</p>',[X(answer)],hint,solution);
+pages.push({type:"intro"});
+teach(1,"Basic","What is a ratio?",'<p>A <strong>ratio</strong> compares two or more quantities. You can write a ratio as a fraction, with the word “to,” or with a colon.</p>'+line('6:9 &nbsp; = &nbsp; 6 to 9 &nbsp; = &nbsp; <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>6</mn><mn>9</mn></mfrac></math>')+rule('<strong>Simplify:</strong> Divide both quantities by their greatest common factor (GCF). Keep the quantities in the same order.')+example('Example: 18 red pens to 30 blue pens',line('18:30 &nbsp; → &nbsp; 3:5')+'<p>Divide both numbers by 6. For every 3 red pens, there are 5 blue pens.</p>')+'<p>For this lesson, type ratios using a colon, such as <strong>3:5</strong>.</p>');
+const stock='<p>A school supply cart has the following items.</p><table class="data"><thead><tr><th>Item</th><th>Number</th></tr></thead><tbody><tr><td>Notebooks</td><td>42</td></tr><tr><td>Folders</td><td>30</td></tr><tr><td>Binders</td><td>18</td></tr><tr><td>Pencils</td><td>54</td></tr></tbody></table>';
+practice(1,"Basic","Part to part",stock+'<p class="prompt">Write the ratio of <strong>notebooks to binders</strong> in simplest form.</p>',[R("7:3")],"Start with 42:18. The GCF is 6.","42:18 → 7:3. Divide both numbers by 6.");
+practice(1,"Basic","Order matters",stock+'<p class="prompt">Write the ratio of <strong>folders to notebooks</strong> in simplest form.</p>',[R("5:7")],"Folders come first. Divide 30 and 42 by 6.","30:42 → 5:7.");
+practice(1,"Basic","Part to whole",stock+'<p class="prompt">Write the ratio of <strong>binders to total items</strong> in simplest form.</p>',[R("1:8")],"First add all four quantities: 42 + 30 + 18 + 54 = 144.","18:144 → 1:8. Divide both quantities by 18.");
+practice(1,"Basic","Simplify a ratio",'<p class="prompt">Write the ratio of 48 cm to 72 cm in simplest form.</p>',[R("2:3")],"Find the greatest common factor of 48 and 72.","48:72 → 2:3. Divide both numbers by 24.");
+teach(2,"Basic","Use a ratio to find unknown measures",'<p>An <strong>extended ratio</strong> compares three or more quantities, such as 2:3:4. Use a common multiplier, x, to turn the ratio into actual measures.</p>'+rule('Complementary angles add to <strong>90°</strong>.<br>Supplementary angles and the interior angles of a triangle add to <strong>180°</strong>.<br>The sides of a triangle add to its <strong>perimeter</strong>.')+example('Example: Two supplementary angles have ratio 2:3.',steps('Write the measures as 2x and 3x.','Set up the equation: 2x + 3x = 180.','Combine and solve: 5x = 180, so x = 36.','Multiply: 2(36) = 72° and 3(36) = 108°.')+'<p><strong>Check:</strong> 72 + 108 = 180.</p>')+example('Example: A triangle has side ratio 3:4:5 and perimeter 60 cm.',steps('3x + 4x + 5x = 60','12x = 60, so x = 5.','The sides are 15 cm, 20 cm, and 25 cm.')));
+practice(2,"Basic","Complementary angles",'<p class="prompt">Two complementary angles have a ratio of <strong>2:3</strong>. Find both angle measures.</p>',[N("Smaller angle",36,"°"),N("Larger angle",54,"°")],"2x + 3x = 90. Solve for x, then multiply.","5x = 90 → x = 18. The angles are 36° and 54°.");
+practice(2,"Basic","Supplementary angles",'<p class="prompt">Two supplementary angles have a ratio of <strong>5:7</strong>. Find both angle measures.</p>',[N("Smaller angle",75,"°"),N("Larger angle",105,"°")],"5x + 7x = 180. Divide by 12.","x = 15. The angles are 5(15) = 75° and 7(15) = 105°.");
+practice(2,"Basic","Angles of a triangle",'<p class="prompt">The angles of a triangle are in the ratio <strong>3:5:7</strong>. Find all three angle measures.</p>',[N("Smallest angle",36,"°"),N("Middle angle",60,"°"),N("Largest angle",84,"°")],"3x + 5x + 7x = 180. Find the common multiplier.","15x = 180 → x = 12. The angles are 36°, 60°, and 84°.");
+practice(2,"Basic","Largest angle",'<p class="prompt">The angles of a triangle are in the ratio <strong>2:3:5</strong>. Find the largest angle.</p>',[N("Largest angle",90,"°")],"2x + 3x + 5x = 180. Find x, then multiply by 5.","10x = 180 → x = 18. The largest angle is 5(18) = 90°.");
+practice(2,"Basic","Perimeter of a triangle",'<p class="prompt">The sides of a triangle are in the ratio <strong>4:5:6</strong>. Its perimeter is 90 inches. Find all three side lengths.</p>',[N("Shortest side",24,"in."),N("Middle side",30,"in."),N("Longest side",36,"in.")],"4x + 5x + 6x = 90.","15x = 90 → x = 6. The sides are 24, 30, and 36 inches.");
+practice(2,"Basic","Shortest side",'<p class="prompt">The sides of a triangle are in the ratio <strong>5:6:8</strong>. Its perimeter is 114 meters. Find the shortest side.</p>',[N("Shortest side",30,"m")],"5x + 6x + 8x = 114. Which multiplier gives the shortest side?","19x = 114 → x = 6. The shortest side is 5(6) = 30 m.");
+teach(3,"Basic","What is a proportion?",'<p>A <strong>proportion</strong> is an equation that says two ratios are equal.</p><div class="mathline">'+math(frac(mi("a"),mi("b"))+mo("=")+frac(mi("c"),mi("d")))+'</div>'+rule('<strong>Cross Product Property:</strong> If two ratios are equal, then a · d = b · c, with nonzero denominators.')+example('Example: Numbers and one missing value',prop(6,8,"x",20)+steps('Cross multiply: 6(20) = 8x.','Simplify: 120 = 8x.','Divide by 8: <strong>x = 15</strong>.')+'<p>Check: 6/8 = 15/20 = 3/4.</p>')+'<p>At the Basic level, x is just a missing number, not part of an algebraic expression.</p>');
+P("Basic",3,5,"x",25,15,"Cross multiply: 3(25) = 5x.","75 = 5x → x = 15.");
+P("Basic",8,"x",4,9,18,"Cross multiply: 8(9) = 4x.","72 = 4x → x = 18.");
+P("Basic",9,4,"x",10,22.5,"Cross multiply: 9(10) = 4x.","90 = 4x → x = 22.5.");
+teach(3,"Intermediate","Proportions with one algebraic expression",'<p>Now one numerator or denominator contains an expression with x. Cross multiply, use the distributive property, and solve the linear equation.</p>'+example('Example',prop("2x+1",5,7,5)+steps('Cross multiply: 5(2x + 1) = 5(7).','Distribute: 10x + 5 = 35.','Subtract 5: 10x = 30.','Divide by 10: <strong>x = 3</strong>.'))+rule('Keep parentheses around expressions when cross multiplying. If x is in a denominator, make sure your answer does not make that denominator zero.'));
+P("Intermediate","x+4",6,5,3,6,"Cross multiply: 3(x + 4) = 6(5).","3x + 12 = 30 → 3x = 18 → x = 6.");
+P("Intermediate",5,8,10,"x+3",13,"Cross multiply: 5(x + 3) = 8(10).","5x + 15 = 80 → 5x = 65 → x = 13.");
+P("Intermediate",12,"3x-2",6,5,4,"Cross multiply: 12(5) = 6(3x − 2).","60 = 18x − 12 → 72 = 18x → x = 4.");
+P("Intermediate",7,10,"2x+1",15,4.75,"Cross multiply: 7(15) = 10(2x + 1).","105 = 20x + 10 → 95 = 20x → x = 4.75.");
+teach(3,"Advanced","Proportions with x on both sides",'<p>At the Advanced level, two terms contain x. The cross products in this lesson produce <strong>linear equations only</strong>.</p>'+example('Example: x in both numerators',prop("x+7",4,"2x-1",3)+steps('Cross multiply: 3(x + 7) = 4(2x − 1).','Distribute: 3x + 21 = 8x − 4.','Collect terms: 25 = 5x.','Divide: <strong>x = 5</strong>.'))+example('Example: x in both denominators',prop(4,"x+2",3,"x-1")+'<p>4(x − 1) = 3(x + 2)<br>4x − 4 = 3x + 6<br><strong>x = 10</strong></p><p>Check: both denominators are nonzero (12 and 9).</p>')+rule('Cross multiply → distribute → collect x terms → solve → check.'));
+P("Advanced","x+3",4,"x-2",2,7,"Cross multiply: 2(x + 3) = 4(x − 2).","2x + 6 = 4x − 8 → 14 = 2x → x = 7.");
+P("Advanced",5,"x+4",3,"x-2",11,"Cross multiply: 5(x − 2) = 3(x + 4).","5x − 10 = 3x + 12 → 2x = 22 → x = 11.");
+P("Advanced","2x-1",5,"x+4",3,23,"Cross multiply: 3(2x − 1) = 5(x + 4).","6x − 3 = 5x + 20 → x = 23.");
+P("Advanced",7,"2x+1",4,"x+3",17,"Cross multiply: 7(x + 3) = 4(2x + 1).","7x + 21 = 8x + 4 → x = 17.");
+P("Advanced","3x-2",4,"x+5",6,16/7,"Cross multiply: 6(3x − 2) = 4(x + 5).","18x − 12 = 4x + 20 → 14x = 32 → x = 16/7.");
+pages.push({type:"finish"});
+const total=pages.filter(p=>p.type==="practice").length;
+const key="geometry-7-1-ratios-proportions-v1";
+let canSave=true;
+const fresh=()=>({page:0,done:{},attempts:{},hints:{},drafts:{}});
+let state=fresh();
+try{const raw=localStorage.getItem(key);if(raw){const s=JSON.parse(raw);if(Number.isInteger(s.page)&&s.page>=0&&s.page<pages.length&&s.done&&s.attempts&&s.hints&&s.drafts)state=s;}}catch(e){canSave=false;}
+function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch(e){canSave=false;}if(!canSave)$("saveNote").textContent="Progress is available during this session, but browser saving is unavailable.";}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function numberValue(raw){let s=raw.trim().replace(/−/g,"-");if(/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s))return Number(s);let m=s.match(/^([-+]?\d+)\s*\/\s*([-+]?\d+)$/);if(m&&Number(m[2])!==0)return Number(m[1])/Number(m[2]);return NaN;}
+function checkField(f,v){
+ if(f.kind==="ratio"){let m=v.trim().match(/^(\d+)\s*:\s*(\d+)$/);if(!m)return {ok:false,msg:"Use a colon between two numbers, like 4:5."};let a=Number(m[1]),b=Number(m[2]),[c,d]=f.answer.split(":").map(Number);if(!a||!b||!Number.isSafeInteger(a)||!Number.isSafeInteger(b))return {ok:false,msg:"Enter two positive whole numbers."};if(a*d!==b*c)return {ok:false,msg:"Check the order and quantities in your ratio."};if(gcd(a,b)!==1)return {ok:false,msg:"Your ratio is equivalent, but not in simplest form. Divide by the GCF."};return {ok:true};}
+ const n=numberValue(v);if(!Number.isFinite(n))return {ok:false,msg:"Enter a number or a fraction, without units."};
+ return Math.abs(n-f.answer)<1e-9?{ok:true}:{ok:false,msg:"Check your equation and arithmetic, then try again."};
+}
+function doneCount(){return pages.filter((p,i)=>p.type==="practice"&&state.done[i]).length;}
+function firstCount(){return pages.filter((p,i)=>p.type==="practice"&&state.done[i]&&state.attempts[i]===1&&!state.hints[i]).length;}
+function render(){
+ let p=pages[state.page],i=state.page,done=doneCount(),pct=Math.round(done/total*100);
+ $("progressText").textContent=done+" of "+total+" practice questions complete";$("stepText").textContent="Screen "+(i+1)+" of "+pages.length;$("fill").style.width=pct+"%";$("track").setAttribute("aria-valuenow",pct);
+ let html="";
+ if(p.type==="intro"){
+ html='<h2>Learning objectives</h2><p>Work through the examples, then check your understanding one question at a time.</p><div class="objective-list"><div class="objective-item"><strong>1. Write ratios in simplest form</strong><span>Basic · 4 questions</span></div><div class="objective-item"><strong>2. Use ratios to solve problems</strong><span>Basic · 6 questions</span></div><div class="objective-item"><strong>3. Solve proportions</strong><span>Basic · 3 questions &nbsp; • &nbsp; Intermediate · 4 &nbsp; • &nbsp; Advanced · 5</span></div></div><p>Use a colon for ratio answers, such as <strong>4:5</strong>. For other questions, type only the number. You can use hints and retry as needed.</p><p>You must answer each practice question correctly before moving on.</p><div class="nav"><span></span><button id="next">Start lesson →</button></div>';
+ }else if(p.type==="finish"){
+ html='<h2>Lesson complete!</h2><p>You completed all three objectives.</p><div class="summary"><div><span class="score">'+done+'/'+total+'</span><small>Practice questions complete</small></div><div><span class="score">'+firstCount()+'/'+total+'</span><small>Correct on first try without a hint</small></div></div><table class="data"><thead><tr><th>Objective / Level</th><th>Completed</th></tr></thead><tbody>'+[[1,"Basic"],[2,"Basic"],[3,"Basic"],[3,"Intermediate"],[3,"Advanced"]].map(([obj,level])=>{const inds=pages.map((p,i)=>p.type==="practice"&&p.obj===obj&&p.level===level?i:-1).filter(i=>i>=0);return '<tr><td>'+obj+'. '+objectives[obj]+' · '+level+'</td><td>'+inds.filter(i=>state.done[i]).length+'/'+inds.length+'</td></tr>';}).join('')+'</tbody></table><div class="rule"><strong>Remember:</strong> Simplify ratios using the GCF, use a common multiplier for ratio word problems, and cross multiply to solve proportions.</div><div class="nav"><button class="secondary" id="back">← Back</button><button id="restart">Restart lesson</button></div>';
+ }else{
+ html='<div class="meta"><span class="tag">Objective '+p.obj+' of 3</span><span class="tag '+p.level.toLowerCase()+'">'+p.level+'</span></div><div class="objective">'+objectives[p.obj]+'</div><h2>'+p.title+'</h2>'+p.html;
+ if(p.type==="practice"){
+ const count=pages.slice(0,i+1).filter(q=>q.type==="practice").length;
+ html+='<p class="choice-note">Practice '+count+' of '+total+'</p><form id="answerForm" autocomplete="off"><div class="fields">'+p.fields.map((f,j)=>'<div class="field"><label for="answer'+j+'">'+f.label+'</label><input id="answer'+j+'" type="text" spellcheck="false" autocomplete="off" '+(f.kind==="ratio"?'':'inputmode="text" ')+'placeholder="'+f.placeholder+'" value="'+esc((state.drafts[i]||[])[j]||"")+'" '+(state.done[i]?'readonly':'')+'>'+(f.unit?'<span class="unit">'+f.unit+'</span>':'')+'</div>').join('')+'</div><div class="control"><button type="submit" id="check" '+(state.done[i]?'disabled':'')+'>Check answer'+(p.fields.length>1?'s':'')+'</button><button type="button" class="secondary" id="hintBtn" '+(state.done[i]?'disabled':'')+'>Show hint</button></div></form><div class="hint" id="hint" role="status">'+(state.hints[i]?'<strong>Hint:</strong> '+p.hint:'')+'</div><div class="feedback '+(state.done[i]?'good':'')+'" id="feedback" role="status" aria-live="polite">'+(state.done[i]?'<strong>Correct!</strong><br>'+p.solution:'')+'</div>';
+ }
+ html+='<div class="nav"><button class="secondary" id="back">← Back</button><button id="next" '+(p.type==="practice"&&!state.done[i]?'disabled':'')+'>'+(i===pages.length-2?'See results →':'Continue →')+'</button></div>';
+ }
+ $("card").innerHTML=html;
+ if($("next"))$("next").onclick=()=>{if(p.type==="practice"&&!state.done[i])return;state.page++;save();render();window.scrollTo({top:0,behavior:"auto"});};
+ if($("back"))$("back").onclick=()=>{state.page--;save();render();window.scrollTo({top:0,behavior:"auto"});};
+ if($("restart"))$("restart").onclick=()=>{if(confirm("Restart from the beginning? Your current results will be cleared.")){state=fresh();save();render();window.scrollTo(0,0);}};
+ if(p.type==="practice"){
+ const inputs=p.fields.map((_,j)=>$("answer"+j));
+ inputs.forEach(input=>input.addEventListener("input",()=>{state.drafts[i]=inputs.map(x=>x.value);input.classList.remove("bad");input.removeAttribute("aria-invalid");save();}));
+ $("hintBtn").onclick=()=>{state.hints[i]=true;save();$("hint").innerHTML="<strong>Hint:</strong> "+p.hint;};
+ $("answerForm").onsubmit=e=>{e.preventDefault();if(state.done[i])return;
+ const vals=inputs.map(x=>x.value);state.drafts[i]=vals;
+ if(vals.some(v=>!v.trim())){$("feedback").className="feedback error";$("feedback").textContent="Fill in every answer before checking.";return;}
+ state.attempts[i]=(state.attempts[i]||0)+1;
+ const checks=p.fields.map((f,j)=>checkField(f,vals[j]));
+ if(checks.every(c=>c.ok)){state.done[i]=true;save();render();$("next").focus();}
+ else{save();$("feedback").className="feedback error";$("feedback").innerHTML="<strong>Not quite yet.</strong><br>"+checks.map((c,j)=>c.ok?"":esc(p.fields.length>1?p.fields[j].label+": "+c.msg:c.msg)).filter(Boolean).join("<br>");inputs.forEach((x,j)=>{x.classList.toggle("bad",!checks[j].ok);x.setAttribute("aria-invalid",String(!checks[j].ok));});inputs[checks.findIndex(c=>!c.ok)].focus();}
+ };
+ }
+}
+render();save();
+</script>
+</body>
+</html>
