@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geometry 7.6 | Parts of Similar Triangles</title>
+<style>
+:root{--blue:#2563eb;--navy:#163467;--ink:#172b4d;--muted:#526982;--line:#d9e5f4;--light:#edf4fc;--green:#146b45;--red:#a52d36}
+*{box-sizing:border-box}body{margin:0;background:var(--light);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+main{max-width:860px;margin:auto;padding:28px 18px 45px}header{margin:0 0 22px}header p{margin:0;color:var(--blue);font-size:.83rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.16;margin:5px 0 8px;color:var(--navy)}h2{font-size:1.45rem;line-height:1.3;margin:0 0 13px}h3{font-size:1.03rem;margin:0 0 8px}p{margin:8px 0 14px}small{color:var(--muted)}
+.track{height:9px;background:#d7e4f5;border-radius:10px;overflow:hidden;margin:9px 0 20px}.fill{height:100%;background:var(--blue);transition:width .25s}.progressline{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.88rem;font-weight:650}
+.card{background:white;border:1px solid var(--line);padding:clamp(19px,4vw,35px);border-radius:18px;box-shadow:0 6px 24px #1d4b8610}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tag{font-size:.76rem;font-weight:800;border-radius:6px;padding:4px 10px;background:#e7efff;color:#154eb6;letter-spacing:.02em}.basic{background:#e5f5ed;color:#176642}.intermediate{background:#fff0c9;color:#80510a}.advanced{background:#f0e7ff;color:#6240a0}
+.objective{font-size:.91rem;color:var(--muted);font-weight:650;margin-bottom:16px}.lessonbox{border:1px solid var(--line);background:#f7faff;border-radius:12px;padding:17px 19px;margin:15px 0}.lessonbox p:last-child{margin-bottom:0}.rule{border-left:5px solid var(--blue);background:#eaf2ff;padding:12px 16px;border-radius:3px 9px 9px 3px;margin:15px 0}.mathline{font-size:1.32rem;text-align:center;padding:9px 4px;margin:7px 0;color:var(--navy);overflow-x:auto}.mathline math{font-size:1.22em}.steps{margin:10px 0 0;padding-left:25px}.steps li{margin:7px 0}.steps strong{color:var(--navy)}.prompt{font-size:1.12rem;margin-bottom:16px}.data{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:.97rem}.data th,.data td{border-bottom:1px solid var(--line);padding:8px 12px;text-align:left}.data th{background:#eff5fd;color:var(--navy)}.data td:last-child{text-align:right}.fields{display:grid;gap:12px;margin:14px 0}.field{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.field label{font-weight:600;min-width:130px}input{width:155px;max-width:100%;border:1.5px solid #aabed7;border-radius:8px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff}input:focus{outline:3px solid #b8d2ff;border-color:var(--blue)}input[readonly]{background:#eaf7f0;color:var(--green);border-color:#83ba9d}.bad{border-color:var(--red)}.unit{color:var(--muted);font-size:.9rem}
+button{cursor:pointer;font:inherit;font-weight:700;border:0;border-radius:9px;padding:11px 17px;background:var(--blue);color:white;transition:background .15s}button:hover{background:#1d4ed8}button:focus-visible{outline:3px solid #85b4ff;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.42}button.secondary{background:#eef4fd;color:#214f95;border:1px solid #d0def0}button.secondary:hover{background:#dceaff}.control{display:flex;flex-wrap:wrap;gap:9px;margin:17px 0}.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:19px;margin-top:22px}.feedback,.hint{border-radius:9px;padding:12px 15px;margin-top:12px}.feedback:empty,.hint:empty{display:none}.feedback.good{background:#e6f7ed;color:var(--green);border:1px solid #a7dbc0}.feedback.error{background:#fff0ef;color:var(--red);border:1px solid #edc0c0}.hint{background:#fff5da;color:#74520c;border:1px solid #f1dda1}.feedback p,.hint p{margin:3px 0}.options{display:grid;gap:8px;margin:12px 0}.option{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer}.option input{width:auto;accent-color:var(--blue)}.objective-list{display:grid;gap:10px;margin:16px 0}.objective-item{padding:13px 15px;background:#f4f8fd;border:1px solid var(--line);border-radius:10px}.objective-item strong{display:block;color:var(--navy)}.objective-item span{font-size:.87rem;color:var(--muted)}.score{font-size:2.2rem;font-weight:800;color:var(--blue);line-height:1.2}.summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.summary div{padding:15px;background:#f4f8ff;border-radius:10px}.summary small{display:block}.footer{text-align:center;color:var(--muted);font-size:.83rem;margin-top:16px}.choice-note{color:var(--muted);font-size:.9rem}.displayfrac{font-size:1.4rem}.diagram{margin:14px 0;background:#f7faff;border:1px solid var(--line);border-radius:12px;padding:9px 7px 5px}.diagram svg{display:block;width:100%;height:auto;max-height:310px}.diagram figcaption{text-align:center;color:var(--muted);font-size:.75rem;margin:3px}.diagram svg text{font-family:system-ui,sans-serif;font-size:17px;font-weight:650;paint-order:stroke;stroke:#f7faff;stroke-width:4px;stroke-linejoin:round;fill:#163467}.diagram svg .length{fill:#164f9a;font-weight:600;font-size:16px}.diagram svg .shape{fill:#dceaff;fill-opacity:.25;stroke:#274b78;stroke-width:2.3;stroke-linejoin:round}.diagram svg .alt{fill:#e4eaff;stroke:#385a89}.diagram svg .inside{stroke:#2563eb;stroke-width:2.5;fill:none}.diagram svg .dim{stroke:#647b9e;stroke-width:1.5;fill:none}.diagram svg .figlabel{fill:#526982;font-size:15px}.similarity{text-align:center;font-weight:750;font-size:1.25rem;color:var(--navy);margin:6px 0 12px}.field label{min-width:170px} @media(max-width:480px){main{padding:16px 12px}.card{padding:18px}.summary{grid-template-columns:1fr}.field label{min-width:100%}.nav button{padding:10px 12px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.studentline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px;color:var(--muted);font-size:.88rem}.studentline strong{color:var(--navy)}.studentline button{padding:7px 12px;font-size:.85rem}.name-form{display:grid;gap:13px;max-width:420px;margin:18px 0}.name-form label{font-weight:650;font-size:.95rem}.name-form input{display:block;width:100%;margin-top:5px}.name-form button{justify-self:start}.storage-status{margin:15px 0 0;font-size:.85rem;color:var(--green)}.storage-warning{color:var(--red)}.student-details{padding:14px 16px;background:#f4f8ff;border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow-wrap:anywhere}.student-details p{margin:4px 0}.report-table th:nth-child(n+2),.report-table td:nth-child(n+2){text-align:center}.report-table{font-size:.9rem}.report-table td,.report-table th{padding:8px}.report-table td:first-child{min-width:80px}.report-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.resume-card{border:1px solid var(--line);background:#f4f8ff;padding:16px;border-radius:12px;margin:14px 0}.resume-card p:last-child{margin-bottom:0}
+@media print{body{background:white;color:#111}main{max-width:initial;padding:0}header{margin-bottom:8px}.studentline,.progressline,.track,.footer,.report-actions,.nav,.no-print{display:none!important}.card{border:0;padding:0;box-shadow:none}.report-table{font-size:11pt}.summary div,.student-details{border:1px solid #ddd;background:white}.summary,.student-details,.report-table tr{break-inside:avoid}.score{color:#111}h1{font-size:24pt}}
+.diagram svg .mark{stroke:#2457a3;stroke-width:2.7;fill:none;stroke-linecap:round}.diagram svg .parallelLine{stroke:#2457a3;stroke-width:2.4;fill:none}.diagram svg .transversal{stroke:#273b55;stroke-width:2.6;fill:none}.diagram svg{max-height:340px}.diagram svg .length{font-size:18px}.diagram svg .dim{stroke:#647b9e;stroke-width:1.5}
+.diagram svg .extension{stroke:#6c829a;stroke-width:1.6;stroke-dasharray:6 4}.diagram svg .mark{stroke:#173e73;stroke-width:2.1;fill:none}.diagram svg .inside{stroke:#2563eb;stroke-width:2.6;fill:none}.diagram svg .length{font-size:18px}
+</style>
+</head>
+<body>
+<main>
+<header><p>Geometry • Lesson 7.6</p><h1>Parts of Similar Triangles</h1></header>
+<div class="progressline"><span id="progressText"></span><span id="stepText"></span></div>
+<div class="track" role="progressbar" aria-label="Practice completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="track"><div class="fill" id="fill"></div></div>
+<div id="studentLine" class="studentline" hidden></div>
+<section class="card" id="card" aria-label="Interactive lesson"></section>
+<p class="footer" id="saveNote">Your progress is saved in this browser when available.</p>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const objectives={1:"Solve for altitudes of similar triangles",2:"Solve for angle bisectors of similar triangles",3:"Solve for medians of similar triangles",4:"Solve for sides using the Triangle Angle Bisector Theorem"};
+const codes={1:"7.6a",2:"7.6b",3:"7.6c",4:"7.6d"};
+const math=(s)=>'<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">'+s+'</math>';
+const row=s=>'<mrow>'+s+'</mrow>';
+const mn=n=>'<mn>'+n+'</mn>', mi=s=>'<mi>'+s+'</mi>', mo=s=>'<mo>'+s+'</mo>';
+const frac=(a,b)=>'<mfrac>'+row(a)+row(b)+'</mfrac>';
+const expr=s=>String(s).match(/\d+(?:\.\d+)?|x|[+\-−]/g).map(t=>t==="x"?mi("x"):/^\d+(?:\.\d+)?$/.test(t)?mn(t):mo(t==="-"?"−":t)).join("");
+const prop=(a,b,c,d)=>'<div class="mathline">'+math(frac(expr(a),expr(b))+mo('=')+frac(expr(c),expr(d)))+'</div>';
+const line=s=>'<div class="mathline">'+s+'</div>';
+const rule=s=>'<div class="rule">'+s+'</div>';
+const example=(title,html)=>'<div class="lessonbox"><h3>'+title+'</h3>'+html+'</div>';
+const steps=(...s)=>'<ol class="steps">'+s.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+const pages=[];
+function teach(obj,level,title,html){pages.push({type:"teach",obj,level,title,html});}
+function practice(obj,level,title,html,fields,hint,solution){pages.push({type:"practice",obj,level,title,html,fields,hint,solution});}
+const R=(answer)=>({label:"Ratio",kind:"ratio",answer,placeholder:"4:5"});
+const N=(label,answer,unit="")=>({label,kind:"number",answer,unit,placeholder:"Enter number"});
+const X=answer=>N("x =",answer);
+
+const prompt=s=>'<p class="prompt">'+s+'</p>';
+const plus=(a,b)=>[a[0]+b[0],a[1]+b[1]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],mul=(a,k)=>[a[0]*k,a[1]*k],mid=(a,b,t=.5)=>plus(a,mul(sub(b,a),t)),unit=a=>mul(a,1/Math.hypot(...a));
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
+const txt=(p,t,cls="")=>'<text x="'+p[0].toFixed(1)+'" y="'+p[1].toFixed(1)+'" text-anchor="middle" dominant-baseline="middle" class="'+cls+'">'+String(t).replace(/-/g,"−")+'</text>';
+const seg=(a,b,cls="inside")=>'<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" class="'+cls+'"/>';
+const poly=(p,cls="shape")=>'<polygon points="'+p.map(q=>q.map(x=>x.toFixed(1)).join(",")).join(" ")+'" class="'+cls+'"/>';
+const polyline=(p,cls="mark")=>'<polyline points="'+p.map(q=>q.map(x=>x.toFixed(1)).join(",")).join(" ")+'" class="'+cls+'"/>';
+function outside(a,b,c){const u=unit(sub(b,a));let v=[-u[1],u[0]];if(dot(sub(mid(a,b),c),v)<0)v=mul(v,-1);return v;}
+function label(a,b,c,val,d=22){if(val===undefined||val===null||val==="")return "";return txt(plus(mid(a,b),mul(outside(a,b,c),d+(String(val).length>3?6:0))),val,"length");}
+function tick(a,b,count=1){const m=mid(a,b),v=unit(sub(b,a)),n=[-v[1],v[0]];return (count===2?[-4,4]:[0]).map(off=>{let p=plus(m,mul(v,off));return seg(sub(p,mul(n,6)),plus(p,mul(n,6)),"mark");}).join("");}
+function arc(v,p,q,r=24){let a=Math.atan2(p[1]-v[1],p[0]-v[0]),b=Math.atan2(q[1]-v[1],q[0]-v[0]),delta=b-a;while(delta>Math.PI)delta-=2*Math.PI;while(delta< -Math.PI)delta+=2*Math.PI;return polyline(Array.from({length:13},(_,i)=>plus(v,[r*Math.cos(a+delta*i/12),r*Math.sin(a+delta*i/12)])));}
+const svg=(content,description)=>'<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" role="img" aria-label="'+description+'">'+content+'</svg><figcaption>Figures not necessarily drawn to scale.</figcaption></figure>';
+function tri(kind,names,vals,part,opts={}){
+ const {cx=175,cy=151,k=1,rot=0,exterior=false,base=[],whole=null,tickCount=1}=opts,[A,B,C,D]=names;
+ const r=rot*Math.PI/180,tr=p=>[cx+k*(p[0]*Math.cos(r)-p[1]*Math.sin(r)),cy+k*(p[0]*Math.sin(r)+p[1]*Math.cos(r))];
+ const a=tr(exterior?[-88,65]:[-105,65]),b=tr(exterior?[-147,-67]:[-27,-77]),c=tr([105,65]),cent=mul(plus(plus(a,b),c),1/3);
+ let t=kind==="median"?.5:kind==="alt"?dot(sub(b,a),sub(c,a))/dot(sub(c,a),sub(c,a)):Math.hypot(...sub(b,a))/(Math.hypot(...sub(b,a))+Math.hypot(...sub(b,c)));
+ const d=mid(a,c,t);
+ let h=poly([a,b,c]);
+ if(t<0)h+=seg(d,a,"extension");else if(t>1)h+=seg(c,d,"extension");
+ h+=seg(b,d,"inside");
+ if(kind==="alt"){
+  const u=mul(unit(sub(c,a)),10),v=mul(unit(sub(b,d)),10);h+=polyline([plus(d,u),plus(plus(d,u),v),plus(d,v)],"mark");
+ }else if(kind==="median"){h+=tick(a,d,tickCount)+tick(d,c,tickCount);}
+ else{h+=arc(b,a,d,23)+arc(b,d,c,23);}
+ for(const [p,l] of [[a,A],[b,B],[c,C]])h+=txt(plus(p,mul(unit(sub(p,cent)),17)),l);
+ h+=txt(plus(d,mul(outside(a,c,b),17)),D);
+ h+=label(a,b,exterior?d:c,vals[0])+label(b,c,a,vals[1]);
+ if(part!==undefined&&part!==null&&part!==""){
+  let n=outside(b,d,c),m=mid(b,d,.59);
+  // Place a segment label on the interior side away from the right-angle mark or endpoint.
+  if(exterior)n=outside(b,d,a);
+  h+=txt(plus(m,mul(n,String(part).length>3?28:19)),part,"length");
+ }
+ h+=label(a,d,b,base[0],25)+label(d,c,b,base[1],25);
+ const allSide=whole!==null?whole:vals[2];
+ if(allSide!==null&&allSide!==undefined&&allSide!==""){
+  const n=outside(a,c,b),p=plus(a,mul(n,whole!==null?54:43)),q=plus(c,mul(n,whole!==null?54:43));
+  h+=seg(p,q,"dim")+seg(sub(p,mul(n,6)),plus(p,mul(n,6)),"dim")+seg(sub(q,mul(n,6)),plus(q,mul(n,6)),"dim")+txt(plus(mid(p,q),mul(n,13)),allSide,"length");
+ }
+ return h;
+}
+const parts={alt:"altitude",bis:"angle bisector",median:"median"};
+const sideNames=[["AB","PQ"],["BC","QR"],["AC","PR"]];
+function pair(kind,side,a,b,c,d,opts={}){
+ const sa=[null,null,null],sb=[null,null,null];sa[side]=c;sb[side]=d;
+ const {exterior=false,rot=180,firstRot=0}=opts;
+ return '<div class="similarity">△ABC ∼ △PQR</div>'+svg(tri(kind,"ABCD",sa,a,{cx:exterior?190:175,cy:151,k:exterior?.91:.94,exterior,rot:firstRot})+tri(kind,"PQRS",sb,b,{cx:exterior?520:540,cy:151,k:exterior?.91:1,exterior,rot,tickCount:2}),"Similar triangles ABC and PQR. Corresponding "+parts[kind]+"s BD = "+a+" and QS = "+b+". Corresponding sides "+sideNames[side][0]+" = "+c+" and "+sideNames[side][1]+" = "+d+". "+(exterior?"The altitudes extend outside both triangles.":""));
+}
+function solo(ab,bc,ad,dc,whole=null,rot=0){
+ return svg(tri("bis","ABCD",[ab,bc,null],null,{cx:360,cy:135,k:1.4,rot,base:[ad,dc],whole}),"Triangle ABC with angle bisector BD. "+[["AB",ab],["BC",bc],["AD",ad],["DC",dc],["AC",whole]].filter(q=>q[1]!==null&&q[1]!==undefined).map(q=>q.join(" = ")).join("; ")+ ".");
+}
+function pp(obj,level,kind,side,a,b,c,d,answer,hint,solution,opts={}){
+ const q=opts.ask||"Find x.";
+ practice(obj,level,opts.title||("Find "+(q==="Find x."?"x":"the requested length")),pair(kind,side,a,b,c,d,opts)+prompt(q),[opts.field?N(opts.field,answer):X(answer)],hint,solution);
+}
+const partRule=kind=>rule("Corresponding "+parts[kind]+"s are proportional to corresponding sides of similar triangles. Match the vertices in the similarity statement.");
+const linearRule=rule("Cross multiply, distribute, collect x terms, and solve. If asked for a segment length, substitute the value of x. Every equation here is linear.");
+pages.push({type:"intro"});
+teach(1,"Basic","Corresponding altitudes",'<p>An altitude is a perpendicular segment from a vertex to the line containing its opposite side. An altitude can lie inside or outside a triangle.</p>'+partRule("alt")+example("Example: Find x",pair("alt",0,6,9,10,"x")+prop(6,9,10,"x")+steps("Cross multiply: 6x = 90.","Divide: x = 15."))+rule("Use the right-angle markings to identify the altitudes. For an exterior altitude, extend the opposite side."));
+pp(1,"Basic","alt",1,"x",12,27,18,18,"BD/QS = BC/QR, so x/12 = 27/18.","18x = 324 → x = 18.",{title:"Interior altitudes"});
+pp(1,"Basic","alt",0,8,12,"x",21,14,"BD/QS = AB/PQ, so 8/12 = x/21.","12x = 168 → x = 14.",{exterior:true,title:"Exterior altitudes"});
+pp(1,"Basic","alt",2,10,16,25,"x",40,"BD/QS = AC/PR, so 10/16 = 25/x.","10x = 400 → x = 40.",{rot:0,title:"Find a corresponding side"});
+teach(1,"Intermediate","Algebra with corresponding altitudes",example("Example: Find x",pair("alt",0,12,8,"3x-3","x+4")+prop(12,8,"3x-3","x+4")+steps("12(x + 4) = 8(3x − 3).","12x + 48 = 24x − 24.","72 = 12x → x = 6."))+linearRule);
+pp(1,"Intermediate","alt",0,15,10,"2x+3","x+5",9,"15/10 = (2x + 3)/(x + 5).","15(x + 5) = 10(2x + 3) → 15x + 75 = 20x + 30 → x = 9.");
+pp(1,"Intermediate","alt",1,"2x+2","x+3",24,16,5,"(2x + 2)/(x + 3) = 24/16.","16(2x + 2) = 24(x + 3) → 32x + 32 = 24x + 72 → x = 5.",{exterior:true,title:"Exterior altitudes with expressions"});
+teach(2,"Basic","Corresponding angle bisectors",'<p>An angle bisector divides a vertex angle into two congruent angles. Equal arc marks identify the two congruent angles.</p>'+partRule("bis")+example("Example: Find x",pair("bis",0,8,12,10,"x")+prop(8,12,10,"x")+steps("8x = 120.","x = 15.")));
+pp(2,"Basic","bis",0,"x",12,18,24,9,"BD/QS = AB/PQ, so x/12 = 18/24.","24x = 216 → x = 9.",{title:"Find an angle bisector"});
+pp(2,"Basic","bis",1,15,10,"x",14,21,"BD/QS = BC/QR, so 15/10 = x/14.","10x = 210 → x = 21.",{rot:0,title:"Find a corresponding side"});
+pp(2,"Basic","bis",2,9,"x",12,20,15,"BD/QS = AC/PR, so 9/x = 12/20.","12x = 180 → x = 15.",{firstRot:180,rot:0,title:"Use the corresponding bases"});
+teach(2,"Intermediate","Algebra with corresponding angle bisectors",example("Example: Find x",pair("bis",1,"x+4","x-1",24,16)+prop("x+4","x-1",24,16)+steps("16(x + 4) = 24(x − 1).","16x + 64 = 24x − 24.","88 = 8x → x = 11."))+linearRule);
+pp(2,"Intermediate","bis",1,"2x+1","x+4",30,20,10,"(2x + 1)/(x + 4) = 30/20.","20(2x + 1) = 30(x + 4) → 40x + 20 = 30x + 120 → x = 10.");
+pp(2,"Intermediate","bis",0,15,10,"3x-3","x+5",12,"15/10 = (3x − 3)/(x + 5). Find x, then evaluate PQ.","15(x + 5) = 10(3x − 3) → 105 = 15x → x = 7. PQ = 7 + 5 = 12.",{ask:"Find the length of PQ.",field:"PQ =",title:"Find the side length"});
+teach(3,"Basic","Corresponding medians",'<p>A median connects a vertex to the midpoint of the opposite side. The tick marks show that each median divides that opposite side into two congruent segments.</p>'+partRule("median")+example("Example: Find x",pair("median",0,"x",12,15,20)+prop("x",12,15,20)+steps("20x = 180.","x = 9.")));
+pp(3,"Basic","median",0,"x",15,16,20,12,"BD/QS = AB/PQ, so x/15 = 16/20.","20x = 240 → x = 12.",{title:"Find a median"});
+pp(3,"Basic","median",1,7.5,12,"x",24,15,"BD/QS = BC/QR, so 7.5/12 = x/24.","12x = 180 → x = 15.",{rot:0,title:"Median and side length"});
+pp(3,"Basic","median",2,18,"x",30,20,12,"BD/QS = AC/PR, so 18/x = 30/20.","30x = 360 → x = 12.",{firstRot:180,rot:0,title:"Use the whole corresponding sides"});
+teach(3,"Intermediate","Algebra with corresponding medians",example("Example: Find x",pair("median",0,12,8,"x+3","x-2")+prop(12,8,"x+3","x-2")+steps("12(x − 2) = 8(x + 3).","12x − 24 = 8x + 24.","4x = 48 → x = 12."))+linearRule);
+pp(3,"Intermediate","median",1,14,21,"2x+6","4x-3",12,"14/21 = (2x + 6)/(4x − 3).","2(4x − 3) = 3(2x + 6) → 8x − 6 = 6x + 18 → x = 12.");
+pp(3,"Intermediate","median",0,"3x-3","x+4",30,20,15,"(3x − 3)/(x + 4) = 30/20. Solve for x, then substitute into BD.","20(3x − 3) = 30(x + 4) → 60x − 60 = 30x + 120 → x = 6. BD = 3(6) − 3 = 15.",{ask:"Find the length of median BD.",field:"BD =",title:"Find the median length"});
+teach(4,"Basic","Triangle Angle Bisector Theorem",'<p>An angle bisector in <strong>one triangle</strong> divides the opposite side into two segments proportional to the lengths of the other two sides.</p>'+solo(null,null,null,null)+rule("If BD bisects ∠ABC, then "+'<div class="mathline">'+math(frac(mi("AD"),mi("DC"))+mo("=")+frac(mi("AB"),mi("BC")))+'</div>')+example("Example: Find x",solo(15,20,9,"x")+prop(9,"x",15,20)+steps("15x = 180.","x = 12."))+rule("Match each part of the opposite side with the adjacent side. If a whole side is given, subtract to find the other part."));
+practice(4,"Basic","Find a part of the opposite side",solo(18,27,8,"x")+prompt("BD bisects ∠ABC. Find x."),[X(12)],"AD/DC = AB/BC, so 8/x = 18/27.","18x = 216 → x = 12.");
+practice(4,"Basic","Find an adjacent side",solo("x",24,10,15,null,180)+prompt("BD bisects ∠ABC. Find x."),[X(16)],"10/15 = x/24.","15x = 240 → x = 16.");
+practice(4,"Basic","Use the whole side",solo(21,"x",12,null,32)+prompt("BD bisects ∠ABC. Find x."),[X(35)],"DC = 32 − 12 = 20. Use 12/20 = 21/x.","12x = 420 → x = 35.");
+teach(4,"Intermediate","Triangle Angle Bisector Theorem with algebra",example("Find x",solo("2x+3","x+6",15,10)+prop(15,10,"2x+3","x+6")+steps("15(x + 6) = 10(2x + 3).","15x + 90 = 20x + 30.","60 = 5x → x = 12.")+'<p>If the question asks for BC, substitute x: BC = 12 + 6 = 18.</p>')+linearRule);
+practice(4,"Intermediate","Find a side length",solo("3x-3","x+8",18,null,30)+prompt("BD bisects ∠ABC. Find the length of BC."),[N("BC =",18)],"DC = 30 − 18 = 12. Set up 18/12 = (3x − 3)/(x + 8).","3(x + 8) = 2(3x − 3) → 3x + 24 = 6x − 6 → x = 10. BC = 10 + 8 = 18.");
+practice(4,"Intermediate","Find the whole side",solo(20,30,14,null,"x")+prompt("BD bisects ∠ABC. Find x, the entire length of AC."),[X(35)],"DC = x − 14. Use 14/(x − 14) = 20/30.","20(x − 14) = 30(14) → 20x − 280 = 420 → x = 35.");
+pages.push({type:"finish"});
+
+const total=pages.filter(p=>p.type==="practice").length;
+const key="geometry-7-6-parts-similar-triangles-student-v1";
+let canSave=true;
+const fresh=()=>({page:0,done:{},attempts:{},hints:{},drafts:{},firstName:"",lastName:"",completedAt:null});
+let state=fresh(), home=true;
+const hasName=()=>Boolean(state.firstName&&state.lastName);
+try{
+ const raw=localStorage.getItem(key);
+ if(raw){const s=JSON.parse(raw);if(Number.isInteger(s.page)&&s.page>=0&&s.page<pages.length&&s.done&&s.attempts&&s.hints&&s.drafts&&typeof s.firstName==="string"&&typeof s.lastName==="string"&&s.firstName.trim()&&s.lastName.trim())state=s;}
+}catch(e){canSave=false;}
+function showStorage(){
+ const n=$("saveNote");n.textContent=canSave?"Progress saved in this browser. Use the same device, browser, and lesson link to resume.":"Browser saving is unavailable. Progress is kept only while this page stays open.";
+ n.classList.toggle("storage-warning",!canSave);
+}
+function save(){
+ try{const raw=JSON.stringify(state);localStorage.setItem(key,raw);canSave=localStorage.getItem(key)===raw;}catch(e){canSave=false;}
+ showStorage();
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function numberValue(raw){let s=raw.trim().replace(/−/g,"-");if(/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s))return Number(s);let m=s.match(/^([-+]?\d+)\s*\/\s*([-+]?\d+)$/);if(m&&Number(m[2])!==0)return Number(m[1])/Number(m[2]);return NaN;}
+function checkField(f,v){
+ if(f.kind==="yesno"){let a=v.trim().toLowerCase();if(a==="y")a="yes";if(a==="n")a="no";if(a!=="yes"&&a!=="no")return {ok:false,msg:"Enter Yes or No."};return a===f.answer?{ok:true}:{ok:false,msg:"Check whether the cross products of the two part-to-part ratios are equal."};}
+ if(f.kind==="vertex"||f.kind==="segment"){const a=v.trim().toUpperCase().replace(/\s/g,""),b=f.answer.toUpperCase();if(f.kind==="vertex")return a===b?{ok:true}:{ok:false,msg:"Enter the corresponding vertex letter."};return (a===b||a===b.split("").reverse().join(""))?{ok:true}:{ok:false,msg:"Enter the two endpoint letters of the corresponding side."};}
+ if(f.kind==="ratio"){let m=v.trim().match(/^(\d+)\s*:\s*(\d+)$/);if(!m)return {ok:false,msg:"Use a colon between two numbers, like 4:5."};let a=Number(m[1]),b=Number(m[2]),[c,d]=f.answer.split(":").map(Number);if(!a||!b||!Number.isSafeInteger(a)||!Number.isSafeInteger(b))return {ok:false,msg:"Enter two positive whole numbers."};if(a*d!==b*c)return {ok:false,msg:"Check the order and quantities in your ratio."};if(gcd(a,b)!==1)return {ok:false,msg:"Your ratio is equivalent, but not in simplest form. Divide by the GCF."};return {ok:true};}
+ const n=numberValue(v);if(!Number.isFinite(n))return {ok:false,msg:"Enter a number or a fraction, without units."};
+ return Math.abs(n-f.answer)<1e-9?{ok:true}:{ok:false,msg:"Check your equation and arithmetic, then try again."};
+}
+function doneCount(){return pages.filter((p,i)=>p.type==="practice"&&state.done[i]).length;}
+function firstCount(){return pages.filter((p,i)=>p.type==="practice"&&state.done[i]&&state.attempts[i]===1&&!state.hints[i]).length;}
+const groups=[[1,"Basic"],[1,"Intermediate"],[2,"Basic"],[2,"Intermediate"],[3,"Basic"],[3,"Intermediate"],[4,"Basic"],[4,"Intermediate"]];
+function stats(){
+ return groups.map(([obj,level])=>{
+  const inds=pages.map((p,i)=>p.type==="practice"&&p.obj===obj&&p.level===level?i:-1).filter(i=>i>=0);
+  return {obj,level,n:inds.length,done:inds.filter(i=>state.done[i]).length,first:inds.filter(i=>state.done[i]&&state.attempts[i]===1&&!state.hints[i]).length,hints:inds.filter(i=>state.hints[i]).length,attempts:inds.reduce((n,i)=>n+(state.attempts[i]||0),0)};
+ });
+}
+const studentName=()=>state.firstName+" "+state.lastName;
+function completionDate(){
+ return state.completedAt?new Date(state.completedAt).toLocaleString(undefined,{year:"numeric",month:"long",day:"numeric",hour:"numeric",minute:"2-digit"}):"Not completed";
+}
+function reportText(){
+ const rows=stats();
+ return ["GEOMETRY 7.6 — PARTS OF SIMILAR TRIANGLES","STUDENT COMPLETION REPORT","Student: "+studentName(),"Completed: "+completionDate(),"Questions completed: "+doneCount()+"/"+total,"Correct on first attempt without hints: "+firstCount()+"/"+total,"","Performance by objective and level",...rows.map(r=>codes[r.obj]+" — "+r.level+": "+r.done+"/"+r.n+" complete; "+r.first+"/"+r.n+" first try without hints; "+r.hints+" question(s) with hints; "+r.attempts+" answer checks"),"","Note: This is a student-generated report from the interactive lesson."].join("\n");
+}
+function downloadReport(){
+ const blob=new Blob([reportText()],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="Geometry_7.6_Completion_"+studentName().replace(/[^a-zA-Z0-9_-]/g,"_")+".txt";
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function resetLesson(){
+ if(!confirm("Start over? This will erase "+studentName()+"'s saved work and results for this lesson on this browser."))return;
+ state=fresh();home=true;save();render();window.scrollTo(0,0);
+}
+function render(){
+ let p=pages[state.page],i=state.page,done=doneCount(),pct=Math.round(done/total*100);
+ $("progressText").textContent=done+" of "+total+" practice questions complete";$("stepText").textContent="Screen "+(i+1)+" of "+pages.length;$("fill").style.width=pct+"%";$("track").setAttribute("aria-valuenow",pct);
+ const bar=$("studentLine");bar.hidden=home;bar.style.display=home?"none":"flex";
+ bar.innerHTML=home?"":'<span>Student: <strong>'+esc(studentName())+'</strong></span><button type="button" class="secondary" id="pauseBtn">Pause / save progress</button>';
+ if($("pauseBtn"))$("pauseBtn").onclick=()=>{save();home=true;render();window.scrollTo(0,0);};
+ if(home){
+  if(!hasName()){
+   $("card").innerHTML='<h2>Welcome!</h2><p>Enter your name to begin Geometry 7.6. Your name and progress stay in this browser; you will submit your completion report to your teacher.</p><form id="nameForm" class="name-form"><label>First name<input id="firstName" autocomplete="given-name" maxlength="80" required placeholder="First name"></label><label>Last name<input id="lastName" autocomplete="family-name" maxlength="80" required placeholder="Last name"></label><button type="submit">Start lesson →</button><p id="nameError" class="feedback error" role="status"></p></form><div class="rule">You can pause at any point and resume using the same browser, device, and lesson link when browser storage is available.</div>';
+   $("nameForm").onsubmit=e=>{e.preventDefault();const first=$("firstName").value.trim(),last=$("lastName").value.trim();if(!first||!last){$("nameError").textContent="Please enter both your first and last name.";return;} state=fresh();state.firstName=first;state.lastName=last;home=false;save();render();window.scrollTo(0,0);};
+  }else{
+   const location=p.obj?'<div class="meta"><span class="tag">Objective '+codes[p.obj]+'</span><span class="tag '+p.level.toLowerCase()+'">'+p.level+'</span></div><p><strong>'+objectives[p.obj]+'</strong></p><p>'+esc(p.title)+'</p>':p.type==="finish"?'<p><strong>Lesson complete!</strong></p>':'<p><strong>Learning objectives</strong></p>';
+   $("card").innerHTML='<h2>Welcome back, '+esc(state.firstName)+'!</h2><p>Your progress for <strong>'+esc(studentName())+'</strong> is ready.</p><div class="resume-card">'+location+'<p>'+done+' of '+total+' questions completed ('+pct+'%).</p></div><div class="report-actions"><button id="resumeBtn">'+(p.type==="finish"?"View completion report →":"Resume lesson →")+'</button><button class="secondary" id="restart">Start over / different student</button></div><p class="storage-status '+(!canSave?"storage-warning":"")+'">'+(canSave?"Saved in this browser. You may close this page and return later.":"Progress is available for this session only. Do not close the page if you want to keep your work.")+'</p>';
+   $("resumeBtn").onclick=()=>{home=false;render();window.scrollTo(0,0);};
+   $("restart").onclick=resetLesson;
+  }return;
+ }
+ let html="";
+ if(p.type==="intro"){
+ html='<h2>Learning objectives</h2><p>Study each worked example, then check your understanding with new figures.</p><div class="objective-list">'+[[1,"Basic · 3 • Intermediate · 2"],[2,"Basic · 3 • Intermediate · 2"],[3,"Basic · 3 • Intermediate · 2"],[4,"Basic · 3 • Intermediate · 2"]].map(([obj,levels])=>'<div class="objective-item"><strong>'+codes[obj]+' · '+objectives[obj]+'</strong><span>'+levels+'</span></div>').join('')+'</div><p>Enter a number (a decimal or fraction is fine). Watch whether the question asks for x or an actual segment length. You can use hints and retry.</p><p>You must answer each practice question correctly before moving on.</p><div class="nav"><span></span><button id="next">Start lesson →</button></div>';
+ }else if(p.type==="finish"){
+ if(!state.completedAt){state.completedAt=new Date().toISOString();save();}
+ const rows=stats();
+ html='<h2>Completion report</h2><p class="no-print">Submit a screenshot, downloaded report, or printed PDF to your Canvas assignment.</p><div class="student-details"><p><strong>Student:</strong> '+esc(studentName())+'</p><p><strong>Completed:</strong> '+esc(completionDate())+'</p><p><strong>Status:</strong> Lesson complete</p></div><div class="summary"><div><span class="score">'+done+'/'+total+'</span><small>Practice questions complete</small></div><div><span class="score">'+firstCount()+'/'+total+'</span><small>Correct on first try without a hint</small></div></div><h3>Performance by objective and level</h3><table class="data report-table"><thead><tr><th>Objective / Level</th><th>Complete</th><th>First try*</th><th>Hints†</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+codes[r.obj]+' · '+r.level+'</td><td>'+r.done+'/'+r.n+'</td><td>'+r.first+'/'+r.n+'</td><td>'+r.hints+'</td></tr>').join('')+'</tbody></table><p class="choice-note">* Correct on first attempt, without a hint. † Number of questions on which a hint was used.</p><div class="report-actions"><button id="downloadReport">Download report (.txt)</button><button class="secondary" id="printReport">Print / Save as PDF</button></div><p class="choice-note no-print">If Canvas blocks downloads or printing, take a screenshot of this report instead.</p><div class="nav"><button class="secondary" id="back">← Back</button><button class="secondary" id="restart">Start over</button></div>';
+
+ }else{
+ html='<div class="meta"><span class="tag">Objective '+codes[p.obj]+'</span><span class="tag '+p.level.toLowerCase()+'">'+p.level+'</span></div><div class="objective">'+objectives[p.obj]+'</div><h2>'+p.title+'</h2>'+p.html;
+ if(p.type==="practice"){
+ const count=pages.slice(0,i+1).filter(q=>q.type==="practice").length;
+ html+='<p class="choice-note">Practice '+count+' of '+total+'</p><form id="answerForm" autocomplete="off"><div class="fields">'+p.fields.map((f,j)=>'<div class="field"><label for="answer'+j+'">'+f.label+'</label><input id="answer'+j+'" type="text" spellcheck="false" autocomplete="off" '+(f.kind==="ratio"?'':'inputmode="text" ')+'placeholder="'+f.placeholder+'" value="'+esc((state.drafts[i]||[])[j]||"")+'" '+(state.done[i]?'readonly':'')+'>'+(f.unit?'<span class="unit">'+f.unit+'</span>':'')+'</div>').join('')+'</div><div class="control"><button type="submit" id="check" '+(state.done[i]?'disabled':'')+'>Check answer'+(p.fields.length>1?'s':'')+'</button><button type="button" class="secondary" id="hintBtn" '+(state.done[i]?'disabled':'')+'>Show hint</button></div></form><div class="hint" id="hint" role="status">'+(state.hints[i]?'<strong>Hint:</strong> '+p.hint:'')+'</div><div class="feedback '+(state.done[i]?'good':'')+'" id="feedback" role="status" aria-live="polite">'+(state.done[i]?'<strong>Correct!</strong><br>'+p.solution:'')+'</div>';
+ }
+ html+='<div class="nav"><button class="secondary" id="back">← Back</button><button id="next" '+(p.type==="practice"&&!state.done[i]?'disabled':'')+'>'+(i===pages.length-2?'See results →':'Continue →')+'</button></div>';
+ }
+ $("card").innerHTML=html;
+ if($("next"))$("next").onclick=()=>{if(p.type==="practice"&&!state.done[i])return;state.page++;save();render();window.scrollTo({top:0,behavior:"auto"});};
+ if($("back"))$("back").onclick=()=>{state.page--;save();render();window.scrollTo({top:0,behavior:"auto"});};
+ if($("restart"))$("restart").onclick=resetLesson;
+ if($("downloadReport"))$("downloadReport").onclick=downloadReport;
+ if($("printReport"))$("printReport").onclick=()=>window.print();
+ if(p.type==="practice"){
+ const inputs=p.fields.map((_,j)=>$("answer"+j));
+ inputs.forEach(input=>input.addEventListener("input",()=>{state.drafts[i]=inputs.map(x=>x.value);input.classList.remove("bad");input.removeAttribute("aria-invalid");save();}));
+ $("hintBtn").onclick=()=>{state.hints[i]=true;save();$("hint").innerHTML="<strong>Hint:</strong> "+p.hint;};
+ $("answerForm").onsubmit=e=>{e.preventDefault();if(state.done[i])return;
+ const vals=inputs.map(x=>x.value);state.drafts[i]=vals;
+ if(vals.some(v=>!v.trim())){$("feedback").className="feedback error";$("feedback").textContent="Fill in every answer before checking.";return;}
+ state.attempts[i]=(state.attempts[i]||0)+1;
+ const checks=p.fields.map((f,j)=>checkField(f,vals[j]));
+ if(checks.every(c=>c.ok)){state.done[i]=true;save();render();$("next").focus();}
+ else{save();$("feedback").className="feedback error";$("feedback").innerHTML="<strong>Not quite yet.</strong><br>"+checks.map((c,j)=>c.ok?"":esc(p.fields.length>1?p.fields[j].label+": "+c.msg:c.msg)).filter(Boolean).join("<br>");inputs.forEach((x,j)=>{x.classList.toggle("bad",!checks[j].ok);x.setAttribute("aria-invalid",String(!checks[j].ok));});inputs[checks.findIndex(c=>!c.ok)].focus();}
+ };
+ }
+}
+save();render();
+</script>
+</body>
+</html>
