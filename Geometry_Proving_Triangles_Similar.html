@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geometry 7.3 | Proving Triangles Similar</title>
+<style>
+:root{--blue:#2563eb;--navy:#163467;--ink:#172b4d;--muted:#526982;--line:#d9e5f4;--light:#edf4fc;--green:#146b45;--red:#a52d36}
+*{box-sizing:border-box}body{margin:0;background:var(--light);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+main{max-width:860px;margin:auto;padding:28px 18px 45px}header{margin:0 0 22px}header p{margin:0;color:var(--blue);font-size:.83rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.16;margin:5px 0 8px;color:var(--navy)}h2{font-size:1.45rem;line-height:1.3;margin:0 0 13px}h3{font-size:1.03rem;margin:0 0 8px}p{margin:8px 0 14px}small{color:var(--muted)}
+.track{height:9px;background:#d7e4f5;border-radius:10px;overflow:hidden;margin:9px 0 20px}.fill{height:100%;background:var(--blue);transition:width .25s}.progressline{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.88rem;font-weight:650}
+.card{background:white;border:1px solid var(--line);padding:clamp(19px,4vw,35px);border-radius:18px;box-shadow:0 6px 24px #1d4b8610}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tag{font-size:.76rem;font-weight:800;border-radius:6px;padding:4px 10px;background:#e7efff;color:#154eb6;letter-spacing:.02em}.basic{background:#e5f5ed;color:#176642}.intermediate{background:#fff0c9;color:#80510a}.advanced{background:#f0e7ff;color:#6240a0}
+.objective{font-size:.91rem;color:var(--muted);font-weight:650;margin-bottom:16px}.lessonbox{border:1px solid var(--line);background:#f7faff;border-radius:12px;padding:17px 19px;margin:15px 0}.lessonbox p:last-child{margin-bottom:0}.rule{border-left:5px solid var(--blue);background:#eaf2ff;padding:12px 16px;border-radius:3px 9px 9px 3px;margin:15px 0}.mathline{font-size:1.32rem;text-align:center;padding:9px 4px;margin:7px 0;color:var(--navy);overflow-x:auto}.mathline math{font-size:1.22em}.steps{margin:10px 0 0;padding-left:25px}.steps li{margin:7px 0}.steps strong{color:var(--navy)}.prompt{font-size:1.12rem;margin-bottom:16px}.data{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:.97rem}.data th,.data td{border-bottom:1px solid var(--line);padding:8px 12px;text-align:left}.data th{background:#eff5fd;color:var(--navy)}.data td:last-child{text-align:right}.fields{display:grid;gap:12px;margin:14px 0}.field{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.field label{font-weight:600;min-width:130px}input{width:155px;max-width:100%;border:1.5px solid #aabed7;border-radius:8px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff}input:focus{outline:3px solid #b8d2ff;border-color:var(--blue)}input[readonly]{background:#eaf7f0;color:var(--green);border-color:#83ba9d}.bad{border-color:var(--red)}.unit{color:var(--muted);font-size:.9rem}
+button{cursor:pointer;font:inherit;font-weight:700;border:0;border-radius:9px;padding:11px 17px;background:var(--blue);color:white;transition:background .15s}button:hover{background:#1d4ed8}button:focus-visible{outline:3px solid #85b4ff;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.42}button.secondary{background:#eef4fd;color:#214f95;border:1px solid #d0def0}button.secondary:hover{background:#dceaff}.control{display:flex;flex-wrap:wrap;gap:9px;margin:17px 0}.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:19px;margin-top:22px}.feedback,.hint{border-radius:9px;padding:12px 15px;margin-top:12px}.feedback:empty,.hint:empty{display:none}.feedback.good{background:#e6f7ed;color:var(--green);border:1px solid #a7dbc0}.feedback.error{background:#fff0ef;color:var(--red);border:1px solid #edc0c0}.hint{background:#fff5da;color:#74520c;border:1px solid #f1dda1}.feedback p,.hint p{margin:3px 0}.options{display:grid;gap:8px;margin:12px 0}.option{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer}.option input{width:auto;accent-color:var(--blue)}.objective-list{display:grid;gap:10px;margin:16px 0}.objective-item{padding:13px 15px;background:#f4f8fd;border:1px solid var(--line);border-radius:10px}.objective-item strong{display:block;color:var(--navy)}.objective-item span{font-size:.87rem;color:var(--muted)}.score{font-size:2.2rem;font-weight:800;color:var(--blue);line-height:1.2}.summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.summary div{padding:15px;background:#f4f8ff;border-radius:10px}.summary small{display:block}.footer{text-align:center;color:var(--muted);font-size:.83rem;margin-top:16px}.choice-note{color:var(--muted);font-size:.9rem}.displayfrac{font-size:1.4rem}.diagram{margin:14px 0;background:#f7faff;border:1px solid var(--line);border-radius:12px;padding:9px 7px 5px}.diagram svg{display:block;width:100%;height:auto;max-height:310px}.diagram figcaption{text-align:center;color:var(--muted);font-size:.75rem;margin:3px}.diagram svg text{font-family:system-ui,sans-serif;font-size:17px;font-weight:650;paint-order:stroke;stroke:#f7faff;stroke-width:4px;stroke-linejoin:round;fill:#163467}.diagram svg .length{fill:#164f9a;font-weight:600;font-size:16px}.diagram svg .shape{fill:#dceaff;fill-opacity:.25;stroke:#274b78;stroke-width:2.3;stroke-linejoin:round}.diagram svg .alt{fill:#e4eaff;stroke:#385a89}.diagram svg .inside{stroke:#2563eb;stroke-width:2.5;fill:none}.diagram svg .dim{stroke:#647b9e;stroke-width:1.5;fill:none}.diagram svg .figlabel{fill:#526982;font-size:15px}.similarity{text-align:center;font-weight:750;font-size:1.25rem;color:var(--navy);margin:6px 0 12px}.field label{min-width:170px} @media(max-width:480px){main{padding:16px 12px}.card{padding:18px}.summary{grid-template-columns:1fr}.field label{min-width:100%}.nav button{padding:10px 12px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.studentline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px;color:var(--muted);font-size:.88rem}.studentline strong{color:var(--navy)}.studentline button{padding:7px 12px;font-size:.85rem}.name-form{display:grid;gap:13px;max-width:420px;margin:18px 0}.name-form label{font-weight:650;font-size:.95rem}.name-form input{display:block;width:100%;margin-top:5px}.name-form button{justify-self:start}.storage-status{margin:15px 0 0;font-size:.85rem;color:var(--green)}.storage-warning{color:var(--red)}.student-details{padding:14px 16px;background:#f4f8ff;border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow-wrap:anywhere}.student-details p{margin:4px 0}.report-table th:nth-child(n+2),.report-table td:nth-child(n+2){text-align:center}.report-table{font-size:.9rem}.report-table td,.report-table th{padding:8px}.report-table td:first-child{min-width:80px}.report-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.resume-card{border:1px solid var(--line);background:#f4f8ff;padding:16px;border-radius:12px;margin:14px 0}.resume-card p:last-child{margin-bottom:0}
+@media print{body{background:white;color:#111}main{max-width:initial;padding:0}header{margin-bottom:8px}.studentline,.progressline,.track,.footer,.report-actions,.nav,.no-print{display:none!important}.card{border:0;padding:0;box-shadow:none}.report-table{font-size:11pt}.summary div,.student-details{border:1px solid #ddd;background:white}.summary,.student-details,.report-table tr{break-inside:avoid}.score{color:#111}h1{font-size:24pt}}
+.diagram svg .mark{stroke:#2457a3;stroke-width:2.7;fill:none;stroke-linecap:round}.diagram svg .parallelLine{stroke:#2457a3;stroke-width:2.4;fill:none}.diagram svg .transversal{stroke:#273b55;stroke-width:2.6;fill:none}.diagram svg{max-height:340px}.diagram svg .length{font-size:18px}.diagram svg .dim{stroke:#647b9e;stroke-width:1.5}
+.diagram svg .extension{stroke:#6c829a;stroke-width:1.6;stroke-dasharray:6 4}.diagram svg .mark{stroke:#173e73;stroke-width:2.1;fill:none}.diagram svg .inside{stroke:#2563eb;stroke-width:2.6;fill:none}.diagram svg .length{font-size:18px}
+.diagram svg .mark{stroke:#2457a3;stroke-width:2;fill:none}.diagram svg .length{font-size:18px}.method,.aa{background:#e5f5ed;color:#176642}.sss{background:#fff0c9;color:#80510a}.sas{background:#f0e7ff;color:#6240a0}.mixed{background:#e6efff;color:#2457a3}.field select{min-width:180px;max-width:100%;border:1.5px solid #aabed7;border-radius:8px;padding:11px;font:inherit;background:white;color:var(--ink)}.field select:focus{outline:3px solid #b8d2ff}.field select:disabled{background:#eaf7f0;color:var(--green);opacity:1}.field select.bad{border-color:var(--red)}
+</style>
+</head>
+<body>
+<main>
+<header><p>Geometry • Lesson 7.3</p><h1>Proving Triangles Similar</h1></header>
+<div class="progressline"><span id="progressText"></span><span id="stepText"></span></div>
+<div class="track" role="progressbar" aria-label="Practice completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="track"><div class="fill" id="fill"></div></div>
+<div id="studentLine" class="studentline" hidden></div>
+<section class="card" id="card" aria-label="Interactive lesson"></section>
+<p class="footer" id="saveNote">Your progress is saved in this browser when available.</p>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const objectives={1:"Determine similarity by AA and write similarity statements",2:"Determine similarity by SSS and write similarity statements",3:"Determine similarity by SAS and write similarity statements",4:"Choose the correct theorem and corresponding vertices"};
+const codes={1:"7.3a",2:"7.3b",3:"7.3c",4:"Review"};
+const math=(s)=>'<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">'+s+'</math>';
+const row=s=>'<mrow>'+s+'</mrow>';
+const mn=n=>'<mn>'+n+'</mn>', mi=s=>'<mi>'+s+'</mi>', mo=s=>'<mo>'+s+'</mo>';
+const frac=(a,b)=>'<mfrac>'+row(a)+row(b)+'</mfrac>';
+const expr=s=>String(s).match(/\d+(?:\.\d+)?|x|[+\-−]/g).map(t=>t==="x"?mi("x"):/^\d+(?:\.\d+)?$/.test(t)?mn(t):mo(t==="-"?"−":t)).join("");
+const prop=(a,b,c,d)=>'<div class="mathline">'+math(frac(expr(a),expr(b))+mo('=')+frac(expr(c),expr(d)))+'</div>';
+const line=s=>'<div class="mathline">'+s+'</div>';
+const rule=s=>'<div class="rule">'+s+'</div>';
+const example=(title,html)=>'<div class="lessonbox"><h3>'+title+'</h3>'+html+'</div>';
+const steps=(...s)=>'<ol class="steps">'+s.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+const pages=[];
+function teach(obj,level,title,html){pages.push({type:"teach",obj,level,title,html});}
+function practice(obj,level,title,html,fields,hint,solution){pages.push({type:"practice",obj,level,title,html,fields,hint,solution});}
+const R=(answer)=>({label:"Ratio",kind:"ratio",answer,placeholder:"4:5"});
+const N=(label,answer,unit="")=>({label,kind:"number",answer,unit,placeholder:"Enter number"});
+const X=answer=>N("x =",answer);
+
+const prompt=s=>'<p class="prompt">'+s+'</p>';
+const plus=(a,b)=>[a[0]+b[0],a[1]+b[1]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],mul=(a,k)=>[a[0]*k,a[1]*k],mid=(a,b,t=.5)=>plus(a,mul(sub(b,a),t)),unit=a=>mul(a,1/Math.hypot(...a)),dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
+const txt=(p,t,cls="")=>'<text x="'+p[0].toFixed(1)+'" y="'+p[1].toFixed(1)+'" text-anchor="middle" dominant-baseline="middle" class="'+cls+'">'+String(t)+'</text>';
+const seg=(a,b,cls="inside")=>'<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" class="'+cls+'"/>';
+const poly=(p,cls="shape")=>'<polygon points="'+p.map(q=>q.map(x=>x.toFixed(1)).join(",")).join(" ")+'" class="'+cls+'"/>';
+const polyline=(p,cls="mark")=>'<polyline points="'+p.map(q=>q.map(x=>x.toFixed(1)).join(",")).join(" ")+'" class="'+cls+'"/>';
+const rad=x=>x*Math.PI/180;
+function geometry(s){const [ab,bc,ca]=s,x=(ab*ab+ca*ca-bc*bc)/(2*ca);return [[0,0],[x,-Math.sqrt(Math.max(0,ab*ab-x*x))],[ca,0]];}
+function angleShape(a){return geometry([Math.sin(rad(a[2])),Math.sin(rad(a[0])),Math.sin(rad(a[1]))]);}
+function sasShape(ab,bc,b){return geometry([ab,bc,Math.sqrt(ab*ab+bc*bc-2*ab*bc*Math.cos(rad(b)))]);}
+function rot(p,r){return [p[0]*Math.cos(rad(r))-p[1]*Math.sin(rad(r)),p[0]*Math.sin(rad(r))+p[1]*Math.cos(rad(r))];}
+function fit(p,center,w,h,r=0,reflect=false){let q=p.map(v=>rot([reflect?-v[0]:v[0],v[1]],r)),lo=[Math.min(...q.map(v=>v[0])),Math.min(...q.map(v=>v[1]))],hi=[Math.max(...q.map(v=>v[0])),Math.max(...q.map(v=>v[1]))],c=mid(lo,hi),k=Math.min(w/(hi[0]-lo[0]),h/(hi[1]-lo[1]));return q.map(v=>plus(center,mul(sub(v,c),k)));}
+function norm(a,b,c){let u=unit(sub(b,a)),n=[-u[1],u[0]];return dot(sub(mid(a,b),c),n)<0?mul(n,-1):n;}
+function angleMark(p,a,b,value){
+ const va=unit(sub(a,p)),vb=unit(sub(b,p)),u=unit(plus(va,vb)),r=23;
+ if(value==="90°")return polyline([plus(p,mul(va,13)),plus(p,mul(plus(va,vb),13)),plus(p,mul(vb,13))]);
+ let start=Math.atan2(va[1],va[0]),end=Math.atan2(vb[1],vb[0]),d=end-start;while(d>Math.PI)d-=2*Math.PI;while(d< -Math.PI)d+=2*Math.PI;
+ let h=polyline(Array.from({length:13},(_,i)=>plus(p,[r*Math.cos(start+d*i/12),r*Math.sin(start+d*i/12)])));
+ if(value!=="arc")h+=txt(plus(p,mul(u,45)),value,"length");
+ return h;
+}
+function draw(p,names,sides=[],angles=[],opts={}){
+ const c=mul(plus(plus(p[0],p[1]),p[2]),1/3);
+ let h=poly(p,opts.alt?"shape alt":"shape");
+ for(let i=0;i<3;i++){
+  const a=p[i],b=p[(i+1)%3],v=names[i];
+  if(v)h+=txt(plus(a,mul(unit(sub(a,c)),19)),v);
+  if(sides[i]!==null&&sides[i]!==undefined&&sides[i]!=="")h+=txt(plus(mid(a,b),mul(norm(a,b,c),20)),sides[i],"length");
+  if(angles[i])h+=angleMark(a,p[(i+2)%3],b,angles[i]);
+ }
+ return h;
+}
+const svg=(h,alt)=>'<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" role="img" aria-label="'+alt+'">'+h+'</svg><figcaption>Use the given measurements and markings, not the appearance of the drawing.</figcaption></figure>';
+function describe(n,s,a){return n.split("").map((v,i)=>[s[i]!=null&&s[i]!==""?v+n[(i+1)%3]+" = "+s[i]:"",a[i]? "angle "+v+" "+(a[i]==="arc"?"marked":a[i]):""].filter(Boolean).join("; ")).filter(Boolean).join("; ");}
+function separate(n,m,p,q,s1=[],s2=[],a1=[],a2=[],r1=0,r2=160){
+ let a=fit(p,[180,150],234,174,r1),b=fit(q,[540,150],234,174,r2,true);
+ return svg(draw(a,n,s1,a1)+draw(b,m,s2,a2,{alt:true}),"Triangles "+n.split("").sort().join("")+" and "+m.split("").sort().join("")+". "+describe(n,s1,a1)+". "+describe(m,s2,a2)+".");
+}
+function bow(n,m,p,s1=[],s2=[],a1=[],a2=[]){
+ // Last vertex is shared. Rotate the first triangle so its angle at the intersection opens leftward.
+ const base=p.map(v=>sub(v,p[2])),u=unit(plus(unit(base[0]),unit(base[1]))),r=180-Math.atan2(u[1],u[0])*180/Math.PI;
+ const q=base.map(v=>rot(v,r)),k=Math.min(236/Math.max(...q.map(v=>Math.abs(v[0]))),105/Math.max(...q.map(v=>Math.abs(v[1])))),c=[360,155];
+ let l=q.map(v=>plus(c,mul(v,k))),rr=q.map(v=>plus(c,mul(v,-k*.9)));
+ return svg(draw(l,n.slice(0,2)+" ",s1,a1)+draw(rr,m.slice(0,2)+" ",s2,a2,{alt:true})+txt([360,135],n[2]),"Two triangles sharing vertex "+n[2]+". "+describe(n,s1,a1)+". "+describe(m,s2,a2)+".");
+}
+function nested(shape,n,inner,t1,t2,small,rest,bases,angs=[]){
+ const p=fit(shape,[360,151],342,191,0),[a,b,c]=p,d=mid(a,b,t1),e=mid(a,c,t2),cent=mul(plus(plus(a,b),c),1/3);
+ let h=poly(p)+seg(d,e,"inside");
+ for(const [v,l] of [[a,n[0]],[b,n[1]],[c,n[2]]])h+=txt(plus(v,mul(unit(sub(v,cent)),18)),l);
+ h+=txt(plus(d,mul(norm(a,b,c),18)),inner[1])+txt(plus(e,mul(norm(a,c,b),18)),inner[2]);
+ const label=(p,q,z,v)=>v===null||v===undefined?"":txt(plus(mid(p,q),mul(norm(p,q,z),22)),v,"length");
+ h+=label(a,d,c,small[0])+label(d,b,c,rest[0])+label(a,e,b,small[1])+label(e,c,b,rest[1])+label(b,c,a,bases[1]);
+ if(bases[0]!=null)h+=txt(plus(mid(d,e),mul(norm(d,e,a),20)),bases[0],"length");
+ if(angs[0])h+=angleMark(b,a,c,angs[0]);
+ if(angs[1])h+=angleMark(d,a,e,angs[1]);
+ return svg(h,"Nested triangles with common vertex "+n[0]+"; outer vertices "+n.split("").sort().join("")+", inner vertices "+inner.split("").sort().join("")+". Inner side parts: "+small.join(", ")+"; remaining parts: "+rest.join(", ")+"; bases: "+bases.join(", ")+". "+(angs.length?"Two marked angles "+angs.join(", "):""));
+}
+const AA=(n,m,a,b,a1,a2,r1=0,r2=165)=>separate(n,m,angleShape(a),angleShape(b),[],[],a1,a2,r1,r2);
+const SSS=(n,m,a,b,r1=0,r2=165)=>separate(n,m,geometry(a),geometry(b),a,b,[],[],r1,r2);
+const SAS=(n,m,ab,bc,at,de,ef,bt,r1=0,r2=165)=>separate(n,m,sasShape(ab,bc,at),sasShape(de,ef,bt),[ab,bc,null],[de,ef,null],[null,at+"°",null],[null,bt+"°",null],r1,r2);
+const stmt=(a,b)=>"△"+a+" ∼ △"+b;
+const levelNames={1:"AA",2:"SSS",3:"SAS",4:"Mixed"};
+function Q(obj,method,first,second,diagram,hint,solution){
+ const level=levelNames[obj];
+ practice(obj,level,"Are the triangles similar?",diagram+prompt("Choose the similarity theorem that is justified by the given information, or choose Not similar. If similar, complete the statement in corresponding-vertex order."),
+ [{label:"Similarity theorem",kind:"method",answer:method},{label:"△"+first+" ∼ △",kind:"statement",answer:second||"",first,placeholder:"Three letters"}],hint,solution+(method==="NS"?"":" <strong>"+stmt(first,second)+"</strong> by "+method+"."));
+}
+pages.push({type:"intro"});
+teach(1,"AA","Angle–Angle Similarity (AA)",'<p>Two triangles are similar if <strong>two pairs of corresponding angles are congruent</strong>. The third pair must also be congruent because each triangle has an angle sum of 180°.</p>'+example("Example",AA("ABC","RPQ",[35,65,80],[35,65,80],["35°","65°",null],[null,"65°","80°"])+steps("First triangle: ∠C = 180° − 35° − 65° = 80°.","Second triangle: ∠R = 180° − 65° − 80° = 35°.","Match A ↔ R, B ↔ P, C ↔ Q.")+line(stmt("ABC","RPQ")+" by AA"))+rule("One pair of equal angles is not enough. Look for a second pair, including vertical angles or a shared angle."));
+Q(1,"AA","JKL","TRS",AA("JKL","TRS",[42,68,70],[42,68,70],["42°","68°",null],[null,"68°","70°"]),"Find the missing angle in each triangle. Match the equal angle measures.","∠J and ∠T are 42°, ∠K and ∠R are 68°, and ∠L and ∠S are 70°.");
+Q(1,"AA","ABX","CDX",bow("ABX","CDX",angleShape([48,57,75]),[],[],["48°",null,null],["48°",null,null]),"∠AXB and ∠CXD are vertical angles.","∠A ≅ ∠C (48°), and the angles at X are vertical angles, so they are congruent.");
+Q(1,"NS","DEF",null,AA("DEF","JMK",[45,65,70],[45,60,75],["45°","65°",null],["45°","60°",null]),"Calculate the third angles: 180° minus the two shown.","The angle sets are 45°, 65°, 70° and 45°, 60°, 75°. Only one pair matches. The triangles are not similar.");
+teach(2,"SSS","Side–Side–Side Similarity (SSS)",'<p>Two triangles are similar when <strong>all three pairs of corresponding sides are proportional</strong>.</p>'+example("Example",SSS("ABC","PQR",[5,7,8],[10,14,16])+line("5/10 = 7/14 = 8/16 = 1/2")+line(stmt("ABC","PQR")+" by SSS"))+rule("Match shortest with shortest, middle with middle, and longest with longest. The ratio must be the same for all three pairs."));
+Q(2,"SSS","MNP","KJL",SSS("MNP","KJL",[6,8,10],[9,12,15],-12,108),"Compare 6/9, 8/12 and 10/15.","All three ratios equal 2/3. Match M ↔ K, N ↔ J and P ↔ L.");
+Q(2,"SSS","UVX","WTX",bow("UVX","WTX",geometry([7,9,11]),[7,9,11],[21,27,33]),"Match the 7, 9, and 11 lengths with 21, 27, and 33.","7/21 = 9/27 = 11/33 = 1/3.");
+Q(2,"NS","GHI",null,SSS("GHI","ZYX",[8,11,13],[12,16.5,20],0,125),"Compute all three ratios, not just the first two.","8/12 = 11/16.5 = 2/3, but 13/20 is not 2/3. The triangles are not similar.");
+teach(3,"SAS","Side–Angle–Side Similarity (SAS)",'<p>Two triangles are similar when <strong>two pairs of corresponding sides are proportional and the included angles are congruent</strong>. The included angle is the angle between the two given sides.</p>'+example("Example",SAS("ABC","PQR",10,15,52,14,21,52)+line("10/14 = 15/21 = 5/7")+'<p>∠B ≅ ∠Q because both included angles measure 52°.</p>'+line(stmt("ABC","PQR")+" by SAS"))+rule("A congruent angle that is not between the proportional sides does not establish SAS similarity."));
+Q(3,"SAS","JKL","NPM",SAS("JKL","NPM",12,18,55,8,12,55,0,125),"Compare JK/NP with KL/PM. The 55° angles are included.","12/8 = 18/12 = 3/2, and ∠K ≅ ∠P.");
+const abSas=Math.sqrt(10*10+14*14-2*10*14*Math.cos(rad(65)));
+Q(3,"SAS","ABX","CDX",bow("ABX","CDX",geometry([abSas,14,10]),[null,14,10],[null,21,15]),"The angles at X are vertical angles. Compare AX/CX and BX/DX.","10/15 = 14/21 = 2/3, and the included vertical angles are congruent.");
+Q(3,"NS","RST",null,SAS("RST","UVW",12,20,48,18,27,48,-8,165),"The included angles match, but check 12/18 and 20/27.","12/18 = 2/3, but 20/27 ≠ 2/3. The sides around the 48° angles are not proportional, so the triangles are not similar.");
+teach(4,"Mixed","Mixed review",'<p>Choose the theorem based on the given information.</p>'+example("AA","Two pairs of congruent corresponding angles.")+example("SSS","Three pairs of proportional corresponding sides.")+example("SAS","Two pairs of proportional corresponding sides and congruent included angles.")+rule("If the necessary relationships do not hold, choose Not similar. Do not assume triangles are similar just because they look alike."));
+Q(4,"AA","ADE","ABC",nested(angleShape([43,58,79]),"ABC","ADE",.58,.58,[null,null],[null,null],[null,null],["58°","58°"]),"The two triangles share ∠A. What other angles are marked equal?","∠A is shared, and ∠D ≅ ∠B since both measure 58°.");
+Q(4,"SAS","PST","PQR",nested(geometry([18,26,24]),"PQR","PST",2/3,2/3,[12,16],[6,8],[null,null]),"Find PQ = 12 + 6 and PR = 16 + 8. Both triangles have the included angle at P.","PS/PQ = 12/18 = 2/3 and PT/PR = 16/24 = 2/3. ∠P is shared.");
+Q(4,"NS","EFG",null,SSS("EFG","HJK",[10,14,16],[15,21,25],14,185),"Compare all three side ratios.","10/15 = 14/21 = 2/3, but 16/25 ≠ 2/3. The triangles are not similar.");
+Q(4,"AA","LMN","SRQ",AA("LMN","SRQ",[30,60,90],[30,60,90],["30°",null,"90°"],[null,"60°","90°"],0,118),"Both triangles have a right angle. Use 180° to find the missing acute angles.","The first triangle has angles 30°, 60°, 90°, and the second has the same angle measures.");
+Q(4,"SSS","ADE","ABC",nested(geometry([20,24,30]),"ABC","ADE",.5,.5,[10,15],[10,15],[12,24]),"AB = 10 + 10, AC = 15 + 15. Check all three side ratios.","AD/AB = 10/20, AE/AC = 15/30, DE/BC = 12/24. All three equal 1/2.");
+pages.push({type:"finish"});
+
+const total=pages.filter(p=>p.type==="practice").length;
+const key="geometry-7-3-proving-triangles-similar-student-v1";
+let canSave=true;
+const fresh=()=>({page:0,done:{},attempts:{},hints:{},drafts:{},firstName:"",lastName:"",completedAt:null});
+let state=fresh(), home=true;
+const hasName=()=>Boolean(state.firstName&&state.lastName);
+try{
+ const raw=localStorage.getItem(key);
+ if(raw){const s=JSON.parse(raw);if(Number.isInteger(s.page)&&s.page>=0&&s.page<pages.length&&s.done&&s.attempts&&s.hints&&s.drafts&&typeof s.firstName==="string"&&typeof s.lastName==="string"&&s.firstName.trim()&&s.lastName.trim())state=s;}
+}catch(e){canSave=false;}
+function showStorage(){
+ const n=$("saveNote");n.textContent=canSave?"Progress saved in this browser. Use the same device, browser, and lesson link to resume.":"Browser saving is unavailable. Progress is kept only while this page stays open.";
+ n.classList.toggle("storage-warning",!canSave);
+}
+function save(){
+ try{const raw=JSON.stringify(state);localStorage.setItem(key,raw);canSave=localStorage.getItem(key)===raw;}catch(e){canSave=false;}
+ showStorage();
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function numberValue(raw){let s=raw.trim().replace(/−/g,"-");if(/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s))return Number(s);let m=s.match(/^([-+]?\d+)\s*\/\s*([-+]?\d+)$/);if(m&&Number(m[2])!==0)return Number(m[1])/Number(m[2]);return NaN;}
+function checkField(f,v){
+ if(f.kind==="method"){return v===f.answer?{ok:true}:{ok:false,msg:"Check the given angles and side lengths. Which theorem, if any, is justified?"};}
+ if(f.kind==="statement"){let x=v.toUpperCase().replace(/[^A-Z]/g,"");if(x.length===6&&x.startsWith(f.first))x=x.slice(3);return x===f.answer?{ok:true}:{ok:false,msg:"Match each vertex of the first triangle to the corresponding vertex of the second triangle, in order."};}
+
+ if(f.kind==="yesno"){let a=v.trim().toLowerCase();if(a==="y")a="yes";if(a==="n")a="no";if(a!=="yes"&&a!=="no")return {ok:false,msg:"Enter Yes or No."};return a===f.answer?{ok:true}:{ok:false,msg:"Check whether the cross products of the two part-to-part ratios are equal."};}
+ if(f.kind==="vertex"||f.kind==="segment"){const a=v.trim().toUpperCase().replace(/\s/g,""),b=f.answer.toUpperCase();if(f.kind==="vertex")return a===b?{ok:true}:{ok:false,msg:"Enter the corresponding vertex letter."};return (a===b||a===b.split("").reverse().join(""))?{ok:true}:{ok:false,msg:"Enter the two endpoint letters of the corresponding side."};}
+ if(f.kind==="ratio"){let m=v.trim().match(/^(\d+)\s*:\s*(\d+)$/);if(!m)return {ok:false,msg:"Use a colon between two numbers, like 4:5."};let a=Number(m[1]),b=Number(m[2]),[c,d]=f.answer.split(":").map(Number);if(!a||!b||!Number.isSafeInteger(a)||!Number.isSafeInteger(b))return {ok:false,msg:"Enter two positive whole numbers."};if(a*d!==b*c)return {ok:false,msg:"Check the order and quantities in your ratio."};if(gcd(a,b)!==1)return {ok:false,msg:"Your ratio is equivalent, but not in simplest form. Divide by the GCF."};return {ok:true};}
+ const n=numberValue(v);if(!Number.isFinite(n))return {ok:false,msg:"Enter a number or a fraction, without units."};
+ return Math.abs(n-f.answer)<1e-9?{ok:true}:{ok:false,msg:"Check your equation and arithmetic, then try again."};
+}
+function doneCount(){return pages.filter((p,i)=>p.type==="practice"&&state.done[i]).length;}
+function firstCount(){return pages.filter((p,i)=>p.type==="practice"&&state.done[i]&&state.attempts[i]===1&&!state.hints[i]).length;}
+const groups=[[1,"AA"],[2,"SSS"],[3,"SAS"],[4,"Mixed"]];
+function stats(){
+ return groups.map(([obj,level])=>{
+  const inds=pages.map((p,i)=>p.type==="practice"&&p.obj===obj&&p.level===level?i:-1).filter(i=>i>=0);
+  return {obj,level,n:inds.length,done:inds.filter(i=>state.done[i]).length,first:inds.filter(i=>state.done[i]&&state.attempts[i]===1&&!state.hints[i]).length,hints:inds.filter(i=>state.hints[i]).length,attempts:inds.reduce((n,i)=>n+(state.attempts[i]||0),0)};
+ });
+}
+const studentName=()=>state.firstName+" "+state.lastName;
+function completionDate(){
+ return state.completedAt?new Date(state.completedAt).toLocaleString(undefined,{year:"numeric",month:"long",day:"numeric",hour:"numeric",minute:"2-digit"}):"Not completed";
+}
+function reportText(){
+ const rows=stats();
+ return ["GEOMETRY 7.3 — PROVING TRIANGLES SIMILAR","STUDENT COMPLETION REPORT","Student: "+studentName(),"Completed: "+completionDate(),"Questions completed: "+doneCount()+"/"+total,"Correct on first attempt without hints: "+firstCount()+"/"+total,"","Performance by objective and level",...rows.map(r=>codes[r.obj]+" — "+r.level+": "+r.done+"/"+r.n+" complete; "+r.first+"/"+r.n+" first try without hints; "+r.hints+" question(s) with hints; "+r.attempts+" answer checks"),"","Note: This is a student-generated report from the interactive lesson."].join("\n");
+}
+function downloadReport(){
+ const blob=new Blob([reportText()],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="Geometry_7.3_Completion_"+studentName().replace(/[^a-zA-Z0-9_-]/g,"_")+".txt";
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function resetLesson(){
+ if(!confirm("Start over? This will erase "+studentName()+"'s saved work and results for this lesson on this browser."))return;
+ state=fresh();home=true;save();render();window.scrollTo(0,0);
+}
+function render(){
+ let p=pages[state.page],i=state.page,done=doneCount(),pct=Math.round(done/total*100);
+ $("progressText").textContent=done+" of "+total+" practice questions complete";$("stepText").textContent="Screen "+(i+1)+" of "+pages.length;$("fill").style.width=pct+"%";$("track").setAttribute("aria-valuenow",pct);
+ const bar=$("studentLine");bar.hidden=home;bar.style.display=home?"none":"flex";
+ bar.innerHTML=home?"":'<span>Student: <strong>'+esc(studentName())+'</strong></span><button type="button" class="secondary" id="pauseBtn">Pause / save progress</button>';
+ if($("pauseBtn"))$("pauseBtn").onclick=()=>{save();home=true;render();window.scrollTo(0,0);};
+ if(home){
+  if(!hasName()){
+   $("card").innerHTML='<h2>Welcome!</h2><p>Enter your name to begin Geometry 7.3. Your name and progress stay in this browser; you will submit your completion report to your teacher.</p><form id="nameForm" class="name-form"><label>First name<input id="firstName" autocomplete="given-name" maxlength="80" required placeholder="First name"></label><label>Last name<input id="lastName" autocomplete="family-name" maxlength="80" required placeholder="Last name"></label><button type="submit">Start lesson →</button><p id="nameError" class="feedback error" role="status"></p></form><div class="rule">You can pause at any point and resume using the same browser, device, and lesson link when browser storage is available.</div>';
+   $("nameForm").onsubmit=e=>{e.preventDefault();const first=$("firstName").value.trim(),last=$("lastName").value.trim();if(!first||!last){$("nameError").textContent="Please enter both your first and last name.";return;} state=fresh();state.firstName=first;state.lastName=last;home=false;save();render();window.scrollTo(0,0);};
+  }else{
+   const location=p.obj?'<div class="meta"><span class="tag">'+(p.obj===4?"Mixed review":"Objective "+codes[p.obj])+'</span><span class="tag '+p.level.toLowerCase()+'">'+p.level+'</span></div><p><strong>'+objectives[p.obj]+'</strong></p><p>'+esc(p.title)+'</p>':p.type==="finish"?'<p><strong>Lesson complete!</strong></p>':'<p><strong>Learning objectives</strong></p>';
+   $("card").innerHTML='<h2>Welcome back, '+esc(state.firstName)+'!</h2><p>Your progress for <strong>'+esc(studentName())+'</strong> is ready.</p><div class="resume-card">'+location+'<p>'+done+' of '+total+' questions completed ('+pct+'%).</p></div><div class="report-actions"><button id="resumeBtn">'+(p.type==="finish"?"View completion report →":"Resume lesson →")+'</button><button class="secondary" id="restart">Start over / different student</button></div><p class="storage-status '+(!canSave?"storage-warning":"")+'">'+(canSave?"Saved in this browser. You may close this page and return later.":"Progress is available for this session only. Do not close the page if you want to keep your work.")+'</p>';
+   $("resumeBtn").onclick=()=>{home=false;render();window.scrollTo(0,0);};
+   $("restart").onclick=resetLesson;
+  }return;
+ }
+ let html="";
+ if(p.type==="intro"){
+ html='<h2>Learning objectives</h2><p>Study each worked example, then check your understanding with new figures.</p><div class="objective-list">'+[[1,"AA · 3 questions"],[2,"SSS · 3 questions"],[3,"SAS · 3 questions"],[4,"Mixed review · 5 questions"]].map(([obj,levels])=>'<div class="objective-item"><strong>'+codes[obj]+' · '+objectives[obj]+'</strong><span>'+levels+'</span></div>').join('')+'</div><p>Choose AA, SSS, SAS, or Not similar. When triangles are similar, enter the three corresponding vertex letters to complete the similarity statement. You can use hints and retry.</p><p>You must answer each practice question correctly before moving on.</p><div class="nav"><span></span><button id="next">Start lesson →</button></div>';
+ }else if(p.type==="finish"){
+ if(!state.completedAt){state.completedAt=new Date().toISOString();save();}
+ const rows=stats();
+ html='<h2>Completion report</h2><p class="no-print">Submit a screenshot, downloaded report, or printed PDF to your Canvas assignment.</p><div class="student-details"><p><strong>Student:</strong> '+esc(studentName())+'</p><p><strong>Completed:</strong> '+esc(completionDate())+'</p><p><strong>Status:</strong> Lesson complete</p></div><div class="summary"><div><span class="score">'+done+'/'+total+'</span><small>Practice questions complete</small></div><div><span class="score">'+firstCount()+'/'+total+'</span><small>Correct on first try without a hint</small></div></div><h3>Performance by objective and level</h3><table class="data report-table"><thead><tr><th>Objective / Level</th><th>Complete</th><th>First try*</th><th>Hints†</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+codes[r.obj]+' · '+r.level+'</td><td>'+r.done+'/'+r.n+'</td><td>'+r.first+'/'+r.n+'</td><td>'+r.hints+'</td></tr>').join('')+'</tbody></table><p class="choice-note">* Correct on first attempt, without a hint. † Number of questions on which a hint was used.</p><div class="report-actions"><button id="downloadReport">Download report (.txt)</button><button class="secondary" id="printReport">Print / Save as PDF</button></div><p class="choice-note no-print">If Canvas blocks downloads or printing, take a screenshot of this report instead.</p><div class="nav"><button class="secondary" id="back">← Back</button><button class="secondary" id="restart">Start over</button></div>';
+
+ }else{
+ html='<div class="meta"><span class="tag">'+(p.obj===4?"Mixed review":"Objective "+codes[p.obj])+'</span><span class="tag '+p.level.toLowerCase()+'">'+p.level+'</span></div><div class="objective">'+objectives[p.obj]+'</div><h2>'+p.title+'</h2>'+p.html;
+ if(p.type==="practice"){
+ const count=pages.slice(0,i+1).filter(q=>q.type==="practice").length;
+ html+='<p class="choice-note">Practice '+count+' of '+total+'</p><form id="answerForm" autocomplete="off"><div class="fields">'+p.fields.map((f,j)=>{let value=(state.drafts[i]||[])[j]||"";return '<div class="field" id="field'+j+'"><label for="answer'+j+'">'+f.label+'</label>'+(f.kind==="method"?'<select id="answer'+j+'" '+(state.done[i]?'disabled':'')+'><option value="">Choose a theorem</option>'+[["AA","AA"],["SSS","SSS"],["SAS","SAS"],["NS","Not similar"]].map(([v,t])=>'<option value="'+v+'" '+(v===value?'selected':'')+'>'+t+'</option>').join('')+'</select>':'<input id="answer'+j+'" type="text" spellcheck="false" autocomplete="off" placeholder="Three letters" value="'+esc(value)+'" '+(state.done[i]?'readonly':'')+'>')+'</div>';}).join('')+'</div><div class="control"><button type="submit" id="check" '+(state.done[i]?'disabled':'')+'>Check answer'+(p.fields.length>1?'s':'')+'</button><button type="button" class="secondary" id="hintBtn" '+(state.done[i]?'disabled':'')+'>Show hint</button></div></form><div class="hint" id="hint" role="status">'+(state.hints[i]?'<strong>Hint:</strong> '+p.hint:'')+'</div><div class="feedback '+(state.done[i]?'good':'')+'" id="feedback" role="status" aria-live="polite">'+(state.done[i]?'<strong>Correct!</strong><br>'+p.solution:'')+'</div>';
+ }
+ html+='<div class="nav"><button class="secondary" id="back">← Back</button><button id="next" '+(p.type==="practice"&&!state.done[i]?'disabled':'')+'>'+(i===pages.length-2?'See results →':'Continue →')+'</button></div>';
+ }
+ $("card").innerHTML=html;
+ if($("next"))$("next").onclick=()=>{if(p.type==="practice"&&!state.done[i])return;state.page++;save();render();window.scrollTo({top:0,behavior:"auto"});};
+ if($("back"))$("back").onclick=()=>{state.page--;save();render();window.scrollTo({top:0,behavior:"auto"});};
+ if($("restart"))$("restart").onclick=resetLesson;
+ if($("downloadReport"))$("downloadReport").onclick=downloadReport;
+ if($("printReport"))$("printReport").onclick=()=>window.print();
+ if(p.type==="practice"){
+ const inputs=p.fields.map((_,j)=>$("answer"+j));
+ const updateStatement=()=>{$("field1").style.display=inputs[0].value==="NS"?"none":"flex";if(inputs[0].value==="NS")inputs[1].value="";};
+ updateStatement();inputs[0].addEventListener("change",()=>{updateStatement();state.drafts[i]=inputs.map(x=>x.value);save();});
+ inputs.forEach(input=>input.addEventListener("input",()=>{state.drafts[i]=inputs.map(x=>x.value);input.classList.remove("bad");input.removeAttribute("aria-invalid");save();}));
+ $("hintBtn").onclick=()=>{state.hints[i]=true;save();$("hint").innerHTML="<strong>Hint:</strong> "+p.hint;};
+ $("answerForm").onsubmit=e=>{e.preventDefault();if(state.done[i])return;
+ const vals=inputs.map(x=>x.value);state.drafts[i]=vals;
+ if(!vals[0]||(vals[0]!=="NS"&&!vals[1].trim())){$("feedback").className="feedback error";$("feedback").textContent="Choose a theorem and complete the statement if the triangles are similar.";return;}
+ state.attempts[i]=(state.attempts[i]||0)+1;
+ const checks=p.fields.map((f,j)=>j===1&&vals[0]!==p.fields[0].answer?{ok:true}:checkField(f,vals[j]));
+ if(checks.every(c=>c.ok)){state.done[i]=true;save();render();$("next").focus();}
+ else{save();$("feedback").className="feedback error";$("feedback").innerHTML="<strong>Not quite yet.</strong><br>"+checks.map((c,j)=>c.ok?"":esc(p.fields.length>1?p.fields[j].label+": "+c.msg:c.msg)).filter(Boolean).join("<br>");inputs.forEach((x,j)=>{x.classList.toggle("bad",!checks[j].ok);x.setAttribute("aria-invalid",String(!checks[j].ok));});inputs[checks.findIndex(c=>!c.ok)].focus();}
+ };
+ }
+}
+save();render();
+</script>
+</body>
+</html>
