@@ -26,10 +26,30 @@ button{cursor:pointer;font:inherit;font-weight:700;border:0;border-radius:9px;pa
 .plot{display:block;width:min(100%,410px);margin:10px auto;line-height:0}.plot svg{width:100%;height:auto;background:white;border:1px solid #d7e2ee;border-radius:9px}.graph-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.graph-cell{text-align:center;background:#f3f7fd;padding:8px;border-radius:10px}.option .plot{width:min(100%,270px);margin:0}.option>span{min-width:0;flex:1}.division-wrap{overflow-x:auto;margin:14px 0}.division{border-collapse:collapse;margin:auto;font-family:Georgia,serif;font-size:clamp(1rem,3vw,1.3rem);white-space:nowrap}.division td{padding:6px 8px;text-align:right}.division .bar{border-top:2px solid #244976}.division .bracket{border-right:2px solid #244976}.division .sub{border-bottom:1.5px solid #ad5a10;color:#9a4a0a}.division .quot{color:#1754a0;font-weight:bold}.division .rem{color:#126440;background:#e5f7ed;font-weight:bold}.division .zero{color:#7558a5}.division .active{background:#e7efff;color:#174b9a}.walk{border-left:3px solid #8eb9f6;padding:5px 13px;margin:10px 0;background:#f8faff}.walk p{margin:6px 0}.root-table{border-collapse:collapse;width:100%;margin:10px 0}.root-table td,.root-table th{border:1px solid #ccd9e8;padding:7px;text-align:center}.root-table th{background:#eaf2ff}.option .mathline{font-size:1.1rem}.mathline{overflow-wrap:anywhere}@media(max-width:480px){.graph-grid{grid-template-columns:1fr}.division td{padding:5px}} 
     .flow-step{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:14px 6px;font:1.08rem system-ui,sans-serif}.flow-step .chip{white-space:normal;text-align:center}.flow-arrow{font-size:1.3rem;color:#456588;font-weight:800}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:10px}.comparison>div{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px}.comparison h4{margin:0 0 6px}.comparison .mathline{font-size:1.14rem}.op-table{width:100%;border-collapse:collapse;margin:12px 0}.op-table th,.op-table td{padding:9px;border:1px solid var(--line);text-align:left}.op-table th{background:#eaf1fb}.synth-caption{text-align:center;color:var(--muted);font-size:.88rem}.coefficient-label{color:var(--muted);font-size:.76rem}.division td{min-width:45px}.division .zero{background:#f2eaff;color:#6741aa;font-weight:bold}.division .rem{border-radius:6px}.mathline{overflow-wrap:anywhere}@media(max-width:480px){.comparison{grid-template-columns:1fr}.flow-step{gap:5px}.division td{min-width:32px}}
     .circlepic{width:min(100%,460px);margin:10px auto;line-height:0}.circlepic svg{width:100%;height:auto;background:white;border:1px solid #dbe5f1;border-radius:12px;font-family:system-ui,sans-serif}.circlepic svg text{pointer-events:none}.mathline{overflow-wrap:anywhere}.question p{font-size:1.05rem}
+
+/* Navigation for independent practice */
+.practice-navigation{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 18px;padding:10px 0;background:var(--light);border-bottom:1px solid var(--line)}
+.practice-home,.practice-objectives{display:inline-flex;align-items:center;min-height:44px;justify-content:center;font:inherit;font-size:.93rem;font-weight:750;padding:9px 14px;border-radius:9px;text-decoration:none;box-sizing:border-box}
+.practice-home{background:var(--blue);color:#fff;border:1px solid var(--blue)}
+.practice-home:hover{background:#194dc1;color:#fff}
+.practice-home:focus-visible,.objective-jump:focus-visible{outline:3px solid #85b4ff;outline-offset:3px}
+.practice-objectives:disabled{opacity:.62;cursor:default}
+.objective-jump{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;color:var(--navy);background:#f4f8fd;border:1px solid var(--line);font:inherit}
+.objective-jump:hover{background:#e7f0ff;border-color:#84a9e6}
+.objective-jump strong{font-weight:750;line-height:1.35}
+.objective-jump span{display:block;line-height:1.45}
+.objective-jump .objective-arrow{flex:0 0 auto;color:var(--blue);font-size:1.25rem;font-weight:800}
+.objective-jump .objective-details{min-width:0;overflow-wrap:anywhere}
+@media(max-width:420px){.practice-navigation{padding:8px 0}.practice-home,.practice-objectives{font-size:.84rem;padding:8px 10px}}
+@media print{.practice-navigation{display:none!important}}
 </style>
 </head>
 <body>
 <main>
+<nav class="practice-navigation no-print" aria-label="Practice navigation">
+  <a class="practice-home" id="geometryHome" href="https://mdpitstick.github.io/geometry/">← Geometry Home</a>
+  <button class="secondary practice-objectives" id="lessonObjectives" type="button">Lesson objectives</button>
+</nav>
 <header><p>Geometry • Lesson 10.2</p><h1>Central Angles and Arc Measures — Practice</h1></header>
 <div class="progressline"><span id="progressText"></span><span id="stepText"></span></div>
 <div class="track" role="progressbar" aria-label="Practice completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="track"><div class="fill" id="fill"></div></div>
@@ -81,6 +101,26 @@ function route(){
  }
  return order;
 }
+
+/* Objective jumps change the active screen, not the student's answer or review records. */
+function goToPracticeScreen(target){
+ if(!Number.isInteger(target)||!route().includes(target))return;
+ state.page=target;
+ save();
+ render();
+ window.scrollTo({top:0,behavior:"auto"});
+ const heading=$("card").querySelector("h2");
+ if(heading){heading.setAttribute("tabindex","-1");heading.focus({preventScroll:true});}
+}
+function objectiveStart(obj){
+ const first=pages.findIndex((p,i)=>i<coreLength&&p.obj===obj&&p.type==="teach");
+ return first>=0?first:pages.findIndex((p,i)=>i<coreLength&&p.obj===obj&&!p.optional);
+}
+function goToObjective(obj){
+ if(!Object.prototype.hasOwnProperty.call(objectives,obj))return;
+ goToPracticeScreen(objectiveStart(obj));
+}
+
 function navigate(delta){
  const path=route(),pos=path.indexOf(state.page),next=path[pos+delta];
  if(next===undefined)return;
@@ -248,7 +288,7 @@ function render(){
  $("resetTop").onclick=resetLesson;
  let html="";
  if(p.type==="intro"){
-  html='<h2>Ready to practice?</h2><p>This is an ungraded version of the lesson. Review the examples and work through '+total+' main problems, with up to three additional problems after every objective.</p><div class="rule">Check your answer if you want feedback, try again, reveal a solution, or continue without answering. Nothing must be correct to move on. Your results are for you to review.</div><div class="objective-list">'+Object.keys(objectives).map(Number).map(obj=>'<div class="objective-item"><strong>'+codes[obj]+' · '+objectives[obj]+'</strong><span>'+mainIndices.filter(i=>pages[i].obj===obj).length+' main problems · up to 3 extras</span></div>').join('')+'</div><p>'+INTRO_LINE+'</p><div class="nav"><span></span><button id="next">Start practice →</button></div>';
+  html='<h2>Ready to practice?</h2><p>This is an ungraded version of the lesson. Review the examples and work through '+total+' main problems, with up to three additional problems after every objective.</p><div class="rule">Check your answer if you want feedback, try again, reveal a solution, or continue without answering. Nothing must be correct to move on. Your results are for you to review.</div><h3>Choose an objective to practice</h3><p class="choice-note">Choose any objective to start with its first teaching example (Basic level when available). Earlier objectives may be skipped; your checked answers are retained.</p><div class="objective-list">'+Object.keys(objectives).map(Number).map(obj=>'<button type="button" class="objective-item objective-jump" id="objectiveJump'+obj+'" aria-label="Start objective '+esc(codes[obj]+' '+objectives[obj])+'"><span class="objective-details"><strong>'+esc(codes[obj]+' · '+objectives[obj])+'</strong><span>'+mainIndices.filter(i=>pages[i].obj===obj).length+' main problems · up to 3 extras</span></span><span class="objective-arrow" aria-hidden="true">→</span></button>').join('')+'</div><p>'+INTRO_LINE+'</p><div class="nav"><span></span><button id="next">Start practice →</button></div>';
  }else if(p.type==="finish"){
   const extras=extraStats();
   html='<h2>Your practice results</h2><p>Review your work and decide what to practice next. No grades are submitted.</p><div class="summary"><div><span class="score">'+a.checked+'/'+total+'</span><small>Main questions checked</small></div><div><span class="score">'+a.correct+'/'+total+'</span><small>Correct after checking</small></div><div><span class="score">'+a.incorrect+'</span><small>Checked, not yet correct</small></div><div><span class="score">'+a.unchecked+'</span><small>Not checked / skipped</small></div></div><h3>Results by objective and level</h3>'+rowsHTML(stats())+'<p class="choice-note">* Correct on the first check without using a hint or revealing the solution first. Correct answers may include later attempts. Not checked includes skipped or unanswered problems and answers entered but not checked.</p><h3>Optional extra practice</h3><p>Extra questions are tracked separately from the main practice.</p>'+rowsHTML(extras,true)+reviewHTML()+'<div class="report-actions"><button id="downloadReport">Download practice summary (.txt)</button><button class="secondary" id="printReport">Print / Save as PDF</button></div><div class="nav"><button class="secondary" id="back">← Back</button><button id="restart">Start fresh</button></div>';
@@ -266,6 +306,16 @@ function render(){
   html+='<div class="nav"><button class="secondary" id="back">← Back</button><button id="next">'+(p.type==="practice"?(state.done[i]?'Continue →':'Skip / continue →'):'Continue →')+'</button></div>';
  }
  $("card").innerHTML=html;
+ $("geometryHome").onclick=()=>{save();};
+ $("lessonObjectives").disabled=p.type==="intro";
+ $("lessonObjectives").onclick=()=>goToPracticeScreen(0);
+ if(p.type==="intro"){
+  for(const obj of Object.keys(objectives).map(Number)){
+   const jump=$("objectiveJump"+obj);
+   if(jump)jump.onclick=()=>goToObjective(obj);
+  }
+ }
+
  if($("next"))$("next").onclick=()=>navigate(1);
  if($("back"))$("back").onclick=()=>navigate(-1);
  if($("extraYes"))$("extraYes").onclick=()=>chooseExtra(p);
