@@ -9,6 +9,8 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .claim .case-title{font-size:16px;color:#23456d;margin:0 0 8px}.worksteps{list-style:none;margin:0 0 13px;padding:0;display:grid;gap:7px}.worksteps li{display:grid;grid-template-columns:64px 1fr;gap:9px;align-items:start;background:#fff;border:1px solid #d9e4f3;border-radius:8px;padding:10px 11px}.step-number{font-size:12px;font-weight:800;color:#2256a1;margin-top:2px}.verdict-field{border:0;padding:0;margin:8px 0 0;min-width:0}.verdict-field legend{font-size:14px;font-weight:800;margin-bottom:7px}.verdict-options{display:flex;flex-wrap:wrap;gap:7px}.verdict-options label{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #b9cbdf;border-radius:8px;padding:8px 10px;cursor:pointer;margin:0}.verdict-options label:has(input:checked){background:#e5efff;border-color:#2256b4}.verdict-options input{width:16px;height:16px;margin:0}.claim label{line-height:1.35}
+
+.mastery-lobby{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.mastery-lobby .section-label{margin:0 0 4px}.mastery-report{margin:22px 0;padding:16px;background:#f3f8fe;border:1px solid #cbdcf0;border-radius:13px;text-align:left}.mastery-report h3{margin:0 0 6px;color:var(--navy);font-size:18px}.mastery-report p{font-size:13px;margin:5px 0 10px;color:var(--muted)}.mastery-report h4{margin:13px 0 6px;color:var(--navy)}.mastery-tally{display:flex;align-items:center;gap:10px;background:white;border:1px solid var(--line);padding:10px 12px;border-radius:9px}.mastery-tally strong{font-size:27px;color:var(--green)}.mastery-tally span{font-size:14px;font-weight:700}.mastery-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid #e0eaf5}.mastery-name{font-weight:750;flex:1;min-width:110px}.mastery-mark{font-weight:750;font-size:12px;color:#865c0c;background:#fff3cc;padding:4px 7px;border-radius:6px;white-space:nowrap}.mastery-mark.yes{color:#176747;background:#def2e5}.new-mastery{font-size:11px;font-weight:700;color:#2256a1}
 </style></head>
 <body>
 <header class="top"><div class="wrap"><div class="brand"><span class="logo" aria-hidden="true">△</span> Geometry Practice Arcade</div><a class="home" href="https://mdpitstick.github.io/geometry/">← Geometry home</a></div></header>
@@ -22,7 +24,7 @@
 </div></div><div><h2 class="section-label">Choose levels</h2><div class="levels" id="levelFilters">
 <label class="level"><input type="checkbox" value="basic" checked><span>Basic</span></label><label class="level"><input type="checkbox" value="intermediate" checked><span>Intermediate</span></label><label class="level"><input type="checkbox" value="advanced" checked><span>Advanced</span></label>
 </div></div></div><div class="filterbottom"><span id="poolCount" aria-live="polite"></span><button class="linkbtn" id="selectAll">Select all</button></div></div>
-<div class="gameheading"><h2>Choose your game</h2><span class="subline">No name or grade required.</span></div><div class="games" id="games"></div>
+<div class="panel mastery-lobby"><div><h2 class="section-label">Session mastery</h2><p id="masteryLobbyText" class="subline" aria-live="polite"></p></div><button class="btn" id="resetMastery">Start new mastery session</button></div><div class="gameheading"><h2>Choose your game</h2><span class="subline">No name or grade required.</span></div><div class="games" id="games"></div>
 <div class="footer">Your choices apply to every game. Diagrams are not necessarily drawn to scale.</div>
 </section>
 <section id="play" class="hidden"></section>
@@ -54,25 +56,37 @@ const levels=()=>[...document.querySelectorAll('#levelFilters input:checked')].m
 const pool=()=>BANK.filter(q=>lessons().includes(q.lesson)&&levels().includes(q.level));
 let S=null;
 const stateKey='geo-u5-arcade-v1';
+const masteryKey='geo-u5-arcade-mastery-v1';
+const validIds=new Set(BANK.map(q=>q.id));
+let mastery={earned:new Set(),assisted:new Set()};
+try{const d=JSON.parse(sessionStorage.getItem(masteryKey)||'null');if(d){mastery.earned=new Set((d.earned||[]).filter(x=>validIds.has(x)));mastery.assisted=new Set((d.assisted||[]).filter(x=>validIds.has(x)))}}catch(e){}
+function masterySave(){try{sessionStorage.setItem(masteryKey,JSON.stringify({earned:[...mastery.earned],assisted:[...mastery.assisted]}))}catch(e){}}
+function masteryCounts(){let n={};for(const q of BANK)if(mastery.earned.has(q.id)){const k=q.obj+' '+cap(q.level);n[k]=(n[k]||0)+1}return n}
+function masteryUpdateLobby(){const n=Object.values(masteryCounts()),m=n.filter(x=>x>=2).length;el('masteryLobbyText').textContent=m+' objective/levels mastered · '+n.filter(x=>x===1).length+' one question away. Solve two different questions without hints or revealed answers.'}
+function masteryAssist(){if(S?.q){S.hinted=true;mastery.assisted.add(S.q.id);masterySave()}}
+function masteryCredit(){if(!S||!S.q||S.hinted||mastery.assisted.has(S.q.id)||mastery.earned.has(S.q.id))return;const k=S.q.obj+' '+cap(S.q.level),before=masteryCounts()[k]||0;mastery.earned.add(S.q.id);S.gameEarned.add(S.q.id);if(before===1)S.newMastered.add(k);masterySave();masteryUpdateLobby()}
+function masteryReport(){const counts=masteryCounts(),mastered=Object.keys(counts).filter(k=>counts[k]>=2).sort(),almost=Object.keys(counts).filter(k=>counts[k]===1).sort();const item=(k,complete)=>'<div class="mastery-row"><span class="mastery-name">'+esc(k)+'</span><span class="mastery-mark '+(complete?'yes':'')+'">'+(complete?'✓ MASTERED · '+counts[k]+'/2':'1/2 · one to go')+'</span>'+(complete&&S.newMastered.has(k)?'<span class="new-mastery">New this game</span>':'')+'</div>';return '<section class="mastery-report"><h3>Objective mastery · this session</h3><p>2 distinct correct questions without hints or revealed answers = mastered. Retries count; repeated questions do not.</p><div class="mastery-tally"><strong>'+mastered.length+'</strong><span>of 20 objective/level combinations mastered</span></div>'+(mastered.length?'<h4>✓ Check these off your tracking sheet</h4>'+mastered.map(k=>item(k,true)).join(''):'<p>No objective/level has reached two qualifying questions yet.</p>')+(almost.length?'<h4>Keep practicing</h4>'+almost.map(k=>item(k,false)).join(''):'')+'<p class="subline">New mastery this game: '+S.newMastered.size+' · Qualifying new questions: '+S.gameEarned.size+'. Progress carries across games in this tab.</p></section>'}
+el('resetMastery').onclick=()=>{if(window.confirm('Clear the mastery checklist for this gaming session?')){mastery.earned.clear();mastery.assisted.clear();masterySave();masteryUpdateLobby()}};
+
 function loadPrefs(){try{const x=JSON.parse(localStorage.getItem(stateKey));if(x){for(const c of document.querySelectorAll('#lessonFilters input'))c.checked=x.lessons.includes(c.value);for(const c of document.querySelectorAll('#levelFilters input'))c.checked=x.levels.includes(c.value)}}catch(e){}}
 function updateFilters(){let p=pool();el('poolCount').textContent=p.length? p.length+' questions available · '+new Set(p.map(q=>q.obj)).size+' objectives':'Select at least one lesson and an available level.';for(const b of document.querySelectorAll('.game'))b.disabled=!p.length;try{localStorage.setItem(stateKey,JSON.stringify({lessons:lessons(),levels:levels()}))}catch(e){}}
 el('games').innerHTML=Object.entries(GAMES).map(([id,g])=>'<button type="button" class="game" data-game="'+id+'" style="--accent:'+g.accent+'"><span class="icon" aria-hidden="true">'+g.icon+'</span><h3>'+g.title+'</h3><p>'+g.desc+'</p><span class="play"><span>'+g.goal+'</span><span>Play →</span></span></button>').join('');
 el('games').addEventListener('click',e=>{const b=e.target.closest('[data-game]');if(b)start(b.dataset.game)});
 document.querySelectorAll('#lessonFilters input,#levelFilters input').forEach(x=>x.addEventListener('change',updateFilters));
 el('selectAll').onclick=()=>{document.querySelectorAll('#lessonFilters input,#levelFilters input').forEach(x=>x.checked=true);updateFilters()};
-loadPrefs();updateFilters();
+loadPrefs();updateFilters();masteryUpdateLobby();
 function screen(name){for(const v of ['lobby','play','finish'])el(v).classList.toggle('hidden',v!==name);window.scrollTo({top:0,behavior:'auto'})}
 function start(mode){let p=pool();if(!p.length)return;
  if(mode==='detective')p=p.filter(q=>!!DETECTIVE[q.id]);
- S={mode,p,detectivePattern:mode==='detective'?shuffle([true,true,true,false,false,false]):null,used:new Set(),lessonDraws:{},stage:0,progress:0,stageProgress:0,attempts:0,correct:0,first:0,skipped:0,answered:0,streak:0,best:0,q:null,stats:{},cells:[],cell:null,available:LEVELS.filter(l=>p.some(q=>q.level===l)),done:false};
+ S={mode,p,gameEarned:new Set(),newMastered:new Set(),detectivePattern:mode==='detective'?shuffle([true,true,true,false,false,false]):null,used:new Set(),lessonDraws:{},stage:0,progress:0,stageProgress:0,attempts:0,correct:0,first:0,skipped:0,answered:0,streak:0,best:0,q:null,stats:{},cells:[],cell:null,available:LEVELS.filter(l=>p.some(q=>q.level===l)),done:false};
  if(mode==='tic'){let keys=shuffle([...new Set(p.map(q=>q.obj+'|'+q.level))]);for(let i=0;i<9;i++){let [obj,level]=keys[i%keys.length].split('|');S.cells.push({obj,level,won:false})}}
  screen('play');if(mode==='tic')renderBoard();else nextQuestion();
 }
-function goLobby(){S=null;screen('lobby');updateFilters()}
+function goLobby(){S=null;screen('lobby');updateFilters();masteryUpdateLobby()}
 function nextQuestion(filter=null){if(!S)return;let p=S.p;if(S.mode==='level')p=p.filter(q=>q.level===S.available[S.stage]);if(filter)p=p.filter(q=>q.obj===filter.obj&&q.level===filter.level);
  let a=p.filter(q=>!S.used.has(q.id));if(!a.length){for(const q of p)S.used.delete(q.id);a=p} 
  if(!a.length){finish(false);return}
- let least=Math.min(...a.map(q=>S.lessonDraws[q.lesson]||0));let q=shuffle(a.filter(q=>(S.lessonDraws[q.lesson]||0)===least))[0];S.lessonDraws[q.lesson]=(S.lessonDraws[q.lesson]||0)+1;S.used.add(q.id);S.q=q;S.try=0;S.resolved=false;S.reward=false;S.claim=null;S.eligible=true;
+ let least=Math.min(...a.map(q=>S.lessonDraws[q.lesson]||0));let q=shuffle(a.filter(q=>(S.lessonDraws[q.lesson]||0)===least))[0];S.lessonDraws[q.lesson]=(S.lessonDraws[q.lesson]||0)+1;S.used.add(q.id);S.q=q;S.try=0;S.resolved=false;S.reward=false;S.claim=null;S.eligible=true;S.hinted=false;
  if(S.mode==='detective'){const c=DETECTIVE[q.id],isCorrect=S.detectivePattern[S.progress];S.claim={steps:isCorrect?c.good:c.bad,error:isCorrect?0:c.error,correct:isCorrect,solution:c.good,explanation:isCorrect?'Every step is valid and the final answer is correct.':c.why}}
  renderQuestion();
 }
@@ -97,7 +111,7 @@ function renderQuestion(){const q=S.q;let question= (S.mode==='escape'?'<div cla
  if(q.options.length)question+='<div class="opt-list">'+q.options.map((o,i)=>'<label class="opt"><input type="radio" name="answer" value="'+i+'"><span><b>'+String.fromCharCode(65+i)+'.</b> '+esc(o)+'</span></label>').join('')+'</div>';
  else question+='<input type="text" class="num" id="numeric" inputmode="decimal" autocomplete="off" placeholder="Type a number" aria-label="Enter your answer">';
  el('play').innerHTML=header()+'<div class="play-layout"><div class="panel question">'+question+'<div class="answer-actions"><button class="btn primary" id="check">Check answer</button><button class="btn" id="hint">Hint</button><button class="btn" id="reveal">Show answer</button><button class="btn" id="skip">Skip</button><button class="btn primary hidden" id="next">Continue →</button></div><div id="hintbox" class="feedback hint hidden"></div><div id="feedback" class="feedback hidden" role="status" aria-live="polite"></div></div><div id="sidebar">'+side()+'</div></div>';
- wireCommon();el('check').onclick=check;el('hint').onclick=()=>{el('hintbox').textContent=HINT[q.obj];el('hintbox').classList.toggle('hidden')};el('reveal').onclick=reveal;el('skip').onclick=skip;el('next').onclick=advance;
+ wireCommon();el('check').onclick=check;el('hint').onclick=()=>{masteryAssist();el('hintbox').textContent=HINT[q.obj];el('hintbox').classList.toggle('hidden')};el('reveal').onclick=reveal;el('skip').onclick=skip;el('next').onclick=advance;
  if(el('numeric'))el('numeric').addEventListener('keydown',e=>{if(e.key==='Enter'&&!S.resolved)check()});
 }
 function parseNum(s){s=s.trim().replace(/°|,/g,'').replace(/−/g,'-');if(/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s))return Number(s);let m=s.match(/^([-+]?\d+(?:\.\d+)?)\s*\/\s*([-+]?\d+(?:\.\d+)?)$/);return m&&Number(m[2])!==0?Number(m[1])/Number(m[2]):NaN}
@@ -111,20 +125,20 @@ function check(){if(!S||S.resolved)return;let q=S.q,choice=q.options.length?docu
  let vOk=!S.claim||String(S.claim.error)===verdict.value;
  S.attempts++;S.try++;
  if(!ok||!vOk){S.streak=0;S.eligible=false;fb(!ok&&!vOk?'Not quite. Recheck the worked steps and your answer.':!ok?'Not quite. Try again or use a hint.':'Your answer is correct. Look again for the FIRST incorrect step, or select No error.','bad');refresh();return}
- S.correct++;record('correct');S.answered++;if(S.try===1){S.first++;record('first');S.streak++;S.best=Math.max(S.best,S.streak)}else S.streak=0;
+ S.correct++;record('correct');S.answered++;masteryCredit();if(S.try===1){S.first++;record('first');S.streak++;S.best=Math.max(S.best,S.streak)}else S.streak=0;
  S.reward=true;S.resolved=true;
  if(S.mode!=='streak'){S.progress++;if(S.mode==='level')S.stageProgress++;if(S.mode==='tic')S.cells[S.cell].won=true}
  fb('Correct! '+(S.claim?'Case solved.\n'+detectiveExplanation():(S.mode==='streak'&&S.try!==1?'A new question will give you another chance to start a streak.':'Great work!')),'good');lock();refresh();
 }
 function lock(){for(const x of el('play').querySelectorAll('input'))x.disabled=true;for(const id of ['check','hint','reveal','skip'])el(id).classList.add('hidden');el('next').classList.remove('hidden')}
 function detectiveExplanation(){const c=S.claim;return (c.correct?'No error: ':('First error: Step '+c.error+'. '))+c.explanation+'\n\nCorrect work:\n'+c.solution.map((step,i)=>(i+1)+'. '+step).join('\n')}
-function reveal(){if(S.resolved)return;let q=S.q;S.skipped++;record('skipped');S.streak=0;S.resolved=true;S.reward=false;fb('Answer: '+(q.options.length?String.fromCharCode(65+q.correct)+'. ':'')+q.answer+(S.claim?'\n\n'+detectiveExplanation():'\n'+HINT[q.obj])+'\nNo game reward for this question.','hint');lock();refresh()}
+function reveal(){if(S.resolved)return;masteryAssist();let q=S.q;S.skipped++;record('skipped');S.streak=0;S.resolved=true;S.reward=false;fb('Answer: '+(q.options.length?String.fromCharCode(65+q.correct)+'. ':'')+q.answer+(S.claim?'\n\n'+detectiveExplanation():'\n'+HINT[q.obj])+'\nNo game reward for this question.','hint');lock();refresh()}
 function skip(){if(S.resolved)return;S.skipped++;record('skipped');S.streak=0;if(S.mode==='tic')renderBoard();else nextQuestion()}
 function won(){return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(r=>r.every(i=>S.cells[i].won))}
 function advance(){if(!S.resolved)return;if(S.mode==='tic'){if(won())finish(true);else renderBoard();return}
  if(S.mode==='level'&&S.stageProgress>=3){S.stage++;S.stageProgress=0;if(S.stage>=S.available.length){finish(true);return}}
  if(progress()>=target()){finish(true);return}nextQuestion()}
 function finish(completed){if(!S)return;S.done=completed;screen('finish');let p=progress(),g=GAMES[S.mode];let report=Object.entries(S.stats).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>'<div class="review-row"><span>'+esc(k)+'</span><strong>'+v.correct+' solved · '+v.first+' first try · '+v.skipped+' skipped</strong></div>').join('');
- el('finish').innerHTML='<div class="panel summary"><div class="trophy">'+(completed?'🏆':'✨')+'</div><h2>'+ (completed?'Game complete!':'Practice summary')+'</h2><p>'+g.title+' · '+(completed?'Challenge achieved!':progressLabel())+'</p>'+(S.mode==='picture'?'<div style="max-width:230px;margin:auto">'+mosaic()+'</div>':'')+'<div class="statgrid"><div class="stat"><strong>'+S.correct+'</strong><small>Solved</small></div><div class="stat"><strong>'+S.first+'</strong><small>First try</small></div><div class="stat"><strong>'+S.skipped+'</strong><small>Skipped / revealed</small></div></div><p>Best streak: '+S.best+' · Answer checks: '+S.attempts+'</p>'+(report?'<div class="review"><h3>Review by objective &amp; level</h3>'+report+'</div>':'')+'<div class="summary-actions"><button class="btn primary" id="again">Play again</button><button class="btn" id="menu">Choose another game</button></div></div>';el('again').onclick=()=>start(S.mode);el('menu').onclick=goLobby;
+ el('finish').innerHTML='<div class="panel summary"><div class="trophy">'+(completed?'🏆':'✨')+'</div><h2>'+ (completed?'Game complete!':'Practice summary')+'</h2><p>'+g.title+' · '+(completed?'Challenge achieved!':progressLabel())+'</p>'+(S.mode==='picture'?'<div style="max-width:230px;margin:auto">'+mosaic()+'</div>':'')+'<div class="statgrid"><div class="stat"><strong>'+S.correct+'</strong><small>Solved</small></div><div class="stat"><strong>'+S.first+'</strong><small>First try</small></div><div class="stat"><strong>'+S.skipped+'</strong><small>Skipped / revealed</small></div></div><p>Best streak: '+S.best+' · Answer checks: '+S.attempts+'</p>'+(report?'<div class="review"><h3>Review by objective &amp; level</h3>'+report+'</div>':'')+masteryReport()+'<div class="summary-actions"><button class="btn primary" id="again">Play again</button><button class="btn" id="menu">Choose another game</button></div></div>';el('again').onclick=()=>start(S.mode);el('menu').onclick=goLobby;
 }
 </script></body></html>
